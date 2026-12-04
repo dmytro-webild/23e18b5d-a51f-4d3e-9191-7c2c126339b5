@@ -9,25 +9,32 @@ type Button = { text: string; href: string };
 
 type NavbarFloatingBarProps = {
   brand?: string;
+  logoSrc?: string;
   navItems?: NavItem[];
   button?: Button;
   menuText?: string;
   closeText?: string;
+  cartCount?: number;
+  onOpenCart?: () => void;
 };
 
 const SINE_OUT = [0.39, 0.575, 0.565, 1] as const;
 
 const NavbarFloatingBar = ({
-  brand = "Studio",
+  brand = "H-Town Rugs",
+  logoSrc = "https://storage.googleapis.com/webild/users/user_3MyvQ6R5MY5S5yvBkwlx4FtEwEp/uploaded-1796343297354-izoawca4.png",
   navItems = [
-    { name: "Home", href: "#hero" },
+    { name: "Products", href: "#products" },
+    { name: "Customizer", href: "#customizer" },
     { name: "About", href: "#about" },
-    { name: "Reviews", href: "#testimonial" },
-    { name: "FAQ", href: "#faq" },
+    { name: "Shipping", href: "#shipping" },
+    { name: "Contact", href: "#contact" },
   ],
-  button = { text: "Shop now", href: "#contact" },
+  button = { text: "Upload Design", href: "#customizer" },
   menuText = "Menu",
   closeText = "Close",
+  cartCount = 0,
+  onOpenCart,
 }: NavbarFloatingBarProps) => {
   const reduce = useReducedMotion();
   const [intro, setIntro] = useState(false);
@@ -58,13 +65,19 @@ const NavbarFloatingBar = ({
         <a href="#" className="relative flex min-w-0 items-center gap-[0.625rem] bg-secondary px-[clamp(0.75rem,1.5vw,1.5rem)]">
           <div aria-hidden="true" className="absolute left-1.5 top-1.5 size-1.5 border-l border-t border-foreground/40" />
           <div aria-hidden="true" className="absolute bottom-1.5 left-1.5 size-1.5 border-b border-l border-foreground/40" />
-          <div aria-hidden="true" className="grid shrink-0 grid-cols-2 gap-[2px]">
-            <div className="size-[3px] bg-accent" />
-            <div className="size-[3px] bg-accent" />
-            <div className="size-[3px] bg-accent" />
-            <div className="size-[3px] bg-accent" />
-          </div>
-          <p className="truncate text-[length:var(--text-body)] uppercase leading-none [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] pb-[0.2em] -mb-[0.2em]">{brand}</p>
+          {logoSrc ? (
+            <img src={logoSrc} alt={brand} className="h-8 max-w-[120px] lg:max-w-[140px] object-contain shrink-0" />
+          ) : (
+            <>
+              <div aria-hidden="true" className="grid shrink-0 grid-cols-2 gap-[2px]">
+                <div className="size-[3px] bg-accent" />
+                <div className="size-[3px] bg-accent" />
+                <div className="size-[3px] bg-accent" />
+                <div className="size-[3px] bg-accent" />
+              </div>
+              <p className="truncate text-[length:var(--text-body)] uppercase leading-none [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] pb-[0.2em] -mb-[0.2em]">{brand}</p>
+            </>
+          )}
         </a>
 
         {navItems.length > 0 && (
@@ -89,8 +102,22 @@ const NavbarFloatingBar = ({
         )}
 
         <div className="flex min-w-0 items-stretch justify-end gap-[0.375rem] bg-secondary p-[0.375rem] min-[94.5rem]:col-start-4">
+          {onOpenCart && (
+            <button
+              type="button"
+              onClick={onOpenCart}
+              className="relative flex items-center justify-center gap-1.5 px-3 py-1 rounded-[var(--radius)] bg-accent text-accent-foreground font-mono text-xs uppercase font-semibold hover:opacity-90 transition-opacity"
+              aria-label="Open Cart"
+            >
+              <span>Cart</span>
+              <span className="flex items-center justify-center size-5 rounded-full bg-foreground text-background text-[11px] font-bold">
+                {cartCount}
+              </span>
+            </button>
+          )}
+
           {button && (
-            <a href={button.href} className="btn-primary h-full min-h-0 flex-1 justify-center px-[clamp(0.75rem,1vw,1.125rem)] py-0 lg:flex-none min-[94.5rem]:w-full">
+            <a href={button.href} className="btn-primary h-full min-h-0 flex-1 justify-center px-[clamp(0.75rem,1vw,1.125rem)] py-0 lg:flex-none">
               <p className="btn-label">{button.text}</p>
             </a>
           )}

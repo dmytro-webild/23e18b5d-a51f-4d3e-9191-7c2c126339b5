@@ -77,6 +77,10 @@ export default function Layout() {
                     href: "#products",
                   },
                   {
+                    label: "Custom Logo Rugs",
+                    href: "#products",
+                  },
+                  {
                     label: "Design Upload Studio",
                     href: "#customizer",
                   },

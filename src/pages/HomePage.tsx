@@ -165,14 +165,14 @@ export default function HomePage() {
               quote: "I sent over a custom anime artwork file and H-Town Rugs reproduced every color gradient perfectly. The hand carving makes it pop!",
               name: "Elena Rostova",
               role: "Streamer & Content Creator",
-              imageSrc: "https://img.b2bpic.net/free-photo/full-shot-people-looking-flowers_23-2149005399.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/full-shot-people-looking-flowers_23-2149005399.jpg?_wi=1",
               imageAlt: "Full shot people looking at flowers"
             },
             {
               quote: "Ordered the 4x4 ft Custom Logo Rug for our coffee shop entrance. Customers ask about it every single day. Top tier craft!",
               name: "David Chen",
               role: "Owner, Grid Coffee Houston",
-              imageSrc: "https://img.b2bpic.net/free-photo/full-shot-people-looking-flowers_23-2149005399.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/full-shot-people-looking-flowers_23-2149005399.jpg?_wi=2",
               imageAlt: "Full shot people looking at flowers"
             },
             {

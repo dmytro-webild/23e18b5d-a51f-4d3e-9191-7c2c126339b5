@@ -17,6 +17,20 @@ const PRODUCTS = [
       "Custom shape trimming & edge binding",
     ],
   },
+  {
+    id: "custom-logo-rugs",
+    categoryName: "Custom Logo Rugs",
+    tagline: "High-Impact Commercial & Brand Branding Rugs",
+    description: "Precision hand-tufted brand logos for business entrances, recording studios, esports arenas, retail shops, and creators.",
+    badge: "Ideal for Brands & Businesses",
+    image: "photo://custom logo tufted rug corporate brand display",
+    features: [
+      "Vector-accurate logo line carving",
+      "Heavy-duty commercial backing option",
+      "Custom brand color matching",
+      "Die-cut logo outline trimming",
+    ],
+  },
 ];
 
 const AVAILABLE_SIZES = [
@@ -30,6 +44,7 @@ export default function ProductsGrid() {
   const { addToCart } = useCart();
   const [selectedSizes, setSelectedSizes] = useState<{ [key: string]: string }>({
     "custom-tufted-rugs": "Medium: 3 ft × 3 ft",
+    "custom-logo-rugs": "Medium: 3 ft × 3 ft",
   });
 
   const [addedCat, setAddedCat] = useState<string | null>(null);
@@ -62,15 +77,15 @@ export default function ProductsGrid() {
             <span>Product Sizes & Specifications</span>
           </div>
           <h2 className="font-heading text-[length:var(--text-h1)] uppercase leading-tight">
-            Custom Tufted Rugs
+            Custom Tufted & Logo Rugs
           </h2>
           <p className="mt-4 text-muted-foreground text-[length:var(--text-body-lg)] leading-relaxed">
-            Select from our 4 available sizes below and configure your order specs.
+            Select from our custom tufted & logo rug categories and pick from 4 available sizes below to configure your order specs.
           </p>
         </div>
 
         {/* Product Category Cards */}
-        <div className="max-w-3xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
           {PRODUCTS.map((prod) => (
             <div
               key={prod.id}

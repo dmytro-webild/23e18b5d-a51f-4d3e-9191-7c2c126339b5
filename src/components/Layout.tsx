@@ -4,6 +4,7 @@ import FooterGiantWordmark from "@/components/sections/footer/FooterGiantWordmar
 import { CartProvider } from "@/utils/CartProvider";
 import { useCart } from "@/utils/useCart";
 import CartDrawer from "@/components/cart/CartDrawer";
+import BackgroundAudio from "@/components/BackgroundAudio";
 
 function HeaderWithCart() {
   const { items, setIsCartOpen } = useCart();
@@ -56,6 +57,7 @@ export default function Layout() {
           <Outlet />
         </main>
         <CartDrawer />
+        <BackgroundAudio videoId="MwWrh2O-ktc" />
         <footer data-webild-section="Footer" data-section="footer">
           <FooterGiantWordmark
             brand="H-Town Rugs"

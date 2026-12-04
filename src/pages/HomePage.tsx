@@ -165,15 +165,15 @@ export default function HomePage() {
               quote: "I sent over a custom anime artwork file and H-Town Rugs reproduced every color gradient perfectly. The hand carving makes it pop!",
               name: "Elena Rostova",
               role: "Streamer & Content Creator",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/craft-soda-brand/arrangement-with-delicious-mezcal-beverage-1600.webp",
-              imageAlt: "portrait young female creator in gaming room"
+              imageSrc: "https://img.b2bpic.net/free-photo/full-shot-people-looking-flowers_23-2149005399.jpg",
+              imageAlt: "Full shot people looking at flowers"
             },
             {
               quote: "Ordered the 4x4 ft Custom Logo Rug for our coffee shop entrance. Customers ask about it every single day. Top tier craft!",
               name: "David Chen",
               role: "Owner, Grid Coffee Houston",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/craft-soda-brand/arrangement-with-delicious-mezcal-beverage-1600.webp",
-              imageAlt: "portrait cafe owner smiling at camera"
+              imageSrc: "https://img.b2bpic.net/free-photo/full-shot-people-looking-flowers_23-2149005399.jpg",
+              imageAlt: "Full shot people looking at flowers"
             },
             {
               quote: "The ordering process was smooth, and shipping was fast. The anti-slip backing keeps it locked in place on our hardwood floors.",

@@ -17,11 +17,7 @@ function HeaderWithCart() {
         logoSrc="https://storage.googleapis.com/webild/users/user_3MyvQ6R5MY5S5yvBkwlx4FtEwEp/uploaded-1796343297354-izoawca4.png"
         navItems={[
           {
-            name: "Products",
-            href: "#products",
-          },
-          {
-            name: "Customizer",
+            name: "Rug Studio",
             href: "#customizer",
           },
           {
@@ -74,11 +70,7 @@ export default function Layout() {
                 links: [
                   {
                     label: "Custom Tufted Rugs",
-                    href: "#products",
-                  },
-                  {
-                    label: "Custom Logo Rugs",
-                    href: "#products",
+                    href: "#customizer",
                   },
                   {
                     label: "Design Upload Studio",
@@ -86,7 +78,7 @@ export default function Layout() {
                   },
                   {
                     label: "Rug Sizes (2x2 to 5x6)",
-                    href: "#products",
+                    href: "#customizer",
                   },
                 ],
               },

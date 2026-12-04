@@ -10,13 +10,6 @@ const CATEGORIES = [
     badge: "Popular for Homes & Decor",
     image: "photo://custom tufted colorful handmade room rug anime art",
   },
-  {
-    id: "Custom Logo Rugs",
-    name: "Custom Logo Rugs",
-    description: "Business branding, company logos, esports teams, studios, and commercial spaces.",
-    badge: "Ideal for Brands & Studios",
-    image: "photo://custom logo tufted rug corporate brand display",
-  },
 ];
 
 const SIZES = [
@@ -100,7 +93,7 @@ export default function RugCustomizer() {
                 <h3>Select Rug Category</h3>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4">
                 {CATEGORIES.map((cat) => {
                   const isSelected = selectedCategory === cat.id;
                   return (

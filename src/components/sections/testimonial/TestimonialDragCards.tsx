@@ -24,9 +24,9 @@ type TestimonialDragCardsProps = {
 
 
 const defaultItems: Testimonial[] = [
-  { quote: "Clean, sharp and never too sweet. It is the only can that made it onto our counter for good.", name: "Sanne Bakker", role: "Owner, Corner Deli", imageSrc: "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=400" },
-  { quote: "Our guests ask for it by name now. The bubbles hold up long after the can is open.", name: "Jonas Reid", role: "Bar manager", imageSrc: "https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=400" },
-  { quote: "Short list of ingredients, honest taste and a can that looks good on every shelf.", name: "Mara Voss", role: "Buyer, Fresh Market", imageSrc: "https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=400" },
+  { quote: "Clean, sharp and never too sweet. It is the only can that made it onto our counter for good.", name: "Sanne Bakker", role: "Owner, Corner Deli", imageSrc: "https://img.b2bpic.net/free-photo/woman-placing-fitness-mat-floor_23-2148763739.jpg" },
+  { quote: "Our guests ask for it by name now. The bubbles hold up long after the can is open.", name: "Jonas Reid", role: "Bar manager", imageSrc: "https://img.b2bpic.net/free-photo/portrait-smiley-young-man_23-2148350531.jpg" },
+  { quote: "Short list of ingredients, honest taste and a can that looks good on every shelf.", name: "Mara Voss", role: "Buyer, Fresh Market", imageSrc: "https://img.b2bpic.net/free-photo/close-up-woman-drawing-with-chalk_23-2148769748.jpg" },
 ];
 
 const PixelChevron = ({ flip }: { flip?: boolean }) => (

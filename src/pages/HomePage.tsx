@@ -136,8 +136,8 @@ export default function HomePage() {
           }}
           items={[
             {
-              imageSrc: "photo://custom tufted rug artwork handmade detail plush",
-              imageAlt: "Tufted rug close up detail"
+              imageSrc: "https://img.b2bpic.net/free-photo/fabric-texture-background_1385-1247.jpg",
+              imageAlt: "Fabric texture for the background"
             }
           ]}
           cardImageSrc="https://storage.googleapis.com/webild/users/user_3MyvQ6R5MY5S5yvBkwlx4FtEwEp/uploaded-1796343297354-izoawca4.png"
@@ -158,29 +158,29 @@ export default function HomePage() {
               quote: "Our custom logo rug turned out insanely clean! The lines are super sharp and the yarn feels amazingly soft in our reception space.",
               name: "Marcus Vance",
               role: "Founder, Apex Creative Studio",
-              imageSrc: "photo://portrait creative director studio owner smiling",
-              imageAlt: "Portrait of Marcus Vance"
+              imageSrc: "https://img.b2bpic.net/free-photo/front-view-woman-restoring-wooden-furniture_23-2150062538.jpg",
+              imageAlt: "Front view woman restoring wooden furniture"
             },
             {
               quote: "I sent over a custom anime artwork file and H-Town Rugs reproduced every color gradient perfectly. The hand carving makes it pop!",
               name: "Elena Rostova",
               role: "Streamer & Content Creator",
-              imageSrc: "photo://portrait young female creator in gaming room",
-              imageAlt: "Portrait of Elena Rostova"
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/craft-soda-brand/arrangement-with-delicious-mezcal-beverage-1600.webp",
+              imageAlt: "portrait young female creator in gaming room"
             },
             {
               quote: "Ordered the 4x4 ft Custom Logo Rug for our coffee shop entrance. Customers ask about it every single day. Top tier craft!",
               name: "David Chen",
               role: "Owner, Grid Coffee Houston",
-              imageSrc: "photo://portrait cafe owner smiling at camera",
-              imageAlt: "Portrait of David Chen"
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/craft-soda-brand/arrangement-with-delicious-mezcal-beverage-1600.webp",
+              imageAlt: "portrait cafe owner smiling at camera"
             },
             {
               quote: "The ordering process was smooth, and shipping was fast. The anti-slip backing keeps it locked in place on our hardwood floors.",
               name: "Samantha Wright",
               role: "Interior Designer",
-              imageSrc: "photo://portrait female interior designer with swatches",
-              imageAlt: "Portrait of Samantha Wright"
+              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-woman-creating-vision-board_23-2150061921.jpg",
+              imageAlt: "Medium shot woman creating vision board"
             }
           ]}
         />

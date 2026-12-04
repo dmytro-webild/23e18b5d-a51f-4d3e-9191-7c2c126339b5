@@ -61,7 +61,7 @@ export default function Layout() {
         <footer data-webild-section="Footer" data-section="footer">
           <FooterGiantWordmark
             brand="H-Town Rugs"
-            description="Handcrafted custom tufted rugs & custom logo rugs. Premium yarn, hand-carved detail line finish, and worldwide shipping."
+            description="Handcrafted custom tufted rugs. Premium yarn, hand-carved detail line finish, and worldwide shipping."
             subscribe={{
               title: "Get new rug drops & custom designs*",
               placeholder: "Your email address",
@@ -70,14 +70,10 @@ export default function Layout() {
             }}
             columns={[
               {
-                title: "Rug Categories",
+                title: "Products & Studio",
                 links: [
                   {
                     label: "Custom Tufted Rugs",
-                    href: "#products",
-                  },
-                  {
-                    label: "Custom Logo Rugs",
                     href: "#products",
                   },
                   {

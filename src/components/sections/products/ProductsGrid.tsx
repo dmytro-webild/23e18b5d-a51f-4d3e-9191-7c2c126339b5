@@ -17,20 +17,6 @@ const PRODUCTS = [
       "Custom shape trimming & edge binding",
     ],
   },
-  {
-    id: "custom-logo-rugs",
-    categoryName: "Custom Logo Rugs",
-    tagline: "Bespoke Branding & Studio Rugs",
-    description: "Bring your business logo, creator brand, esports insignia, or studio icon to life with crisp color contrast and high-density yarn.",
-    badge: "For Brands & Businesses",
-    image: "photo://custom logo tufted rug corporate brand display",
-    features: [
-      "Precision color-matched yarn dye",
-      "Heavy-duty backing for commercial traffic",
-      "Clean edge border containment",
-      "High-density plush yarn for logo sharpness",
-    ],
-  },
 ];
 
 const AVAILABLE_SIZES = [
@@ -44,7 +30,6 @@ export default function ProductsGrid() {
   const { addToCart } = useCart();
   const [selectedSizes, setSelectedSizes] = useState<{ [key: string]: string }>({
     "custom-tufted-rugs": "Medium: 3 ft × 3 ft",
-    "custom-logo-rugs": "Medium: 3 ft × 3 ft",
   });
 
   const [addedCat, setAddedCat] = useState<string | null>(null);
@@ -74,18 +59,18 @@ export default function ProductsGrid() {
         <div className="max-w-3xl mb-14">
           <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent mb-3">
             <Tag className="w-4 h-4" />
-            <span>Product Categories & Sizes</span>
+            <span>Product Sizes & Specifications</span>
           </div>
           <h2 className="font-heading text-[length:var(--text-h1)] uppercase leading-tight">
-            Custom Tufted & Custom Logo Rugs
+            Custom Tufted Rugs
           </h2>
           <p className="mt-4 text-muted-foreground text-[length:var(--text-body-lg)] leading-relaxed">
-            Choose your preferred category below, select from our 4 available sizes, and configure your order specs.
+            Select from our 4 available sizes below and configure your order specs.
           </p>
         </div>
 
         {/* Product Category Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="max-w-3xl mx-auto">
           {PRODUCTS.map((prod) => (
             <div
               key={prod.id}

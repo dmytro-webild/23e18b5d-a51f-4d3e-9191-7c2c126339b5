@@ -232,7 +232,7 @@ export default function CartDrawer() {
                 <div>
                   <h3 className="font-heading text-2xl uppercase tracking-wide">Secure Order Checkout</h3>
                   <p className="text-xs text-muted-foreground font-mono mt-0.5">
-                    H-Town Rugs • Handcrafted Tufted & Custom Logo Rugs
+                    H-Town Rugs • Handcrafted Tufted Rugs
                   </p>
                 </div>
                 <button

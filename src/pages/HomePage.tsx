@@ -25,8 +25,8 @@ export default function HomePage() {
         <HeroFloatingModel
           model={<RugModel primaryColor="rgb(255, 113, 32)" />}
           title={[
-            "Custom Tufted",
-            "& Logo Rugs"
+            "Handcrafted",
+            "Custom Rugs"
           ]}
           subtitle="Handcrafted in Houston. Custom shapes, custom colors, built to last."
           tags={[
@@ -35,8 +35,8 @@ export default function HomePage() {
               caption: "High density plush yarn"
             },
             {
-              label: "Custom Logo Rugs",
-              caption: "For brands & studios"
+              label: "Bespoke Designs",
+              caption: "For homes & studios"
             }
           ]}
           marker="HOUSTON TX / USA"
@@ -59,12 +59,12 @@ export default function HomePage() {
             }
           ]}
           productLabel="Craftsmanship"
-          productName="Custom Tufted & Logo Rugs"
+          productName="Custom Tufted Rugs"
           productSpec="Hand-carved detail line finish & anti-slip cloth backing"
           stats={[
             {
-              value: "2 Categories",
-              caption: "Tufted & Logo"
+              value: "Hand-Carved",
+              caption: "Detail finishing"
             },
             {
               value: "4 Sizes",
@@ -82,7 +82,7 @@ export default function HomePage() {
           detailsLabel="Materials & Craft"
           details="100% acrylic & wool blend yarn, durable anti-slip felt backing, high-precision hand shearing & custom edge binding"
           descriptionLabel="About H-Town Rugs"
-          description="We craft bespoke hand-tufted art rugs and custom logo rugs for homes, gaming setups, businesses, and creative studios. Upload your artwork or logo reference and we bring it to life in vibrant plush yarn."
+          description="We craft bespoke hand-tufted art rugs for homes, gaming setups, businesses, and creative studios. Upload your artwork reference and we bring it to life in vibrant plush yarn."
           button={{
             text: "Spin 3D Rug"
           }}

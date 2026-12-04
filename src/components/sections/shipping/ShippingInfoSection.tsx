@@ -4,7 +4,7 @@ const SHIPPING_CARDS = [
   {
     icon: Globe,
     title: "Worldwide Shipping Ready",
-    desc: "We prepare all custom rug orders for worldwide delivery with full tracking and insurance coverage.",
+    desc: "We prepare all custom rug orders for worldwide delivery with full tracking and doorstep delivery.",
   },
   {
     icon: Clock,

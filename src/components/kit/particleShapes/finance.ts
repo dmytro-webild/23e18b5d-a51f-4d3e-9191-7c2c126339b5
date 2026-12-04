@@ -121,7 +121,7 @@ const ledger: ShapeBuilder = (count) =>
 export const finance: ParticleSet = {
   id: "finance",
   label: "Finance",
-  industries: ["finance", "fintech", "banking", "investment", "insurance", "accounting", "crypto", "payments", "treasury"],
+  industries: ["finance", "fintech", "banking", "investment", "accounting", "crypto", "payments", "treasury"],
   hero: coins,
   overview: exchange,
   scan: card,

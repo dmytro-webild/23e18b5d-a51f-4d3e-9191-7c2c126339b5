@@ -225,7 +225,7 @@ export const HALO_SHAPES: Record<string, HaloShapeDef> = {
     id: "cube",
     label: "Cube",
     alt: "A glass puzzle cube floating above still water, its layers turning one at a time",
-    industries: ["saas", "software", "ai", "platforms", "productivity", "web3", "fintech", "banking", "data", "insurance", "research", "real estate", "architecture", "interior design"],
+    industries: ["saas", "software", "ai", "platforms", "productivity", "web3", "fintech", "banking", "data", "research", "real estate", "architecture", "interior design"],
     build: cube,
   },
   split: {

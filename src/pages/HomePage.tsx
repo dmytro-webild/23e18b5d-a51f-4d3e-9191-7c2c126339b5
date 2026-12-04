@@ -5,7 +5,6 @@ import TestimonialDragCards from "@/components/sections/testimonial/TestimonialD
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import LoaderGridWordmark from "@/components/loaders/LoaderGridWordmark";
 import RugModel from "@/components/models/RugModel";
-import ProductsGrid from "@/components/sections/products/ProductsGrid";
 import RugCustomizer from "@/components/sections/customizer/RugCustomizer";
 import ShippingInfoSection from "@/components/sections/shipping/ShippingInfoSection";
 import ContactUsSection from "@/components/sections/contact/ContactUsSection";
@@ -90,9 +89,6 @@ export default function HomePage() {
         />
       </div>
 
-      {/* Products & Rug Sizes Section */}
-      <ProductsGrid />
-
       {/* Interactive Custom Rug Studio & Upload Section */}
       <RugCustomizer />
 
@@ -108,16 +104,16 @@ export default function HomePage() {
               label: "Crafted Studio"
             },
             {
-              value: "2",
-              label: "Rug Categories"
+              value: "100%",
+              label: "Hand-Tufted Art"
             },
             {
               value: "4",
               label: "Rug Sizes (2x2 to 5x6)"
             },
             {
-              value: "100%",
-              label: "Hand-Tufted & Carved"
+              value: "Hand-Carved",
+              label: "Detail Lines Finish"
             }
           ]}
         />

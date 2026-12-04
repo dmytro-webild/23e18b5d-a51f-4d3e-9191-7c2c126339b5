@@ -57,7 +57,7 @@ export default function Layout() {
           <Outlet />
         </main>
         <CartDrawer />
-        <BackgroundAudio videoId="MwWrh2O-ktc" />
+        <BackgroundAudio videoId="MwWrh2O-ktc" startTime={82} endTime={136} />
         <footer data-webild-section="Footer" data-section="footer">
           <FooterGiantWordmark
             brand="H-Town Rugs"

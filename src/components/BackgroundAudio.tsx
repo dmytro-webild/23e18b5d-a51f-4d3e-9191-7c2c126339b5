@@ -7,6 +7,8 @@ interface YTPlayerTarget {
   setVolume: (volume: number) => void;
   playVideo: () => Promise<void> | void;
   pauseVideo: () => void;
+  seekTo: (seconds: number, allowSeekAhead?: boolean) => void;
+  getCurrentTime: () => number;
   destroy?: () => void;
 }
 
@@ -47,9 +49,15 @@ declare global {
 
 interface BackgroundAudioProps {
   videoId?: string;
+  startTime?: number; // start time in seconds (default: 82 -> 1:22)
+  endTime?: number;   // end time in seconds (default: 136 -> 2:16)
 }
 
-export default function BackgroundAudio({ videoId = "MwWrh2O-ktc" }: BackgroundAudioProps) {
+export default function BackgroundAudio({
+  videoId = "MwWrh2O-ktc",
+  startTime = 82,
+  endTime = 136,
+}: BackgroundAudioProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
@@ -75,6 +83,8 @@ export default function BackgroundAudio({ videoId = "MwWrh2O-ktc" }: BackgroundA
             autoplay: 1,
             loop: 1,
             playlist: videoId, // Required by YouTube for looping a single video
+            start: startTime,
+            end: endTime,
             controls: 0,
             disablekb: 1,
             fs: 0,
@@ -87,9 +97,12 @@ export default function BackgroundAudio({ videoId = "MwWrh2O-ktc" }: BackgroundA
             onReady: (event: YTPlayerEvent) => {
               if (!isMounted) return;
               setIsPlayerReady(true);
-              // Attempt unmuted play
+              // Attempt unmuted play from startTime
               event.target.unMute();
               event.target.setVolume(80);
+              if (typeof event.target.seekTo === "function") {
+                event.target.seekTo(startTime, true);
+              }
               const playPromise = event.target.playVideo();
               if (playPromise !== undefined && typeof playPromise.then === "function") {
                 playPromise
@@ -111,7 +124,10 @@ export default function BackgroundAudio({ videoId = "MwWrh2O-ktc" }: BackgroundA
                 } else if (event.data === playerState.PAUSED) {
                   setIsPlaying(false);
                 } else if (event.data === playerState.ENDED) {
-                  // Re-trigger play for continuous endless loop
+                  // Seek back to startTime and re-trigger play for continuous loop
+                  if (typeof event.target.seekTo === "function") {
+                    event.target.seekTo(startTime, true);
+                  }
                   event.target.playVideo();
                   setIsPlaying(true);
                 }
@@ -154,7 +170,28 @@ export default function BackgroundAudio({ videoId = "MwWrh2O-ktc" }: BackgroundA
         }
       }
     };
-  }, [videoId, containerId]);
+  }, [videoId, containerId, startTime, endTime]);
+
+  // Interval timer to enforce precise looping range (startTime to endTime)
+  useEffect(() => {
+    if (!isPlaying) return;
+
+    const interval = setInterval(() => {
+      if (playerRef.current && typeof playerRef.current.getCurrentTime === "function") {
+        try {
+          const currentTime = playerRef.current.getCurrentTime();
+          if (currentTime >= endTime) {
+            playerRef.current.seekTo(startTime, true);
+            playerRef.current.playVideo();
+          }
+        } catch {
+          // ignore
+        }
+      }
+    }, 250);
+
+    return () => clearInterval(interval);
+  }, [isPlaying, startTime, endTime]);
 
   // Handle first user interaction to unlock autoplay if browser originally restricted audio
   useEffect(() => {
@@ -163,6 +200,12 @@ export default function BackgroundAudio({ videoId = "MwWrh2O-ktc" }: BackgroundA
       if (playerRef.current && typeof playerRef.current.playVideo === "function") {
         try {
           playerRef.current.unMute();
+          if (typeof playerRef.current.getCurrentTime === "function") {
+            const cur = playerRef.current.getCurrentTime();
+            if (cur < startTime || cur >= endTime) {
+              playerRef.current.seekTo(startTime, true);
+            }
+          }
           playerRef.current.playVideo();
           setIsPlaying(true);
           setIsMuted(false);
@@ -183,7 +226,7 @@ export default function BackgroundAudio({ videoId = "MwWrh2O-ktc" }: BackgroundA
       window.removeEventListener("keydown", handleFirstInteraction);
       window.removeEventListener("scroll", handleFirstInteraction);
     };
-  }, [hasInteracted]);
+  }, [hasInteracted, startTime, endTime]);
 
   const togglePlay = () => {
     if (!playerRef.current) return;
@@ -193,6 +236,12 @@ export default function BackgroundAudio({ videoId = "MwWrh2O-ktc" }: BackgroundA
         setIsPlaying(false);
       } else {
         playerRef.current.unMute();
+        if (typeof playerRef.current.getCurrentTime === "function") {
+          const cur = playerRef.current.getCurrentTime();
+          if (cur < startTime || cur >= endTime) {
+            playerRef.current.seekTo(startTime, true);
+          }
+        }
         playerRef.current.playVideo();
         setIsPlaying(true);
         setIsMuted(false);
@@ -272,7 +321,7 @@ export default function BackgroundAudio({ videoId = "MwWrh2O-ktc" }: BackgroundA
                 H-Town Vibe
               </span>
               <span className="text-[9px] text-white/60 leading-tight">
-                {isPlaying ? "Looping Background Audio" : "Tap Play to Listen"}
+                {isPlaying ? "Looping Background Audio (1:22 - 2:16)" : "Tap Play to Listen"}
               </span>
             </div>
           </div>

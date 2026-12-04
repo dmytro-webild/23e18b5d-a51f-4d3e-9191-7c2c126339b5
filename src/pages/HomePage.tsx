@@ -1,379 +1,196 @@
 import HeroFloatingModel from "@/components/sections/hero/HeroFloatingModel";
 import AboutInkStatement from "@/components/sections/about/AboutInkStatement";
-import ServicesTiltBento from "@/components/sections/features/ServicesTiltBento";
 import CtaScrubStatement from "@/components/sections/statement/CtaScrubStatement";
 import TestimonialDragCards from "@/components/sections/testimonial/TestimonialDragCards";
-import PricingOutlineTiers from "@/components/sections/pricing/PricingOutlineTiers";
-import ContactOutlineForm from "@/components/sections/contact/ContactOutlineForm";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import LoaderGridWordmark from "@/components/loaders/LoaderGridWordmark";
+import RugModel from "@/components/models/RugModel";
+import ProductsGrid from "@/components/sections/products/ProductsGrid";
+import RugCustomizer from "@/components/sections/customizer/RugCustomizer";
+import ShippingInfoSection from "@/components/sections/shipping/ShippingInfoSection";
+import ContactUsSection from "@/components/sections/contact/ContactUsSection";
 
 export default function HomePage() {
   return (
     <>
-      <ScrollToneBackdrop
-
-      />
+      <ScrollToneBackdrop />
 
       <LoaderGridWordmark
-        brand="Funkel"
-        status="Shaking up the fizz"
+        brand="H-Town Rugs"
+        status="Tufting Custom Rugs"
       />
 
+      {/* Hero Section */}
       <div id="hero" data-webild-section="HeroFloatingModel" data-webild-section-id="HeroFloatingModel-1" data-section="hero" data-scene>
         <HeroFloatingModel
-          modelSrc="https://storage.googleapis.com/webild/default/models/can/model.f6f3982ffc0d.glb"
+          model={<RugModel primaryColor="rgb(255, 113, 32)" />}
           title={[
-            "Seriously",
-            "Fizzy"
+            "Custom Tufted",
+            "& Logo Rugs"
           ]}
-          subtitle="Craft soda brewed in Berlin with real fruit and roots."
+          subtitle="Handcrafted in Houston. Custom shapes, custom colors, built to last."
           tags={[
             {
-              label: "Small batch",
-              caption: "Brewed in Kreuzberg"
+              label: "100% Hand-Tufted",
+              caption: "High density plush yarn"
             },
             {
-              label: "Real ginger",
-              caption: "Pressed every week"
+              label: "Custom Logo Rugs",
+              caption: "For brands & studios"
             }
           ]}
-          marker="52.49 N / 13.42 E"
+          marker="HOUSTON TX / USA"
           strip={[
             {
-              value: "330 ml",
-              caption: "Per can"
-            },
-            {
-              value: "4.8 g",
-              caption: "Sugar per 100 ml"
-            },
-            {
-              value: "5",
-              caption: "Ingredients"
-            },
-            {
-              value: "DE",
-              caption: "Made in Berlin"
+              value: "2x2 to 5x6",
+              caption: "Rug sizes"
             },
             {
               value: "100%",
-              caption: "Recyclable can"
+              caption: "Handcrafted tufting"
+            },
+            {
+              value: "Global",
+              caption: "Worldwide shipping"
+            },
+            {
+              value: "Custom",
+              caption: "Die-cut shapes"
             }
           ]}
-          productLabel="Craft soda"
-          productName="Blood Orange Ginger"
-          productSpec="330 ml, lightly sweetened with cane sugar"
+          productLabel="Craftsmanship"
+          productName="Custom Tufted & Logo Rugs"
+          productSpec="Hand-carved detail line finish & anti-slip cloth backing"
           stats={[
             {
-              value: "330 ml",
-              caption: "Per can"
+              value: "2 Categories",
+              caption: "Tufted & Logo"
             },
             {
-              value: "16 g",
-              caption: "Cane sugar"
+              value: "4 Sizes",
+              caption: "Small to Custom"
             },
             {
-              value: "5",
-              caption: "Ingredients"
+              value: "Heavy",
+              caption: "Non-slip backing"
             },
             {
-              value: "68 kcal",
-              caption: "Energy"
+              value: "Plush",
+              caption: "High density yarn"
             }
           ]}
-          detailsLabel="Ingredients"
-          details="Carbonated water, blood orange juice, cane sugar, fresh ginger, lemon juice"
-          descriptionLabel="About the can"
-          description="Sicilian blood oranges meet a hard kick of fresh ginger, brewed in small batches and carbonated until it bites back. A third of the sugar of a regular soda, none of the syrup."
+          detailsLabel="Materials & Craft"
+          details="100% acrylic & wool blend yarn, durable anti-slip felt backing, high-precision hand shearing & custom edge binding"
+          descriptionLabel="About H-Town Rugs"
+          description="We craft bespoke hand-tufted art rugs and custom logo rugs for homes, gaming setups, businesses, and creative studios. Upload your artwork or logo reference and we bring it to life in vibrant plush yarn."
           button={{
-            text: "Spin the can"
+            text: "Spin 3D Rug"
           }}
           introDelay={1}
         />
       </div>
 
+      {/* Products & Rug Sizes Section */}
+      <ProductsGrid />
+
+      {/* Interactive Custom Rug Studio & Upload Section */}
+      <RugCustomizer />
+
+      {/* About Section */}
       <div id="about" data-webild-section="AboutInkStatement" data-webild-section-id="AboutInkStatement-1" data-section="about">
         <AboutInkStatement
-          label="About Funkel"
-          title="Soda the way it used to taste, before syrup took over"
-          description="Funkel started in a Kreuzberg kitchen with a pot of ginger, a crate of oranges and a soda siphon. We still brew every batch by hand from whole fruit, roots and spices, sweeten it lightly with cane sugar and can it the same week. No concentrates, no artificial flavour, no colourings. Just bold soda with a short ingredient list you can read in one breath."
+          label="About H-Town Rugs"
+          title="Transforming your ideas & logos into handcrafted tufted art"
+          description="At H-Town Rugs, every rug starts with a blank canvas and a tufting gun. We hand-select high-density yarns, trace your artwork or company logo with surgical precision, and carve every detail line by hand for a bold 3D pop effect. Whether you need a custom room decor rug or a crisp logo rug for your brand studio, we deliver museum-quality tufting built for everyday life."
           stats={[
             {
-              value: "2020",
-              label: "Founded"
+              value: "Houston",
+              label: "Crafted Studio"
             },
             {
-              value: "6",
-              label: "Flavours"
+              value: "2",
+              label: "Rug Categories"
             },
             {
-              value: "5",
-              label: "Ingredients max"
+              value: "4",
+              label: "Rug Sizes (2x2 to 5x6)"
             },
             {
-              value: "0",
-              label: "Concentrates"
+              value: "100%",
+              label: "Hand-Tufted & Carved"
             }
           ]}
         />
       </div>
 
-      <div id="services" data-webild-section="ServicesTiltBento" data-webild-section-id="ServicesTiltBento-1" data-section="services">
-        <ServicesTiltBento
-          label="Where to find us"
-          sublabel="Cans, plus swing-top bottles for bars"
-          title="Funkel for every fridge"
-          counterLabel="All services"
-          imageSrc="https://storage.googleapis.com/webild/default/templates/craft-soda-brand/arrangement-with-delicious-mezcal-beverage-1600.webp"
-          imageAlt="Iced orange soda in the sun with fresh orange wedges"
-          items={[
-            {
-              title: "Shops and delis",
-              description: "Weekly drops of cans and trays to Spätis, delis and grocers.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/craft-soda-brand/beautiful-young-woman-shopping-food-1600.webp",
-              imageAlt: "Shopper reaching into a chilled drinks fridge",
-              href: "#contact"
-            },
-            {
-              title: "Bars and clubs",
-              description: "Swing-top bottles, mixer cans and branded fridges for late service.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/craft-soda-brand/close-up-woman-s-hand-making-1600.webp",
-              imageAlt: "Bartender pouring a highball with lime on the bar counter",
-              href: "#contact"
-            },
-            {
-              title: "Office fridges",
-              description: "A mixed crate on a schedule that suits your team.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/craft-soda-brand/front-view-friends-spending-time-together-1600.webp",
-              imageAlt: "Colleagues on a break with cold drinks and pastries",
-              href: "#contact"
-            },
-            {
-              title: "Festivals",
-              description: "Ice-cold cans and a pop-up bar for launches and open airs.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/craft-soda-brand/smiley-woman-toasting-beer-with-her-1600.webp",
-              imageAlt: "Friends toasting with glass bottles outdoors in the sun",
-              href: "#contact"
-            },
-            {
-              title: "Restaurants",
-              description: "Our sodas on the menu, paired with your kitchen.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/craft-soda-brand/close-up-view-friends-eating-1600.webp",
-              imageAlt: "Guests sharing plates and cold drinks at a wooden table",
-              href: "#contact"
-            },
-            {
-              title: "Collabs",
-              description: "Limited flavours brewed with chefs, bars and artists.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/craft-soda-brand/woman-is-holding-glass-iced-cocktail-1600.webp",
-              imageAlt: "Iced orange soda garnished with rosemary",
-              href: "#contact"
-            }
-          ]}
-        />
-      </div>
-
+      {/* Call to Action Banner */}
       <div id="cta" data-webild-section="CtaScrubStatement" data-webild-section-id="CtaScrubStatement-1" data-section="cta" data-scene>
         <CtaScrubStatement
-          title="Pop it, feel it"
-          accentWord="feel"
-          tag="Order now"
-          subline="Ships across Germany in 48 hours"
+          title="Bring your design to life"
+          accentWord="life"
+          tag="Custom Tufting"
+          subline="Prepared for worldwide shipping with full tracking"
           primaryButton={{
-            text: "Order a crate",
-            href: "#pricing"
+            text: "Upload Your Design",
+            href: "#customizer"
           }}
           items={[
             {
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/craft-soda-brand/bright-orange-fresh-drink-glass-1600.webp",
-              imageAlt: "Ice cold orange soda in a glass"
+              imageSrc: "https://img.b2bpic.net/free-photo/fabric-texture-background_1385-1247.jpg",
+              imageAlt: "Fabric texture for the background"
             }
           ]}
-          cardImageSrc="https://storage.googleapis.com/webild/default/templates/craft-soda-brand/woman-80s-aesthetic-summer-clothing-1600.webp"
-          cardImageAlt="Woman in sunglasses sipping an orange soda in the sun"
+          cardImageSrc="https://storage.googleapis.com/webild/users/user_3MyvQ6R5MY5S5yvBkwlx4FtEwEp/uploaded-1796343297354-izoawca4.png"
+          cardImageAlt="H-Town Rugs Logo"
         />
       </div>
 
+      {/* Testimonials */}
       <div id="testimonial" data-webild-section="TestimonialDragCards" data-webild-section-id="TestimonialDragCards-1" data-section="testimonial">
         <TestimonialDragCards
-          title="Loved from Späti to cocktail bar"
-          tag="Heard at the counter"
-          subline="From shops, bars and kitchens"
-          asideImageSrc="https://storage.googleapis.com/webild/default/templates/craft-soda-brand/male-bartender-adding-cherry-into-drink-1600.webp"
-          asideImageAlt="Bartender garnishing a tall drink"
+          title="Loved by Creators, Studios & Businesses"
+          tag="Client Reviews"
+          subline="From gaming setups to corporate lobbies"
+          asideImageSrc="photo://artisan using tufting gun creating custom tufted rug"
+          asideImageAlt="Artisan tufting a rug in studio"
           items={[
             {
-              quote: "The blood orange ginger outsells every cola in our fridge. People buy one, then come back for a four pack.",
-              name: "Lucia Ferreira",
-              role: "Owner, Feinkost am Kanal",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/craft-soda-brand/portrait-woman-farmer-selling-healthy-food-1600.webp",
-              imageAlt: "Portrait of Lucia Ferreira"
+              quote: "Our custom logo rug turned out insanely clean! The lines are super sharp and the yarn feels amazingly soft in our reception space.",
+              name: "Marcus Vance",
+              role: "Founder, Apex Creative Studio",
+              imageSrc: "https://img.b2bpic.net/free-photo/front-view-woman-restoring-wooden-furniture_23-2150062538.jpg",
+              imageAlt: "Front view woman restoring wooden furniture"
             },
             {
-              quote: "It is the only craft soda that holds its fizz in a highball. Our ginger mule is built on it now.",
-              name: "Jonas Reid",
-              role: "Head bartender, Bar Elf",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/craft-soda-brand/close-up-bartender-cocktail-shaker-1600.webp",
-              imageAlt: "Portrait of Jonas Reid"
+              quote: "I sent over a custom anime artwork file and H-Town Rugs reproduced every color gradient perfectly. The hand carving makes it pop!",
+              name: "Elena Rostova",
+              role: "Streamer & Content Creator",
+              imageSrc: "https://img.b2bpic.net/free-photo/full-shot-people-looking-flowers_23-2149005399.jpg",
+              imageAlt: "Full shot people looking at flowers"
             },
             {
-              quote: "Short ingredient list, bold flavour and a can that jumps off the shelf. Easy to stock, easy to sell.",
-              name: "Mara Voss",
-              role: "Bakery stall, Markthalle Neun",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/craft-soda-brand/concentrated-young-lady-baker-standing-with-1600.webp",
-              imageAlt: "Portrait of Mara Voss"
+              quote: "Ordered the 4x4 ft Custom Logo Rug for our coffee shop entrance. Customers ask about it every single day. Top tier craft!",
+              name: "David Chen",
+              role: "Owner, Grid Coffee Houston",
+              imageSrc: "https://img.b2bpic.net/free-photo/full-shot-people-looking-flowers_23-2149005399.jpg",
+              imageAlt: "Full shot people looking at flowers"
             },
             {
-              quote: "We replaced every soft drink in the office with a mixed crate. The rhubarb goes first every week.",
-              name: "Marco Sousa",
-              role: "Office manager, Studio Haven",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/craft-soda-brand/young-handsome-smiling-man-sitting-open-1600.webp",
-              imageAlt: "Portrait of Marco Sousa"
-            },
-            {
-              quote: "Real ginger heat, not too sweet. It is what I reach for after a long shift instead of a beer.",
-              name: "Ines Rocha",
-              role: "Chef, Kantine Ost",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/craft-soda-brand/medium-shot-smiley-woman-cutting-onion-1600.webp",
-              imageAlt: "Portrait of Ines Rocha"
-            },
-            {
-              quote: "Deliveries are always on time and the crates stack neatly behind the bar. Small things that add up.",
-              name: "Priya Nair",
-              role: "Café owner, Kiez Kaffee",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/craft-soda-brand/portrait-nerdy-waitress-work-1600.webp",
-              imageAlt: "Portrait of Priya Nair"
+              quote: "The ordering process was smooth, and shipping was fast. The anti-slip backing keeps it locked in place on our hardwood floors.",
+              name: "Samantha Wright",
+              role: "Interior Designer",
+              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-woman-creating-vision-board_23-2150061921.jpg",
+              imageAlt: "Medium shot woman creating vision board"
             }
           ]}
         />
       </div>
 
-      <div id="pricing" data-webild-section="PricingOutlineTiers" data-webild-section-id="PricingOutlineTiers-1" data-section="pricing">
-        <PricingOutlineTiers
-          label="Crates delivered to your door"
-          sublabel="Pause or stop any time"
-          title="Pick your crate"
-          items={[
-            {
-              tag: "Monthly crate",
-              name: "Taster",
-              price: "€26",
-              unit: "/ month",
-              stats: [
-                {
-                  value: "12",
-                  label: "Cans"
-                },
-                {
-                  value: "€4.90",
-                  label: "Delivery"
-                },
-                {
-                  value: "3",
-                  label: "Flavours"
-                },
-                {
-                  value: "Any time",
-                  label: "Pause"
-                }
-              ],
-              features: [
-                "Mix your flavours",
-                "Skip any month",
-                "Recyclable crate"
-              ],
-              button: {
-                text: "Start a crate",
-                href: "#pricing"
-              }
-            },
-            {
-              tag: "Monthly crate",
-              name: "Party",
-              price: "€46",
-              unit: "/ month",
-              stats: [
-                {
-                  value: "24",
-                  label: "Cans"
-                },
-                {
-                  value: "Free",
-                  label: "Delivery"
-                },
-                {
-                  value: "6",
-                  label: "Flavours"
-                },
-                {
-                  value: "Any time",
-                  label: "Pause"
-                }
-              ],
-              features: [
-                "Mix your flavours",
-                "Skip any month",
-                "Limited drops first"
-              ],
-              button: {
-                text: "Start a crate",
-                href: "#pricing"
-              }
-            },
-            {
-              tag: "Every two weeks",
-              name: "Office",
-              price: "€98",
-              unit: "/ month",
-              stats: [
-                {
-                  value: "72",
-                  label: "Cans"
-                },
-                {
-                  value: "Free",
-                  label: "Delivery"
-                },
-                {
-                  value: "6",
-                  label: "Flavours"
-                },
-                {
-                  value: "On loan",
-                  label: "Fridge"
-                }
-              ],
-              features: [
-                "One monthly invoice",
-                "Restocked by us",
-                "Limited drops first"
-              ],
-              button: {
-                text: "Talk to us",
-                href: "#contact"
-              }
-            }
-          ]}
-        />
-      </div>
+      {/* Worldwide Shipping Info */}
+      <ShippingInfoSection />
 
-      <div id="contact" data-webild-section="ContactOutlineForm" data-webild-section-id="ContactOutlineForm-1" data-section="contact">
-        <ContactOutlineForm
-          title="Stock Funkel in your fridge"
-          fields={{
-            name: "Name",
-            email: "Email",
-            message: "Message"
-          }}
-          button={{
-            text: "Send message"
-          }}
-          note="*We reply within two working days"
-          imageSrc="https://storage.googleapis.com/webild/default/templates/craft-soda-brand/fruit-juice-milk-1600.webp"
-          imageAlt="Bottled drinks chilling in a wooden ice tub"
-        />
-      </div>
+      {/* Contact Us Section */}
+      <ContactUsSection />
     </>
   );
 }

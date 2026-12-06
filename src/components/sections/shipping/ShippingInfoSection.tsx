@@ -31,7 +31,7 @@ const CARE_TIPS = [
 
 export default function ShippingInfoSection() {
   return (
-    <section id="shipping" className="py-20 bg-background relative border-t border-border">
+    <section id="shipping" className="py-20 bg-transparent relative border-t border-border">
       <div className="w-[var(--container)] mx-auto px-4">
         {/* Section Header */}
         <div className="max-w-3xl mb-12">

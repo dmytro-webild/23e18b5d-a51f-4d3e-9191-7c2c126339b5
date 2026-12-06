@@ -5,7 +5,7 @@ export default function ContactUsSection() {
   const form = useSiteForm();
 
   return (
-    <section id="contact" className="py-20 bg-background relative border-t border-border">
+    <section id="contact" className="py-20 bg-transparent relative border-t border-border">
       <div className="w-[var(--container)] mx-auto px-4">
         {/* Header */}
         <div className="max-w-3xl mb-12">

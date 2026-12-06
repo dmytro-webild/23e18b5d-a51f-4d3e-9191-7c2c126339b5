@@ -81,7 +81,7 @@ const CtaScrubStatement = ({
           </div>
         </div>
 
-        <div className="bg-background">
+        <div className="bg-transparent">
         <BlurReveal
           delay={0.1}
           className="grid grid-cols-2 gap-px bg-line lg:h-[calc(80svh+var(--gap))] lg:grid-rows-[35svh_1fr]"

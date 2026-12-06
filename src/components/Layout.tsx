@@ -49,7 +49,7 @@ export default function Layout() {
   return (
     <CartProvider>
       <ChromeMovingBackground />
-      <div className="relative isolate min-h-svh flex flex-col bg-background/85 text-foreground">
+      <div className="relative isolate min-h-svh flex flex-col bg-transparent text-foreground">
         <HeaderWithCart />
         <main className="flex-grow">
           <Outlet />

@@ -65,7 +65,7 @@ export default function RugCustomizer() {
   };
 
   return (
-    <section id="customizer" className="py-20 bg-background relative overflow-hidden border-t border-border">
+    <section id="customizer" className="py-20 bg-transparent relative overflow-hidden border-t border-border">
       <div className="w-[var(--container)] mx-auto px-4">
         {/* Section Header */}
         <div className="max-w-3xl mb-12">

@@ -91,7 +91,7 @@ const FooterGiantWordmark = ({
           </div>
 
           {subscribe && (
-            <form onSubmit={form.onSubmit} className="col-span-2 flex flex-col gap-[clamp(1.25rem,2vw,1.75rem)] bg-background p-[clamp(1.25rem,2.5vw,2.25rem)] lg:col-span-3 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-[clamp(2rem,5vw,6rem)]">
+            <form onSubmit={form.onSubmit} className="col-span-2 flex flex-col gap-[clamp(1.25rem,2vw,1.75rem)] bg-card p-[clamp(1.25rem,2.5vw,2.25rem)] lg:col-span-3 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-[clamp(2rem,5vw,6rem)]">
               {form.honeypot}
               <BlurReveal as="div" className="flex min-w-0 flex-col gap-[clamp(1rem,1.5vw,1.5rem)]">
                 {subscribe.title && <p className="text-balance text-[length:var(--text-label)] uppercase leading-[1.15] [font-family:var(--font-label)]">{subscribe.title}</p>}
@@ -116,7 +116,7 @@ const FooterGiantWordmark = ({
           )}
 
           {columns.map((column, index) => (
-            <div key={index} className="flex min-w-0 flex-col gap-[clamp(1rem,1.5vw,1.5rem)] bg-background p-[clamp(1.25rem,2.5vw,2.25rem)]">
+            <div key={index} className="flex min-w-0 flex-col gap-[clamp(1rem,1.5vw,1.5rem)] bg-card p-[clamp(1.25rem,2.5vw,2.25rem)]">
               <BlurReveal as="p" delay={index * 0.1} className="whitespace-nowrap text-[length:var(--text-small)] uppercase leading-none text-muted-foreground [font-family:var(--font-label)]">{column.title}</BlurReveal>
               <BlurReveal as="ul" delay={index * 0.1 + 0.05} className="flex flex-col gap-2.5">
                 {column.links.map((link, linkIndex) => (
@@ -131,7 +131,7 @@ const FooterGiantWordmark = ({
           ))}
 
           {socials.length > 0 && (
-            <div className="flex min-w-0 flex-col bg-background p-[clamp(1.25rem,2.5vw,2.25rem)] lg:items-end">
+            <div className="flex min-w-0 flex-col bg-card p-[clamp(1.25rem,2.5vw,2.25rem)] lg:items-end">
               <BlurReveal as="ul" delay={columns.length * 0.1} className="flex flex-col gap-2.5 lg:items-end">
                 {socials.map((link, index) => (
                   <li key={index}>
@@ -150,7 +150,7 @@ const FooterGiantWordmark = ({
               key={`fill-${index}`}
               aria-hidden
               className={cn(
-                "min-h-[6rem] bg-background bg-[radial-gradient(color-mix(in_srgb,var(--foreground)_22%,transparent)_1px,transparent_1.5px)] bg-[length:10px_10px]",
+                "min-h-[6rem] bg-card bg-[radial-gradient(color-mix(in_srgb,var(--foreground)_22%,transparent)_1px,transparent_1.5px)] bg-[length:10px_10px]",
                 index < smFill ? "block" : "hidden",
                 index < lgFill ? "lg:block" : "lg:hidden",
               )}
@@ -158,7 +158,7 @@ const FooterGiantWordmark = ({
           ))}
 
           {hasLegal && (
-            <BlurReveal as="div" className="col-span-2 flex flex-col gap-3 bg-background px-[clamp(1.25rem,2.5vw,2.25rem)] py-[clamp(1rem,1.5vw,1.5rem)] lg:col-span-4 lg:flex-row lg:items-center lg:justify-between">
+            <BlurReveal as="div" className="col-span-2 flex flex-col gap-3 bg-card px-[clamp(1.25rem,2.5vw,2.25rem)] py-[clamp(1rem,1.5vw,1.5rem)] lg:col-span-4 lg:flex-row lg:items-center lg:justify-between">
               {legal?.text && <p className="text-balance text-[length:var(--text-small)] uppercase leading-[1.4] text-muted-foreground [font-family:var(--font-label)]">{legal.text}</p>}
               {legal?.links && legal.links.length > 0 && (
                 <ul className="flex flex-wrap gap-x-[clamp(1rem,2vw,1.5rem)] gap-y-2">
@@ -188,10 +188,10 @@ const FooterGiantWordmark = ({
           className="relative flex items-center justify-center overflow-hidden rounded-[var(--radius-card)] border border-line px-[clamp(1.25rem,3vw,3rem)] py-[clamp(2rem,4vw,4rem)] text-[length:var(--text-display)] uppercase leading-[0.9] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
         >
           <div aria-hidden="true" className="absolute inset-0 grid grid-cols-2 gap-px bg-line lg:grid-cols-4">
-            <div className="bg-background" />
-            <div className="bg-background" />
-            <div className="hidden bg-background lg:block" />
-            <div className="hidden bg-background lg:block" />
+            <div className="bg-card" />
+            <div className="bg-card" />
+            <div className="hidden bg-card lg:block" />
+            <div className="hidden bg-card lg:block" />
           </div>
           <div ref={wordRef} aria-hidden="true" className="relative flex whitespace-nowrap pb-[0.15em] -mb-[0.15em]">
             {Array.from(brand).map((char) => {

@@ -2,16 +2,6 @@ import React, { useState } from "react";
 import { useCart } from "@/utils/useCart";
 import { Upload, Check, Sparkles, ShieldCheck, ArrowRight } from "lucide-react";
 
-const CATEGORIES = [
-  {
-    id: "Custom Tufted Rugs",
-    name: "Custom Tufted Rugs",
-    description: "Anime, characters, abstract art, pop culture, and bespoke interior room rugs.",
-    badge: "Popular for Homes & Decor",
-    image: "photo://custom tufted colorful handmade room rug anime art",
-  },
-];
-
 const SIZES = [
   { id: "Small: 2 ft × 2 ft", label: "Small", dimensions: "2 ft × 2 ft", desc: "Perfect for accents, desks, small nooks" },
   { id: "Medium: 3 ft × 3 ft", label: "Medium", dimensions: "3 ft × 3 ft", desc: "Great for doorways, gaming setups, chairs" },
@@ -22,7 +12,6 @@ const SIZES = [
 export default function RugCustomizer() {
   const { addToCart } = useCart();
 
-  const [selectedCategory, setSelectedCategory] = useState("Custom Tufted Rugs");
   const [selectedSize, setSelectedSize] = useState("Medium: 3 ft × 3 ft");
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -51,7 +40,7 @@ export default function RugCustomizer() {
   const handleAddToCart = (e: React.FormEvent) => {
     e.preventDefault();
     addToCart({
-      category: selectedCategory,
+      category: "Custom Tufted Rugs",
       size: selectedSize,
       imageName: uploadedFile ? uploadedFile.name : "Customer Reference Upload",
       imagePreview: previewUrl ?? undefined,
@@ -68,7 +57,7 @@ export default function RugCustomizer() {
     <section id="customizer" className="py-20 bg-transparent relative overflow-hidden border-t border-border">
       <div className="w-[var(--container)] mx-auto px-4">
         {/* Section Header */}
-        <div className="max-w-3xl mb-12">
+        <div className="max-w-3xl mb-10">
           <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent mb-3">
             <Sparkles className="w-4 h-4" />
             <span>Interactive Rug Studio</span>
@@ -77,57 +66,18 @@ export default function RugCustomizer() {
             Design & Upload Your Custom Rug
           </h2>
           <p className="mt-4 text-muted-foreground text-[length:var(--text-body-lg)] leading-relaxed">
-            Select your rug category, pick from our standard or custom sizes, and upload your design, logo, or artwork reference.
+            Pick from our standard or custom sizes and upload your design, logo, or artwork reference.
           </p>
         </div>
 
         <form onSubmit={handleAddToCart} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Main Controls (Step 1, 2, 3) */}
+          {/* Main Controls (Step 1, 2) */}
           <div className="lg:col-span-7 space-y-8">
-            {/* Step 1: Category */}
+            {/* Step 1: Rug Sizes */}
             <div className="kit-card p-6 space-y-4">
               <div className="flex items-center gap-2 font-heading text-lg uppercase">
                 <span className="w-7 h-7 rounded-full bg-accent text-accent-foreground font-mono text-sm flex items-center justify-center font-bold">
                   1
-                </span>
-                <h3>Select Rug Category</h3>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4">
-                {CATEGORIES.map((cat) => {
-                  const isSelected = selectedCategory === cat.id;
-                  return (
-                    <div
-                      key={cat.id}
-                      onClick={() => setSelectedCategory(cat.id)}
-                      className={`p-4 rounded-xl border transition-all cursor-pointer flex flex-col justify-between space-y-3 ${
-                        isSelected
-                          ? "border-accent bg-accent/10 ring-2 ring-accent"
-                          : "border-border bg-card hover:border-accent/50"
-                      }`}
-                    >
-                      <div>
-                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-muted text-muted-foreground font-semibold">
-                          {cat.badge}
-                        </span>
-                        <h4 className="font-heading text-base uppercase mt-2">{cat.name}</h4>
-                        <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{cat.description}</p>
-                      </div>
-                      <div className="flex items-center justify-between pt-2 border-t border-border/40 text-xs">
-                        <span className="font-mono text-accent font-semibold">{isSelected ? "Selected" : "Select Category"}</span>
-                        {isSelected && <Check className="w-4 h-4 text-accent" />}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Step 2: Rug Sizes */}
-            <div className="kit-card p-6 space-y-4">
-              <div className="flex items-center gap-2 font-heading text-lg uppercase">
-                <span className="w-7 h-7 rounded-full bg-accent text-accent-foreground font-mono text-sm flex items-center justify-center font-bold">
-                  2
                 </span>
                 <h3>Select Rug Size</h3>
               </div>
@@ -158,12 +108,12 @@ export default function RugCustomizer() {
               </div>
             </div>
 
-            {/* Step 3: Custom Design Upload */}
+            {/* Step 2: Custom Design Upload */}
             <div className="kit-card p-6 space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-center gap-2 font-heading text-lg uppercase">
                   <span className="w-7 h-7 rounded-full bg-accent text-accent-foreground font-mono text-sm flex items-center justify-center font-bold">
-                    3
+                    2
                   </span>
                   <h3>Upload Design or Logo Reference</h3>
                 </div>
@@ -236,11 +186,6 @@ export default function RugCustomizer() {
               </div>
 
               <div className="space-y-3 text-sm">
-                <div className="flex justify-between items-center py-2 border-b border-border/40">
-                  <span className="text-muted-foreground font-mono text-xs uppercase">Rug Category</span>
-                  <span className="font-bold uppercase text-foreground">{selectedCategory}</span>
-                </div>
-
                 <div className="flex justify-between items-center py-2 border-b border-border/40">
                   <span className="text-muted-foreground font-mono text-xs uppercase">Selected Size</span>
                   <span className="font-mono text-xs font-bold text-accent bg-accent/10 px-2.5 py-1 rounded">

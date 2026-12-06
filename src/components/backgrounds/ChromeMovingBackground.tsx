@@ -24,7 +24,7 @@ uniform vec2 u_resolution;
 uniform float u_time;
 uniform vec2 u_mouse;
 
-// Simplex-like 3D noise for liquid surface displacement
+// 3D Simplex-like hash for smooth organic noise
 vec3 hash3(vec3 p) {
   p = vec3(dot(p, vec3(127.1, 311.7, 74.7)),
            dot(p, vec3(269.5, 183.3, 246.1)),
@@ -46,84 +46,109 @@ float noise(vec3 p) {
                      dot(hash3(i + vec3(1.0,1.0,1.0)), f - vec3(1.0,1.0,1.0)), u.x), u.y), u.z);
 }
 
-// Liquid chrome height displacement field
-float chromeHeight(vec2 st, float t) {
-  vec2 p = st * 1.8;
-  vec2 m = (u_mouse - 0.5) * 0.35;
+float fbm(vec3 p) {
+  float v = 0.0;
+  float a = 0.5;
+  for (int i = 0; i < 4; i++) {
+    v += a * noise(p);
+    p *= 2.04;
+    a *= 0.5;
+  }
+  return v;
+}
+
+// Tubular organic liquid chrome surface displacement field matching reference image
+float liquidChromeField(vec2 p, float t) {
+  vec2 m = (u_mouse - 0.5) * 0.45;
   p += m;
-
-  float q = noise(vec3(p, t * 0.2));
+  
+  float angle = t * 0.08;
+  mat2 rot = mat2(cos(angle), -sin(angle), sin(angle), cos(angle));
+  vec2 q = rot * p * 1.5;
+  
+  float n1 = fbm(vec3(q * 1.1, t * 0.18));
   vec2 r = vec2(
-    noise(vec3(p + vec2(q, q) + vec2(1.7, 9.2), t * 0.15)),
-    noise(vec3(p + vec2(q, q) + vec2(8.3, 2.8), t * 0.2))
+    fbm(vec3(q + vec2(n1, n1) + vec2(1.7, 9.2), t * 0.14)),
+    fbm(vec3(q + vec2(n1, n1) + vec2(8.3, 2.8), t * 0.16))
   );
-
-  float h = noise(vec3(p + r * 2.0, t * 0.12));
-  h += 0.45 * sin(p.x * 2.8 + t * 0.35) * cos(p.y * 2.2 - t * 0.25);
-  h += 0.22 * sin(p.x * 5.5 - p.y * 3.8 + t * 0.5);
-  return h;
+  
+  float f = fbm(vec3(q + r * 2.3, t * 0.12));
+  
+  // Concentric liquid chrome tubular ridges
+  float ridge = sin(f * 9.5 + t * 0.3);
+  ridge = abs(ridge);
+  ridge = pow(1.0 - ridge, 2.0);
+  
+  return ridge * 0.85 + f * 0.35;
 }
 
 void main() {
   vec2 st = (gl_FragCoord.xy - 0.5 * u_resolution.xy) / min(u_resolution.x, u_resolution.y);
-  float t = u_time * 0.4;
+  float t = u_time * 0.5;
 
-  // Background grid/tech line pattern inspired by reference image
-  vec2 gridSt = gl_FragCoord.xy / u_resolution.xy;
-  vec2 gridLines = abs(fract(gridSt * 20.0 - vec2(0.0, t * 0.08)) - 0.5) / fwidth(gridSt * 20.0);
-  float gridPattern = 1.0 - min(gridLines.x, gridLines.y);
-  gridPattern = smoothstep(0.0, 1.2, gridPattern) * 0.06;
+  // Background glowing grid/tech bars inspired by reference image
+  // Cyan-blue light grid (Top-Left)
+  vec2 grid1 = st * 3.8 + vec2(t * 0.06, -t * 0.06);
+  float cyanBar = smoothstep(0.09, 0.0, abs(fract(grid1.x + grid1.y) - 0.5) - 0.035);
+  float cyanGlow = exp(-length(st - vec2(-0.45, 0.45)) * 1.4) * 1.4;
+  vec3 bgCyan = vec3(0.0, 0.9, 1.0) * (cyanBar * 1.5 + cyanGlow * 0.7);
 
-  // Surface normals via finite difference derivative
-  float e = 0.0035;
-  float hC = chromeHeight(st, t);
-  float hR = chromeHeight(st + vec2(e, 0.0), t);
-  float hU = chromeHeight(st + vec2(0.0, e), t);
+  // Hot magenta-pink light grid (Bottom-Right)
+  vec2 grid2 = st * 3.8 + vec2(-t * 0.06, t * 0.06);
+  float magBar = smoothstep(0.09, 0.0, abs(fract(grid2.x - grid2.y) - 0.5) - 0.035);
+  float magGlow = exp(-length(st - vec2(0.45, -0.45)) * 1.4) * 1.4;
+  vec3 bgMagenta = vec3(1.0, 0.2, 0.85) * (magBar * 1.5 + magGlow * 0.7);
 
-  vec3 N = normalize(vec3((hC - hR) / e, (hC - hU) / e, 0.14));
+  // Deep obsidian background
+  vec3 bgCol = vec3(0.04, 0.04, 0.07) + bgCyan * 0.5 + bgMagenta * 0.5;
 
-  // Reflection vector & view vector
+  // Compute normals for liquid chrome metallic height surface
+  float eps = 0.003;
+  float h  = liquidChromeField(st, t);
+  float hX = liquidChromeField(st + vec2(eps, 0.0), t);
+  float hY = liquidChromeField(st + vec2(0.0, eps), t);
+
+  vec3 N = normalize(vec3((h - hX) / eps, (h - hY) / eps, 0.12));
   vec3 V = vec3(0.0, 0.0, 1.0);
   vec3 R = reflect(-V, N);
 
-  // 1. Electric Cyan / Blue Specular Light (Top-Left)
-  vec3 L_cyan = normalize(vec3(-0.75, 0.7, 0.85));
-  float specCyan = pow(max(dot(R, L_cyan), 0.0), 18.0);
-  float diffCyan = max(dot(N, L_cyan), 0.0);
-  vec3 colCyan = vec3(0.0, 0.88, 1.0) * (specCyan * 1.6 + diffCyan * 0.2);
+  // Directional lights for specular reflections
+  vec3 L_cyan = normalize(vec3(-0.8, 0.65, 0.75));
+  vec3 L_magenta = normalize(vec3(0.8, -0.65, 0.75));
+  vec3 L_centerSilver = normalize(vec3(0.0, 0.35, 0.95));
 
-  // 2. Vibrant Magenta / Neon Purple Specular Light (Bottom-Right)
-  vec3 L_magenta = normalize(vec3(0.8, -0.6, 0.85));
-  float specMag = pow(max(dot(R, L_magenta), 0.0), 22.0);
-  float diffMag = max(dot(N, L_magenta), 0.0);
-  vec3 colMag = vec3(0.92, 0.22, 0.88) * (specMag * 1.5 + diffMag * 0.18);
+  // High-intensity specular reflections
+  float specCyan = pow(max(dot(R, L_cyan), 0.0), 12.0);
+  float specMag = pow(max(dot(R, L_magenta), 0.0), 12.0);
+  float specSilver = pow(max(dot(R, L_centerSilver), 0.0), 28.0);
+  float specSharp = pow(max(dot(R, L_centerSilver), 0.0), 110.0);
 
-  // 3. High-Shine Metallic Chrome Specular Core (Pure Silver/White)
-  vec3 L_chrome = normalize(vec3(0.1, 0.45, 1.0));
-  float specChrome = pow(max(dot(R, L_chrome), 0.0), 36.0);
-  vec3 colChrome = vec3(1.0, 1.0, 1.0) * specChrome * 2.0;
+  // Fresnel rim intensity
+  float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.4);
 
-  // Fresnel Chrome Edge Rim Light
-  float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.2);
-  vec3 chromeRim = mix(vec3(0.0, 0.75, 1.0), vec3(1.0, 0.2, 0.85), N.x * 0.5 + 0.5) * fresnel * 0.65;
+  // Chrome specular components
+  vec3 chromeCyanRefl = vec3(0.0, 0.95, 1.0) * specCyan * 2.5;
+  vec3 chromeMagRefl  = vec3(1.0, 0.25, 0.9) * specMag * 2.5;
+  vec3 chromeSilver   = vec3(1.0, 1.0, 1.0) * (specSilver * 2.0 + specSharp * 4.0);
+  vec3 chromeFresnel  = mix(vec3(0.0, 0.9, 1.0), vec3(1.0, 0.2, 0.85), N.x * 0.5 + 0.5) * fresnel * 1.8;
 
-  // Deep Obsidian / Dark Chrome Base Tone
-  float metallicVal = smoothstep(-0.35, 0.35, hC);
-  vec3 darkBase = mix(vec3(0.04, 0.05, 0.08), vec3(0.09, 0.1, 0.15), metallicVal);
+  // Dark chrome base
+  vec3 chromeBase = mix(vec3(0.06, 0.07, 0.11), vec3(0.22, 0.24, 0.3), h);
 
-  // Tech grid floor reflection overlay
-  vec3 gridCol = vec3(0.35, 0.55, 0.95) * gridPattern * (1.0 - fresnel * 0.5);
+  // Liquid mask
+  float liquidMask = smoothstep(0.08, 0.75, h);
+  
+  vec3 chromeSurface = chromeBase + chromeCyanRefl + chromeMagRefl + chromeSilver + chromeFresnel;
 
-  // Final Synthesis
-  vec3 color = darkBase + colCyan + colMag + colChrome + chromeRim + gridCol;
+  // Refracted glow through liquid metal edges
+  vec3 refractedBg = bgCol + vec3(0.0, 0.7, 1.0) * specCyan * 0.6 + vec3(1.0, 0.2, 0.8) * specMag * 0.6;
+  
+  vec3 finalColor = mix(bgCol, chromeSurface + refractedBg * 0.35, liquidMask);
 
-  // Rich contrast for dark chrome depth
-  color = pow(color, vec3(1.08));
+  // Polish gamma and contrast for rich metallic visuals
+  finalColor = pow(finalColor, vec3(0.92));
 
-  // Upper clamp for legibility of page text
-  color = min(color, vec3(0.82));
-
-  gl_FragColor = vec4(color, 1.0);
+  gl_FragColor = vec4(finalColor, 1.0);
 }
 `;
 
@@ -142,7 +167,7 @@ export default function ChromeMovingBackground({ className = "", speed = 1.0 }: 
     const mouse = { x: 0.5, y: 0.5, targetX: 0.5, targetY: 0.5 };
     let isVisible = true;
 
-    // Fallback 2D canvas renderer if WebGL fails
+    // 2D Canvas fallback if WebGL is unavailable
     if (!gl) {
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
@@ -152,21 +177,20 @@ export default function ChromeMovingBackground({ className = "", speed = 1.0 }: 
         const w = canvas.width;
         const h = canvas.height;
 
-        ctx.fillStyle = "#090a0f";
+        ctx.fillStyle = "#07080d";
         ctx.fillRect(0, 0, w, h);
 
-        // Animated neon gradient waves
         const grad1 = ctx.createRadialGradient(
-          w * (0.3 + Math.sin(t * 0.5) * 0.2),
-          h * (0.4 + Math.cos(t * 0.4) * 0.2),
+          w * (0.3 + Math.sin(t * 0.5) * 0.25),
+          h * (0.35 + Math.cos(t * 0.4) * 0.25),
           50,
           w * 0.5,
           h * 0.5,
-          w * 0.7
+          w * 0.8
         );
-        grad1.addColorStop(0, "rgba(0, 240, 255, 0.18)");
-        grad1.addColorStop(0.5, "rgba(217, 70, 239, 0.12)");
-        grad1.addColorStop(1, "rgba(9, 10, 15, 0)");
+        grad1.addColorStop(0, "rgba(0, 240, 255, 0.28)");
+        grad1.addColorStop(0.5, "rgba(236, 72, 153, 0.22)");
+        grad1.addColorStop(1, "rgba(7, 8, 13, 0)");
         ctx.fillStyle = grad1;
         ctx.fillRect(0, 0, w, h);
 
@@ -189,7 +213,7 @@ export default function ChromeMovingBackground({ className = "", speed = 1.0 }: 
       };
     }
 
-    // --- WebGL Setup ---
+    // Shader compilation
     const createShader = (glContext: WebGLRenderingContext, type: number, source: string) => {
       const shader = glContext.createShader(type);
       if (!shader) return null;
@@ -301,7 +325,7 @@ export default function ChromeMovingBackground({ className = "", speed = 1.0 }: 
   return (
     <div
       className={cn(
-        "fixed inset-0 -z-50 pointer-events-none select-none overflow-hidden bg-[#07080c]",
+        "fixed inset-0 -z-50 pointer-events-none select-none overflow-hidden bg-[#05060a]",
         className
       )}
       aria-hidden="true"

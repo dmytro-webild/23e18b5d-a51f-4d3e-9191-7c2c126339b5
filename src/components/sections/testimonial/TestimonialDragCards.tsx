@@ -23,11 +23,7 @@ type TestimonialDragCardsProps = {
 };
 
 
-const defaultItems: Testimonial[] = [
-  { quote: "Clean, sharp and never too sweet. It is the only can that made it onto our counter for good.", name: "Sanne Bakker", role: "Owner, Corner Deli", imageSrc: "https://img.b2bpic.net/free-photo/woman-placing-fitness-mat-floor_23-2148763739.jpg" },
-  { quote: "Our guests ask for it by name now. The bubbles hold up long after the can is open.", name: "Jonas Reid", role: "Bar manager", imageSrc: "https://img.b2bpic.net/free-photo/portrait-smiley-young-man_23-2148350531.jpg" },
-  { quote: "Short list of ingredients, honest taste and a can that looks good on every shelf.", name: "Mara Voss", role: "Buyer, Fresh Market", imageSrc: "https://img.b2bpic.net/free-photo/close-up-woman-drawing-with-chalk_23-2148769748.jpg" },
-];
+const defaultItems: Testimonial[] = [];
 
 const PixelChevron = ({ flip }: { flip?: boolean }) => (
   <svg viewBox="0 0 20 20" fill="none" aria-hidden className={cn("size-4", flip && "-scale-x-100")}>
@@ -39,9 +35,9 @@ const PixelChevron = ({ flip }: { flip?: boolean }) => (
 );
 
 const TestimonialDragCards = ({
-  title = "Loved on every shelf it lands on",
-  tag = "Heard at the counter",
-  subline,
+  title = "Customer Reviews & Feedback",
+  tag = "Client Reviews",
+  subline = "Real customer feedback will appear here as reviews are submitted.",
   asideImageSrc,
   asideImageAlt = "",
   items = defaultItems,
@@ -106,7 +102,7 @@ const TestimonialDragCards = ({
               )}
             </div>
             <div className="flex items-center justify-between border-t border-line bg-background">
-              <p aria-hidden="true" className="whitespace-nowrap px-[clamp(1rem,1.5vw,1.25rem)] text-[length:var(--text-small)] tabular-nums text-muted-foreground [font-family:var(--font-label)]">{total} voices</p>
+              <p aria-hidden="true" className="whitespace-nowrap px-[clamp(1rem,1.5vw,1.25rem)] text-[length:var(--text-small)] tabular-nums text-muted-foreground [font-family:var(--font-label)]">{total} reviews</p>
               <div className="flex border-l border-line">
                 <button
                   type="button"
@@ -131,42 +127,51 @@ const TestimonialDragCards = ({
           </div>
         </div>
 
-        <div ref={emblaRef} className="mt-[clamp(1.5rem,3vw,3rem)] cursor-grab overflow-hidden active:cursor-grabbing">
-          <ul
-            className="-ml-[var(--gap)] flex touch-pan-y"
->
-            {items.map((item, index) => (
-              <li key={`${item.name}-${index}`} className="flex min-w-0 shrink-0 grow-0 basis-[88%] pl-[var(--gap)] lg:basis-1/2 xl:basis-1/3">
-                <BlurReveal as="div" delay={Math.min(index, 5) * 0.1}
-                  className="flex w-full select-none flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-card"
-                >
-                  <div className="flex items-center gap-[clamp(1rem,1.5vw,1.5rem)] p-[clamp(1.25rem,2vw,1.75rem)]">
-                    {item.imageSrc && (
-                      <div className="size-[clamp(4.5rem,6vw,5.5rem)] shrink-0 overflow-hidden rounded-[var(--radius-image)] [clip-path:polygon(0.875rem_0,100%_0,100%_100%,0_100%,0_0.875rem)]">
-                        <Media src={item.imageSrc} alt={item.imageAlt ?? item.name} loading="lazy" decoding="async" draggable={false} className="size-full object-cover" />
+        {items.length === 0 ? (
+          <div className="mt-[clamp(1.5rem,3vw,3rem)] flex flex-col items-center justify-center p-12 text-center rounded-[var(--radius-card)] border border-line bg-card/40">
+            <p className="font-heading text-lg uppercase text-foreground tracking-wide">
+              No Reviews Yet
+            </p>
+            <p className="text-sm text-muted-foreground mt-2 max-w-md leading-relaxed">
+              Our review section is blank and ready for real customer feedback once published.
+            </p>
+          </div>
+        ) : (
+          <div ref={emblaRef} className="mt-[clamp(1.5rem,3vw,3rem)] cursor-grab overflow-hidden active:cursor-grabbing">
+            <ul className="-ml-[var(--gap)] flex touch-pan-y">
+              {items.map((item, index) => (
+                <li key={`${item.name}-${index}`} className="flex min-w-0 shrink-0 grow-0 basis-[88%] pl-[var(--gap)] lg:basis-1/2 xl:basis-1/3">
+                  <BlurReveal as="div" delay={Math.min(index, 5) * 0.1}
+                    className="flex w-full select-none flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-card"
+                  >
+                    <div className="flex items-center gap-[clamp(1rem,1.5vw,1.5rem)] p-[clamp(1.25rem,2vw,1.75rem)]">
+                      {item.imageSrc && (
+                        <div className="size-[clamp(4.5rem,6vw,5.5rem)] shrink-0 overflow-hidden rounded-[var(--radius-image)] [clip-path:polygon(0.875rem_0,100%_0,100%_100%,0_100%,0_0.875rem)]">
+                          <Media src={item.imageSrc} alt={item.imageAlt ?? item.name} loading="lazy" decoding="async" draggable={false} className="size-full object-cover" />
+                        </div>
+                      )}
+                      <div className="flex min-w-0 flex-col gap-2">
+                        <p className="text-balance text-[length:var(--text-label)] uppercase leading-[1.1] [font-family:var(--font-label)] [overflow-wrap:anywhere]">{item.name}</p>
+                        {item.role && <p className="text-balance text-[length:var(--text-body)] leading-[1.35] text-muted-foreground">{item.role}</p>}
                       </div>
-                    )}
-                    <div className="flex min-w-0 flex-col gap-2">
-                      <p className="text-balance text-[length:var(--text-label)] uppercase leading-[1.1] [font-family:var(--font-label)] [overflow-wrap:anywhere]">{item.name}</p>
-                      {item.role && <p className="text-balance text-[length:var(--text-body)] leading-[1.35] text-muted-foreground">{item.role}</p>}
                     </div>
-                  </div>
-                  <div className="flex flex-1">
-                    <p className="min-w-0 flex-1 text-pretty px-[clamp(1.25rem,2vw,1.75rem)] pb-[clamp(1.5rem,2.5vw,2.25rem)] pt-[clamp(0.5rem,1vw,1rem)] text-[length:var(--text-body)] leading-[1.55] [overflow-wrap:anywhere]">
-                      &ldquo;{item.quote}&rdquo;
-                    </p>
-                    <div className="mt-[clamp(0.5rem,1vw,1rem)] flex w-[clamp(2.75rem,4.5vw,4rem)] shrink-0 flex-col items-center justify-between border-l border-t border-line py-[clamp(0.75rem,1.25vw,1.25rem)]">
-                      <div aria-hidden className="size-1.5 bg-accent" />
-                      <p aria-hidden="true" className="whitespace-nowrap text-[length:var(--text-small)] tabular-nums text-muted-foreground [font-family:var(--font-label)] [writing-mode:vertical-rl]">
-                        {String(index + 1).padStart(2, "0")} / {total}
+                    <div className="flex flex-1">
+                      <p className="min-w-0 flex-1 text-pretty px-[clamp(1.25rem,2vw,1.75rem)] pb-[clamp(1.5rem,2.5vw,2.25rem)] pt-[clamp(0.5rem,1vw,1rem)] text-[length:var(--text-body)] leading-[1.55] [overflow-wrap:anywhere]">
+                        &ldquo;{item.quote}&rdquo;
                       </p>
+                      <div className="mt-[clamp(0.5rem,1vw,1rem)] flex w-[clamp(2.75rem,4.5vw,4rem)] shrink-0 flex-col items-center justify-between border-l border-t border-line py-[clamp(0.75rem,1.25vw,1.25rem)]">
+                        <div aria-hidden className="size-1.5 bg-accent" />
+                        <p aria-hidden="true" className="whitespace-nowrap text-[length:var(--text-small)] tabular-nums text-muted-foreground [font-family:var(--font-label)] [writing-mode:vertical-rl]">
+                          {String(index + 1).padStart(2, "0")} / {total}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                </BlurReveal>
-              </li>
-            ))}
-          </ul>
-        </div>
+                  </BlurReveal>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );

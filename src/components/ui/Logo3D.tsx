@@ -36,13 +36,13 @@ export default function Logo3D({ logoSrc, alt = "H-Town Rugs", className = "", s
     const container = containerRef.current;
     let animId: number;
 
-    const width = container.clientWidth || 160;
-    const height = container.clientHeight || 48;
+    const width = container.clientWidth || 220;
+    const height = container.clientHeight || 64;
 
     // 1. Scene & Camera setup
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
-    camera.position.set(0, 0, 3.2);
+    camera.position.set(0, 0, 2.65);
 
     // 2. Renderer setup
     const renderer = new THREE.WebGLRenderer({
@@ -66,7 +66,7 @@ export default function Logo3D({ logoSrc, alt = "H-Town Rugs", className = "", s
       texture.magFilter = THREE.LinearFilter;
 
       const imgAspect = texture.image ? texture.image.width / texture.image.height : 1.6;
-      const planeHeight = 1.45;
+      const planeHeight = 1.78;
       const planeWidth = planeHeight * imgAspect;
 
       const geometry = new THREE.PlaneGeometry(planeWidth, planeHeight, 16, 16);
@@ -190,7 +190,7 @@ export default function Logo3D({ logoSrc, alt = "H-Town Rugs", className = "", s
       {/* WebGL 3D Canvas Host Container */}
       <div
         ref={containerRef}
-        className="w-full h-full min-w-[130px] min-h-[38px] lg:min-w-[170px] lg:min-h-[46px]"
+        className="w-full h-full min-w-[170px] min-h-[50px] sm:min-w-[210px] sm:min-h-[58px] lg:min-w-[260px] lg:min-h-[70px]"
         aria-label={alt}
         role="img"
       />
@@ -200,7 +200,7 @@ export default function Logo3D({ logoSrc, alt = "H-Town Rugs", className = "", s
         <img
           src={logoSrc}
           alt={alt}
-          className="h-[2.25rem] lg:h-[2.75rem] w-auto object-contain shrink-0 animate-pulse"
+          className="h-[3rem] lg:h-[3.75rem] w-auto object-contain shrink-0 animate-pulse"
         />
       )}
     </div>

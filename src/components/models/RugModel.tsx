@@ -85,16 +85,16 @@ export default function RugModel({ primaryColor = "rgb(0, 240, 255)" }: RugModel
     });
 
     const starMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#00f0ff"),
-      roughness: 0.75,
-      metalness: 0.1,
+      color: new THREE.Color("#e2e8f0"),
+      roughness: 0.65,
+      metalness: 0.2,
       name: "paint",
     });
 
     const borderMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#ff007f"),
-      roughness: 0.8,
-      metalness: 0.05,
+      color: new THREE.Color("#94a3b8"),
+      roughness: 0.7,
+      metalness: 0.15,
       name: "border-tuft",
     });
 

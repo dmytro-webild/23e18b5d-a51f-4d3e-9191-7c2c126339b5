@@ -114,19 +114,22 @@ void main() {
   vec2 st = (gl_FragCoord.xy - 0.5 * u_resolution.xy) / min(u_resolution.x, u_resolution.y);
   float t = u_time * 0.45;
 
-  // Background neon tunnel / cyber corridor lighting (cyan & magenta accents)
-  vec2 corridorGrid = st * 3.5 + vec2(0.0, u_scroll * 0.2);
-  float gridLines = smoothstep(0.08, 0.0, abs(fract(corridorGrid.x + corridorGrid.y) - 0.5) - 0.03);
+  // Background neon tunnel / cyber corridor lighting (neon blue & magenta accents)
+  vec2 corridorGrid = st * 4.0 + vec2(0.0, u_scroll * 0.25);
+  float gridLines = smoothstep(0.09, 0.01, abs(fract(corridorGrid.x + corridorGrid.y) - 0.5) - 0.02);
+  float gridLines2 = smoothstep(0.06, 0.01, abs(fract(corridorGrid.x - corridorGrid.y) - 0.5) - 0.02);
+  float cyberMatrix = max(gridLines, gridLines2 * 0.5);
   
-  float cyanGlow = exp(-length(st - vec2(-0.4, 0.3)) * 1.5);
-  float magGlow  = exp(-length(st - vec2(0.4, -0.3)) * 1.5);
-  float purpleGlow = exp(-length(st - vec2(0.0, 0.0)) * 1.8);
+  float cyanGlow = exp(-length(st - vec2(-0.45, 0.35)) * 1.6);
+  float magGlow  = exp(-length(st - vec2(0.45, -0.35)) * 1.6);
+  float purpleGlow = exp(-length(st - vec2(0.0, 0.0)) * 2.0);
   
-  vec3 bgCyan    = vec3(0.0, 0.85, 1.0) * (cyanGlow * 0.9 + gridLines * 0.4);
-  vec3 bgMagenta = vec3(0.95, 0.15, 0.75) * (magGlow * 0.9 + gridLines * 0.4);
-  vec3 bgPurple  = vec3(0.5, 0.1, 0.95) * (purpleGlow * 0.6);
+  vec3 bgCyan    = vec3(0.0, 0.94, 1.0) * (cyanGlow * 0.85 + cyberMatrix * 0.45);
+  vec3 bgMagenta = vec3(1.0, 0.0, 0.52) * (magGlow * 0.85 + cyberMatrix * 0.45);
+  vec3 bgPurple  = vec3(0.5, 0.05, 0.9) * (purpleGlow * 0.4);
 
-  vec3 bgDeep = vec3(0.03, 0.04, 0.07) + bgCyan * 0.35 + bgMagenta * 0.35 + bgPurple * 0.3;
+  // Deep charcoal and matte black base atmosphere
+  vec3 bgDeep = vec3(0.015, 0.02, 0.035) + bgCyan * 0.3 + bgMagenta * 0.3 + bgPurple * 0.2;
 
   // Surface normal height field mapping
   float eps = 0.0035;
@@ -145,39 +148,39 @@ void main() {
   vec3 L_violet   = normalize(vec3(0.2, -0.8, 0.6));
 
   // High-intensity specular reflections
-  float specCyan   = pow(max(dot(R, L_cyan), 0.0), 14.0);
-  float specMag    = pow(max(dot(R, L_magenta), 0.0), 14.0);
-  float specSilver = pow(max(dot(R, L_silver), 0.0), 24.0);
-  float specSharp  = pow(max(dot(R, L_silver), 0.0), 120.0);
-  float specViolet = pow(max(dot(R, L_violet), 0.0), 18.0);
+  float specCyan   = pow(max(dot(R, L_cyan), 0.0), 16.0);
+  float specMag    = pow(max(dot(R, L_magenta), 0.0), 16.0);
+  float specSilver = pow(max(dot(R, L_silver), 0.0), 28.0);
+  float specSharp  = pow(max(dot(R, L_silver), 0.0), 140.0);
+  float specViolet = pow(max(dot(R, L_violet), 0.0), 20.0);
 
   // Fresnel rim lighting
-  float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.2);
+  float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.4);
 
-  // Iridescent color shift across metallic waves
-  vec3 iridColor = iridescence(h * 1.5 + N.x * 0.5 + t * 0.1, 0.65);
+  // Iridescent color shift across metallic waves (cyberpunk palette)
+  vec3 iridColor = iridescence(h * 1.6 + N.x * 0.5 + t * 0.1, 0.6);
 
-  // Chrome specular components
-  vec3 chromeCyan   = vec3(0.0, 0.9, 1.0) * specCyan * 2.2;
-  vec3 chromeMag    = vec3(1.0, 0.2, 0.85) * specMag * 2.2;
-  vec3 chromeSilver = iridColor * (specSilver * 2.2 + specSharp * 4.5);
-  vec3 chromeViolet = vec3(0.6, 0.2, 1.0) * specViolet * 1.8;
-  vec3 chromeRim    = mix(vec3(0.0, 0.85, 1.0), vec3(1.0, 0.2, 0.8), N.y * 0.5 + 0.5) * fresnel * 1.6;
+  // High contrast Cyberpunk specular components
+  vec3 chromeCyan   = vec3(0.0, 0.94, 1.0) * specCyan * 2.5;
+  vec3 chromeMag    = vec3(1.0, 0.0, 0.52) * specMag * 2.5;
+  vec3 chromeSilver = iridColor * (specSilver * 2.0 + specSharp * 5.0);
+  vec3 chromeViolet = vec3(0.65, 0.1, 1.0) * specViolet * 1.8;
+  vec3 chromeRim    = mix(vec3(0.0, 0.94, 1.0), vec3(1.0, 0.0, 0.52), N.y * 0.5 + 0.5) * fresnel * 1.8;
 
-  // Obsidian metal base
-  vec3 chromeBase = mix(vec3(0.04, 0.05, 0.09), vec3(0.25, 0.27, 0.35), h);
+  // Dark charcoal obsidian metal base
+  vec3 chromeBase = mix(vec3(0.02, 0.025, 0.04), vec3(0.14, 0.16, 0.22), h);
 
   // Liquid chrome surface composition
   vec3 chromeSurface = chromeBase + chromeCyan + chromeMag + chromeSilver + chromeViolet + chromeRim;
 
   // Masking liquid vs background refraction
   float liquidMask = smoothstep(0.05, 0.8, h);
-  vec3 refractedGlow = bgDeep + vec3(0.0, 0.8, 1.0) * specCyan * 0.5 + vec3(1.0, 0.2, 0.85) * specMag * 0.5;
+  vec3 refractedGlow = bgDeep + vec3(0.0, 0.94, 1.0) * specCyan * 0.6 + vec3(1.0, 0.0, 0.52) * specMag * 0.6;
 
-  vec3 finalColor = mix(bgDeep, chromeSurface + refractedGlow * 0.3, liquidMask);
+  vec3 finalColor = mix(bgDeep, chromeSurface + refractedGlow * 0.35, liquidMask);
 
-  // Gamma correction & tone adjustment for rich 3D contrast
-  finalColor = pow(finalColor, vec3(0.95));
+  // High-contrast gamma curve for crisp deep charcoal & matte black depth
+  finalColor = pow(finalColor, vec3(0.92));
 
   gl_FragColor = vec4(finalColor, 1.0);
 }

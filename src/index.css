@@ -25,14 +25,14 @@
 
 :root {
   --primary-cta: #00f0ff;
-  --primary-cta-text: #08090d;
-  --secondary-cta: rgba(255, 255, 255, 0.08);
+  --primary-cta-text: #050608;
+  --secondary-cta: rgba(255, 0, 127, 0.16);
   --secondary-cta-text: #ffffff;
-  --background-accent: #ff7120;
+  --background-accent: #ff007f;
 
-  --background: rgba(8, 9, 14, 0.2);
-  --foreground: #f1f5f9;
-  --card: rgba(15, 18, 26, 0.65);
+  --background: rgba(6, 7, 11, 0.4);
+  --foreground: #f8fafc;
+  --card: rgba(12, 14, 21, 0.85);
   --card-foreground: #f8fafc;
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -43,17 +43,17 @@
   --muted: rgba(255, 255, 255, 0.12);
   --muted-foreground: #94a3b8;
   --accent: var(--background-accent);
-  --accent-foreground: #08090d;
-  --deep: #06070a;
+  --accent-foreground: #ffffff;
+  --deep: #050608;
   --deep-foreground: #ffffff;
   --destructive: #f43f5e;
   --destructive-foreground: #ffffff;
-  --border: rgba(255, 255, 255, 0.16);
-  --input: rgba(255, 255, 255, 0.16);
+  --border: rgba(0, 240, 255, 0.25);
+  --input: rgba(0, 240, 255, 0.2);
   --ring: var(--primary-cta);
   --tint-1: rgba(255, 255, 255, 0.06);
   --tint-2: rgba(255, 255, 255, 0.14);
-  --tint-3: #1a1d26;
+  --tint-3: #12141c;
 
   --font-heading: "at", "Arial Black", sans-serif;
   --font-body: "Inter", system-ui, sans-serif;

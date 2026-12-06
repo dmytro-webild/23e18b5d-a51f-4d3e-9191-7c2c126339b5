@@ -83,12 +83,12 @@ export default function Logo3D({ logoSrc, alt = "H-Town Rugs", className = "", s
       mesh = new THREE.Mesh(geometry, material);
       scene.add(mesh);
 
-      // Subtle drop shadow mesh behind
+      // Cyberpunk glowing drop shadow mesh behind
       const shadowMaterial = new THREE.MeshBasicMaterial({
         map: texture,
         transparent: true,
-        opacity: 0.25,
-        color: 0x581c87, // Deep purple glow shadow
+        opacity: 0.35,
+        color: 0xff007f, // Neon magenta glow shadow
         side: THREE.DoubleSide,
       });
       shadowMesh = new THREE.Mesh(geometry, shadowMaterial);
@@ -97,17 +97,17 @@ export default function Logo3D({ logoSrc, alt = "H-Town Rugs", className = "", s
       scene.add(shadowMesh);
     });
 
-    // 4. Lights
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1.4);
+    // 4. Lights (Electric Cyan & Neon Magenta lighting for Cyberpunk Edgerunners look)
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.3);
     scene.add(ambientLight);
 
-    const dirLight = new THREE.DirectionalLight(0xe9d5ff, 2.0); // Purple tinted specular highlight
+    const dirLight = new THREE.DirectionalLight(0x00f0ff, 2.2); // Electric cyan specular highlight
     dirLight.position.set(2, 3, 4);
     scene.add(dirLight);
 
-    const purplePointLight = new THREE.PointLight(0xa855f7, 2.5, 10);
-    purplePointLight.position.set(-2, -1, 2);
-    scene.add(purplePointLight);
+    const magentaPointLight = new THREE.PointLight(0xff007f, 3.0, 10);
+    magentaPointLight.position.set(-2, -1, 2);
+    scene.add(magentaPointLight);
 
     // 5. Interaction & Animation Loop
     let mouseX = 0;

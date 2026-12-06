@@ -5,6 +5,7 @@ import { CartProvider } from "@/utils/CartProvider";
 import { useCart } from "@/utils/useCart";
 import CartDrawer from "@/components/cart/CartDrawer";
 import BackgroundAudio from "@/components/BackgroundAudio";
+import ChromeMovingBackground from "@/components/backgrounds/ChromeMovingBackground";
 
 function HeaderWithCart() {
   const { items, setIsCartOpen } = useCart();
@@ -47,7 +48,8 @@ function HeaderWithCart() {
 export default function Layout() {
   return (
     <CartProvider>
-      <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground">
+      <ChromeMovingBackground />
+      <div className="relative isolate min-h-svh flex flex-col bg-background/85 text-foreground">
         <HeaderWithCart />
         <main className="flex-grow">
           <Outlet />

@@ -22,7 +22,7 @@ const SINE_OUT = [0.39, 0.575, 0.565, 1] as const;
 
 const NavbarFloatingBar = ({
   brand = "H-Town Rugs",
-  logoSrc = "https://storage.googleapis.com/webild/users/user_3MyvQ6R5MY5S5yvBkwlx4FtEwEp/uploaded-1796343297354-izoawca4.png",
+  logoSrc = "https://storage.googleapis.com/webild/users/user_3MyvQ6R5MY5S5yvBkwlx4FtEwEp/uploaded-1796534807345-bqjx910n.jpg",
   navItems = [
     { name: "Products", href: "#products" },
     { name: "Customizer", href: "#customizer" },
@@ -66,7 +66,7 @@ const NavbarFloatingBar = ({
           <div aria-hidden="true" className="absolute left-1.5 top-1.5 size-1.5 border-l border-t border-foreground/40" />
           <div aria-hidden="true" className="absolute bottom-1.5 left-1.5 size-1.5 border-b border-l border-foreground/40" />
           {logoSrc ? (
-            <img src={logoSrc} alt={brand} className="h-8 max-w-[120px] lg:max-w-[140px] object-contain shrink-0" />
+            <img src={logoSrc} alt={brand} className="h-[2.25rem] lg:h-[2.75rem] max-w-[160px] lg:max-w-[210px] object-contain shrink-0 rounded-sm transition-transform hover:scale-105" />
           ) : (
             <>
               <div aria-hidden="true" className="grid shrink-0 grid-cols-2 gap-[2px]">

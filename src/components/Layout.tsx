@@ -15,7 +15,7 @@ function HeaderWithCart() {
     <header data-webild-section="Header">
       <NavbarFloatingBar
         brand="H-Town Rugs"
-        logoSrc="https://storage.googleapis.com/webild/users/user_3MyvQ6R5MY5S5yvBkwlx4FtEwEp/uploaded-1796343297354-izoawca4.png"
+        logoSrc="https://storage.googleapis.com/webild/users/user_3MyvQ6R5MY5S5yvBkwlx4FtEwEp/uploaded-1796534807345-bqjx910n.jpg"
         navItems={[
           {
             name: "Rug Studio",

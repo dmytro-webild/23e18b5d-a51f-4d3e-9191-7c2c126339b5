@@ -2,18 +2,17 @@ import HeroFloatingModel from "@/components/sections/hero/HeroFloatingModel";
 import AboutInkStatement from "@/components/sections/about/AboutInkStatement";
 import CtaScrubStatement from "@/components/sections/statement/CtaScrubStatement";
 import TestimonialDragCards from "@/components/sections/testimonial/TestimonialDragCards";
-import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import LoaderGridWordmark from "@/components/loaders/LoaderGridWordmark";
 import RugModel from "@/components/models/RugModel";
 import RugCustomizer from "@/components/sections/customizer/RugCustomizer";
 import ShippingInfoSection from "@/components/sections/shipping/ShippingInfoSection";
 import ContactUsSection from "@/components/sections/contact/ContactUsSection";
+import ChromeMovingBackground from "@/components/backgrounds/ChromeMovingBackground";
 
 export default function HomePage() {
   return (
     <>
-      <ScrollToneBackdrop />
-
+      <ChromeMovingBackground />
       <LoaderGridWordmark
         brand="H-Town Rugs"
         status="Tufting Custom Rugs"
@@ -22,7 +21,7 @@ export default function HomePage() {
       {/* Hero Section */}
       <div id="hero" data-webild-section="HeroFloatingModel" data-webild-section-id="HeroFloatingModel-1" data-section="hero" data-scene>
         <HeroFloatingModel
-          model={<RugModel primaryColor="rgb(0, 240, 255)" />}
+          model={<RugModel primaryColor="#e2e8f0" />}
           title={[
             "Handcrafted",
             "Custom Rugs"

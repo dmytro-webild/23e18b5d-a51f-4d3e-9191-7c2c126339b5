@@ -6,7 +6,7 @@ type RugModelProps = {
   primaryColor?: string;
 };
 
-export default function RugModel({ primaryColor = "rgb(255, 113, 32)" }: RugModelProps) {
+export default function RugModel({ primaryColor = "rgb(0, 240, 255)" }: RugModelProps) {
   const f = useParts(() => finishes(primaryColor), [primaryColor]);
 
   // Create a tufted rug shape with rounded corners
@@ -85,14 +85,14 @@ export default function RugModel({ primaryColor = "rgb(255, 113, 32)" }: RugMode
     });
 
     const starMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#ff7120"),
+      color: new THREE.Color("#00f0ff"),
       roughness: 0.75,
       metalness: 0.1,
       name: "paint",
     });
 
     const borderMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#9333ea"),
+      color: new THREE.Color("#ff007f"),
       roughness: 0.8,
       metalness: 0.05,
       name: "border-tuft",

@@ -22,7 +22,7 @@ export default function HomePage() {
       {/* Hero Section */}
       <div id="hero" data-webild-section="HeroFloatingModel" data-webild-section-id="HeroFloatingModel-1" data-section="hero" data-scene>
         <HeroFloatingModel
-          model={<RugModel primaryColor="rgb(255, 113, 32)" />}
+          model={<RugModel primaryColor="rgb(0, 240, 255)" />}
           title={[
             "Handcrafted",
             "Custom Rugs"

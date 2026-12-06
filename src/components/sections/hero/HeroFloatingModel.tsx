@@ -182,7 +182,7 @@ const HeroFloatingModel = ({
 
       <div className="absolute inset-0">
         <div className="relative flex h-svh w-full flex-col items-center justify-center">
-          <div className="pointer-events-none absolute inset-x-0 bottom-[12svh] top-[5.25rem] mx-auto flex w-[var(--container)] flex-col lg:bottom-[2.5svh] lg:top-[calc(2.5svh+4.5rem)]">
+          <div className="pointer-events-none absolute inset-x-0 bottom-[12svh] top-[6rem] sm:top-[6.5rem] lg:top-[calc(2svh+7.25rem)] mx-auto flex w-[var(--container)] flex-col lg:bottom-[2.5svh]">
             <div className={cn("pointer-events-none relative min-h-0 flex-1 rounded-t-[var(--radius-card)] border border-b-0 border-line", strip.length === 0 && "rounded-b-[var(--radius-card)] border-b")}>
               <motion.div
                 aria-hidden="true"

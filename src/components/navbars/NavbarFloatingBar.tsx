@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
+import Logo3D from "@/components/ui/Logo3D";
 
 type NavItem = { name: string; href: string };
 type Button = { text: string; href: string };
@@ -59,54 +60,47 @@ const NavbarFloatingBar = ({
       initial={reduce ? false : { opacity: 0, y: "-100%" }}
       animate={intro || reduce ? { opacity: 1, y: "0%" } : undefined}
       transition={{ duration: 0.75, ease: SINE_OUT, delay: 0.5 }}
-      className="fixed inset-x-0 top-[1.25rem] z-50 mx-auto w-[var(--container)] lg:top-[2.5svh]"
+      className="fixed inset-x-0 top-[1rem] z-50 mx-auto w-[var(--container)] lg:top-[2svh]"
     >
-      <div className="relative grid h-[3rem] grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line text-secondary-foreground lg:h-[3.5rem] min-[94.5rem]:grid-cols-4">
-        <a href="#" className="relative flex min-w-0 items-center gap-[0.625rem] bg-secondary px-[clamp(0.75rem,1.5vw,1.5rem)]">
-          <div aria-hidden="true" className="absolute left-1.5 top-1.5 size-1.5 border-l border-t border-foreground/40" />
-          <div aria-hidden="true" className="absolute bottom-1.5 left-1.5 size-1.5 border-b border-l border-foreground/40" />
+      <div className="relative flex h-[3.25rem] lg:h-[3.75rem] items-center justify-between overflow-hidden rounded-[var(--radius-card)] border border-line bg-card/90 text-card-foreground shadow-xl backdrop-blur-xl px-2.5 lg:px-4">
+        {/* 3D Transparent Logo */}
+        <a href="#" className="relative flex items-center h-full px-2 group shrink-0" aria-label={brand}>
+          <div aria-hidden="true" className="absolute left-1 top-1.5 size-1.5 border-l border-t border-accent/40" />
+          <div aria-hidden="true" className="absolute bottom-1.5 left-1 size-1.5 border-b border-l border-accent/40" />
           {logoSrc ? (
-            <img src={logoSrc} alt={brand} className="h-[2.25rem] lg:h-[2.75rem] max-w-[160px] lg:max-w-[210px] object-contain shrink-0 rounded-sm transition-transform hover:scale-105" />
+            <Logo3D logoSrc={logoSrc} alt={brand} className="h-full py-1" />
           ) : (
-            <>
-              <div aria-hidden="true" className="grid shrink-0 grid-cols-2 gap-[2px]">
-                <div className="size-[3px] bg-accent" />
-                <div className="size-[3px] bg-accent" />
-                <div className="size-[3px] bg-accent" />
-                <div className="size-[3px] bg-accent" />
-              </div>
-              <p className="truncate text-[length:var(--text-body)] uppercase leading-none [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] pb-[0.2em] -mb-[0.2em]">{brand}</p>
-            </>
+            <p className="truncate text-[length:var(--text-body)] uppercase leading-none [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]">{brand}</p>
           )}
         </a>
 
+        {/* Centered Desktop Nav Links */}
         {navItems.length > 0 && (
-          <>
-            <ul className="hidden min-w-0 items-center justify-center gap-[clamp(0.125rem,0.5vw,0.5rem)] bg-secondary px-[clamp(0.5rem,1vw,1rem)] min-[94.5rem]:col-span-2 min-[94.5rem]:flex">
-              {navItems.map((item, i) => (
-                <li key={`${i}-${item.href}`}>
-                  <a
-                    href={item.href}
-                    aria-current={current === item.href ? "location" : undefined}
-                    onClick={() => setCurrent(item.href)}
-                    className="group relative flex h-[2rem] items-center whitespace-nowrap px-[clamp(0.375rem,0.6vw,0.625rem)] text-[length:var(--text-body)] leading-none"
-                  >
-                    <div aria-hidden="true" className={`absolute left-0 top-0 size-2 border-l border-t border-accent transition-opacity duration-[var(--dur-fast)] group-hover:opacity-100 group-focus-visible:opacity-100 ${current === item.href ? "opacity-100" : "opacity-0"}`} />
-                    <div aria-hidden="true" className={`absolute bottom-0 right-0 size-2 border-b border-r border-accent transition-opacity duration-[var(--dur-fast)] group-hover:opacity-100 group-focus-visible:opacity-100 ${current === item.href ? "opacity-100" : "opacity-0"}`} />
-                    {item.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </>
+          <ul className="hidden lg:flex items-center justify-center gap-1 xl:gap-2 px-3 h-full">
+            {navItems.map((item, i) => (
+              <li key={`${i}-${item.href}`}>
+                <a
+                  href={item.href}
+                  aria-current={current === item.href ? "location" : undefined}
+                  onClick={() => setCurrent(item.href)}
+                  className="group relative flex h-[2.25rem] items-center whitespace-nowrap px-3 font-mono text-[length:var(--text-small)] uppercase leading-none transition-colors hover:text-accent font-medium tracking-wide"
+                >
+                  <div aria-hidden="true" className={`absolute left-0 top-0 size-2 border-l border-t border-accent transition-opacity duration-[var(--dur-fast)] ${current === item.href ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`} />
+                  <div aria-hidden="true" className={`absolute bottom-0 right-0 size-2 border-b border-r border-accent transition-opacity duration-[var(--dur-fast)] ${current === item.href ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`} />
+                  {item.name}
+                </a>
+              </li>
+            ))}
+          </ul>
         )}
 
-        <div className="flex min-w-0 items-stretch justify-end gap-[0.375rem] bg-secondary p-[0.375rem] min-[94.5rem]:col-start-4">
+        {/* Right Actions: Cart, CTA & Mobile Menu Toggle */}
+        <div className="flex items-center justify-end gap-2 shrink-0">
           {onOpenCart && (
             <button
               type="button"
               onClick={onOpenCart}
-              className="relative flex items-center justify-center gap-1.5 px-3 py-1 rounded-[var(--radius)] bg-accent text-accent-foreground font-mono text-xs uppercase font-semibold hover:opacity-90 transition-opacity"
+              className="relative flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-button)] bg-accent text-accent-foreground font-mono text-xs uppercase font-semibold hover:opacity-90 transition-all hover:scale-105"
               aria-label="Open Cart"
             >
               <span>Cart</span>
@@ -117,7 +111,7 @@ const NavbarFloatingBar = ({
           )}
 
           {button && (
-            <a href={button.href} className="btn-primary h-full min-h-0 flex-1 justify-center px-[clamp(0.75rem,1vw,1.125rem)] py-0 lg:flex-none">
+            <a href={button.href} className="btn-primary h-[2.25rem] lg:h-[2.5rem] min-h-0 flex items-center justify-center px-4 py-0">
               <p className="btn-label">{button.text}</p>
             </a>
           )}
@@ -127,7 +121,7 @@ const NavbarFloatingBar = ({
               aria-expanded={open}
               aria-label={open ? closeText : menuText}
               onClick={() => setOpen((value) => !value)}
-              className="relative flex aspect-square h-full items-center justify-center rounded-[var(--radius)] bg-foreground text-background min-[94.5rem]:hidden"
+              className="relative flex aspect-square h-[2.25rem] items-center justify-center rounded-[var(--radius-button)] bg-foreground text-background lg:hidden"
             >
               <div aria-hidden="true" className={`absolute h-px w-[1rem] bg-current transition-transform duration-[var(--dur-fast)] ${open ? "rotate-45" : "-translate-y-[0.2rem]"}`} />
               <div aria-hidden="true" className={`absolute h-px w-[1rem] bg-current transition-transform duration-[var(--dur-fast)] ${open ? "-rotate-45" : "translate-y-[0.2rem]"}`} />
@@ -145,7 +139,7 @@ const NavbarFloatingBar = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setOpen(false)}
-            className="fixed inset-0 -z-10 min-[94.5rem]:hidden"
+            className="fixed inset-0 -z-10 lg:hidden"
           />
         )}
         {open && (
@@ -159,7 +153,7 @@ const NavbarFloatingBar = ({
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: "-1rem" }}
             transition={{ duration: 0.4, ease: SINE_OUT }}
-            className="kit-card absolute inset-x-0 top-full mt-[0.5rem] flex max-h-[calc(100svh-6rem)] flex-col gap-[1.5rem] overflow-y-auto p-[clamp(1.25rem,2.5vw,2.25rem)] backdrop-blur-md lg:left-auto lg:w-[22rem] lg:p-[1.25rem] min-[94.5rem]:hidden"
+            className="kit-card absolute inset-x-0 top-full mt-[0.5rem] flex max-h-[calc(100svh-6rem)] flex-col gap-[1.5rem] overflow-y-auto p-[clamp(1.25rem,2.5vw,2.25rem)] backdrop-blur-md lg:hidden"
           >
             <ul className="flex flex-col">
               {navItems.map((item, i) => (

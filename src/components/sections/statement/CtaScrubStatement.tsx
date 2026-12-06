@@ -88,8 +88,8 @@ const CtaScrubStatement = ({
         >
           <div className="order-2 h-[56vw] bg-card p-[clamp(0.625rem,1vw,1rem)] lg:order-1 lg:h-auto [perspective:2000px]">
             <DepthTiltCard className="size-full">
-              <div className="relative size-full overflow-hidden rounded-[var(--radius-image)]">
-                <Media src={cardImageSrc} alt={cardImageAlt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+              <div className="relative size-full overflow-hidden rounded-[var(--radius-image)] bg-secondary/30 flex items-center justify-center p-4">
+                <Media src={cardImageSrc} alt={cardImageAlt} loading="lazy" decoding="async" className="size-full object-contain" />
               </div>
             </DepthTiltCard>
           </div>

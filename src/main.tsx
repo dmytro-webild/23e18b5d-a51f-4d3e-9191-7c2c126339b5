@@ -5,6 +5,7 @@ import './index.css'
 import '@/components/kit/videoPlayback'
 import App from './App.tsx'
 import { initVisualEdit } from '@/utils/visual-edit'
+import Tag from "@/components/tag/Tag";
 
 initVisualEdit()
 

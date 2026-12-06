@@ -140,7 +140,6 @@ function Rig({ source, build, progress, spin, started, reduce, ready, scale = 1 
 function Studio() {
   return (
     <Environment resolution={512} frames={1}>
-      <color attach="background" args={[0.62, 0.62, 0.64]} />
       <Lightformer form="rect" intensity={2.4} position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[8, 3, 1]} />
       <Lightformer form="rect" intensity={2.6} position={[-6, 0.5, 1]} rotation-y={Math.PI / 2} scale={[1.5, 9, 1]} />
       <Lightformer form="rect" intensity={2.6} position={[6, 0.5, 1]} rotation-y={-Math.PI / 2} scale={[1.5, 9, 1]} />

@@ -60,15 +60,17 @@ const NavbarFloatingBar = ({
       initial={reduce ? false : { opacity: 0, y: "-100%" }}
       animate={intro || reduce ? { opacity: 1, y: "0%" } : undefined}
       transition={{ duration: 0.75, ease: SINE_OUT, delay: 0.5 }}
-      className="fixed inset-x-0 top-[1rem] z-50 mx-auto w-[var(--container)] lg:top-[2svh]"
+      className="fixed inset-x-0 top-[0.75rem] z-50 mx-auto w-[var(--container)] lg:top-[1.25rem]"
     >
-      <div className="relative flex h-[3.25rem] lg:h-[3.75rem] items-center justify-between overflow-hidden rounded-[var(--radius-card)] border border-line bg-card/90 text-card-foreground shadow-xl backdrop-blur-xl px-2.5 lg:px-4">
+      <div className="relative flex h-[4rem] lg:h-[4.75rem] items-center justify-between overflow-hidden rounded-[var(--radius-card)] border border-line/80 bg-card/90 text-card-foreground shadow-2xl backdrop-blur-xl px-3 sm:px-4 lg:px-5">
         {/* 3D Transparent Logo */}
-        <a href="#" className="relative flex items-center h-full px-2 group shrink-0" aria-label={brand}>
-          <div aria-hidden="true" className="absolute left-1 top-1.5 size-1.5 border-l border-t border-accent/40" />
-          <div aria-hidden="true" className="absolute bottom-1.5 left-1 size-1.5 border-b border-l border-accent/40" />
+        <a href="#" className="relative flex items-center h-full px-2.5 sm:px-3 lg:px-4 group shrink-0" aria-label={brand}>
+          <div aria-hidden="true" className="absolute left-1 top-2 size-2 border-l border-t border-accent/60 transition-colors group-hover:border-accent" />
+          <div aria-hidden="true" className="absolute bottom-2 left-1 size-2 border-b border-l border-accent/60 transition-colors group-hover:border-accent" />
+          <div aria-hidden="true" className="absolute right-1 top-2 size-2 border-r border-t border-accent/60 transition-colors group-hover:border-accent" />
+          <div aria-hidden="true" className="absolute bottom-2 right-1 size-2 border-b border-r border-accent/60 transition-colors group-hover:border-accent" />
           {logoSrc ? (
-            <Logo3D logoSrc={logoSrc} alt={brand} className="h-full py-1" />
+            <Logo3D logoSrc={logoSrc} alt={brand} className="h-full py-0.5" />
           ) : (
             <p className="truncate text-[length:var(--text-body)] uppercase leading-none [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]">{brand}</p>
           )}
@@ -76,14 +78,14 @@ const NavbarFloatingBar = ({
 
         {/* Centered Desktop Nav Links */}
         {navItems.length > 0 && (
-          <ul className="hidden lg:flex items-center justify-center gap-1 xl:gap-2 px-3 h-full">
+          <ul className="hidden lg:flex items-center justify-center gap-2 xl:gap-3 px-4 h-full">
             {navItems.map((item, i) => (
               <li key={`${i}-${item.href}`}>
                 <a
                   href={item.href}
                   aria-current={current === item.href ? "location" : undefined}
                   onClick={() => setCurrent(item.href)}
-                  className="group relative flex h-[2.25rem] items-center whitespace-nowrap px-3 font-mono text-[length:var(--text-small)] uppercase leading-none transition-colors hover:text-accent font-medium tracking-wide"
+                  className="group relative flex h-[2.5rem] lg:h-[2.75rem] items-center whitespace-nowrap px-3.5 font-mono text-[length:var(--text-small)] uppercase leading-none transition-colors hover:text-accent font-semibold tracking-wider"
                 >
                   <div aria-hidden="true" className={`absolute left-0 top-0 size-2 border-l border-t border-accent transition-opacity duration-[var(--dur-fast)] ${current === item.href ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`} />
                   <div aria-hidden="true" className={`absolute bottom-0 right-0 size-2 border-b border-r border-accent transition-opacity duration-[var(--dur-fast)] ${current === item.href ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`} />
@@ -95,12 +97,12 @@ const NavbarFloatingBar = ({
         )}
 
         {/* Right Actions: Cart, CTA & Mobile Menu Toggle */}
-        <div className="flex items-center justify-end gap-2 shrink-0">
+        <div className="flex items-center justify-end gap-2.5 sm:gap-3 shrink-0">
           {onOpenCart && (
             <button
               type="button"
               onClick={onOpenCart}
-              className="relative flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-button)] bg-accent text-accent-foreground font-mono text-xs uppercase font-semibold hover:opacity-90 transition-all hover:scale-105"
+              className="relative flex items-center justify-center gap-2 px-3.5 py-2 lg:px-4 lg:py-2.5 rounded-[var(--radius-button)] bg-accent text-accent-foreground font-mono text-xs uppercase font-semibold hover:opacity-90 transition-all hover:scale-105 h-[2.5rem] lg:h-[2.75rem]"
               aria-label="Open Cart"
             >
               <span>Cart</span>
@@ -111,7 +113,7 @@ const NavbarFloatingBar = ({
           )}
 
           {button && (
-            <a href={button.href} className="btn-primary h-[2.25rem] lg:h-[2.5rem] min-h-0 flex items-center justify-center px-4 py-0">
+            <a href={button.href} className="btn-primary h-[2.5rem] lg:h-[2.75rem] min-h-0 flex items-center justify-center px-4 sm:px-5 lg:px-6 py-0">
               <p className="btn-label">{button.text}</p>
             </a>
           )}
@@ -121,7 +123,7 @@ const NavbarFloatingBar = ({
               aria-expanded={open}
               aria-label={open ? closeText : menuText}
               onClick={() => setOpen((value) => !value)}
-              className="relative flex aspect-square h-[2.25rem] items-center justify-center rounded-[var(--radius-button)] bg-foreground text-background lg:hidden"
+              className="relative flex aspect-square h-[2.5rem] lg:h-[2.75rem] items-center justify-center rounded-[var(--radius-button)] bg-foreground text-background lg:hidden"
             >
               <div aria-hidden="true" className={`absolute h-px w-[1rem] bg-current transition-transform duration-[var(--dur-fast)] ${open ? "rotate-45" : "-translate-y-[0.2rem]"}`} />
               <div aria-hidden="true" className={`absolute h-px w-[1rem] bg-current transition-transform duration-[var(--dur-fast)] ${open ? "-rotate-45" : "translate-y-[0.2rem]"}`} />

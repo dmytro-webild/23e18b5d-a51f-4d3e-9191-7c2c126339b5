@@ -109,7 +109,7 @@ const CtaScrubStatement = ({
                   <p className="text-[length:var(--text-small)] uppercase leading-[1.3] text-muted-foreground font-[family-name:var(--font-label)]">{subline}</p>
                 )}
               </div>
-              <div className="flex size-[12vw] items-center justify-center self-end rounded-full border-2 border-accent bg-accent text-foreground transition-colors duration-500 lg:size-[clamp(3rem,5vw,4.5rem)] lg:group-hover:bg-transparent">
+              <div className="flex size-[clamp(2.5rem,10vw,3.5rem)] items-center justify-center self-end rounded-full border-2 border-accent bg-accent text-foreground transition-colors duration-500 lg:size-[clamp(3rem,5vw,4.5rem)] lg:group-hover:bg-transparent">
                 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="size-[45%]">
                   <path
                     d="M5.68 2.91c0-.5.41-.91.91-.91h1.83c.5 0 .91.41.91.91v1.37c0 .51.41.92.92.92h1.37c.5 0 .91.41.91.91v1.37c0 .51.41.92.92.92h1.37c.5 0 .91.41.91.91v1.83c0 .5-.41.91-.91.91h-1.83a.91.91 0 0 0-.92.92v.91c0 .51-.41.92-.91.92H9.79a.91.91 0 0 0-.91.91v1.37c0 .51-.41.92-.92.92H6.14a.91.91 0 0 1-.92-.92v-1.82c0-.51.41-.92.92-.92h1.37c.5 0 .91-.41.91-.91v-1.37c0-.51.41-.92.92-.92h1.83c.5 0 .91-.41.91-.91v-.46c0-.5-.41-.91-.91-.91H9.79a.91.91 0 0 1-.91-.92V6.57a.91.91 0 0 0-.92-.91H6.59a.91.91 0 0 1-.91-.92V2.91Z"

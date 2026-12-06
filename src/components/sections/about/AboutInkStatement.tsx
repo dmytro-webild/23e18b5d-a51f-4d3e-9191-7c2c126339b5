@@ -77,7 +77,7 @@ const AboutInkStatement = ({
                 <p aria-hidden="true" className="text-[length:var(--text-small)] leading-none tabular-nums text-muted-foreground [font-family:var(--font-label)]">{String(index + 1).padStart(2, "0")}</p>
               </div>
               <div className="flex min-w-0 flex-col gap-[0.5em]">
-                <p className="whitespace-nowrap text-[length:var(--text-h2)] uppercase leading-[0.9] tabular-nums [font-family:var(--font-heading)]">{stat.value}</p>
+                <p className="min-w-0 text-[clamp(1.1rem,3.5vw,var(--text-h2))] sm:text-[length:var(--text-h2)] uppercase leading-[1.0] tabular-nums [font-family:var(--font-heading)] [overflow-wrap:anywhere] break-words">{stat.value}</p>
                 <p className="text-[length:var(--text-small)] uppercase leading-[1.3] text-muted-foreground [font-family:var(--font-label)]">{stat.label}</p>
               </div>
             </BlurReveal>

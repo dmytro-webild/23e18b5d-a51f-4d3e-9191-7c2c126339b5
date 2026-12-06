@@ -71,16 +71,11 @@ export default function RugCustomizer() {
         </div>
 
         <form onSubmit={handleAddToCart} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Main Controls (Step 1, 2) */}
+          {/* Main Controls */}
           <div className="lg:col-span-7 space-y-8">
-            {/* Step 1: Rug Sizes */}
+            {/* Rug Sizes */}
             <div className="kit-card p-6 space-y-4">
-              <div className="flex items-center gap-2 font-heading text-lg uppercase">
-                <span className="w-7 h-7 rounded-full bg-accent text-accent-foreground font-mono text-sm flex items-center justify-center font-bold">
-                  1
-                </span>
-                <h3>Select Rug Size</h3>
-              </div>
+              <h3 className="font-heading text-lg uppercase">Select Rug Size</h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {SIZES.map((sz) => {
@@ -108,15 +103,10 @@ export default function RugCustomizer() {
               </div>
             </div>
 
-            {/* Step 2: Custom Design Upload */}
+            {/* Custom Design Upload */}
             <div className="kit-card p-6 space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <div className="flex items-center gap-2 font-heading text-lg uppercase">
-                  <span className="w-7 h-7 rounded-full bg-accent text-accent-foreground font-mono text-sm flex items-center justify-center font-bold">
-                    2
-                  </span>
-                  <h3>Upload Design or Logo Reference</h3>
-                </div>
+                <h3 className="font-heading text-lg uppercase">Upload Design or Logo Reference</h3>
                 <span className="text-xs font-mono text-muted-foreground">PNG, JPG, SVG, WEBP</span>
               </div>
 

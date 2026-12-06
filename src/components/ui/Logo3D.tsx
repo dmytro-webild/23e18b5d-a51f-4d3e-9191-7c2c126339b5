@@ -42,7 +42,7 @@ export default function Logo3D({ logoSrc, alt = "H-Town Rugs", className = "", s
     // 1. Scene & Camera setup
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
-    camera.position.set(0, 0, 2.65);
+    camera.position.set(0, 0, 1.95);
 
     // 2. Renderer setup
     const renderer = new THREE.WebGLRenderer({
@@ -66,7 +66,7 @@ export default function Logo3D({ logoSrc, alt = "H-Town Rugs", className = "", s
       texture.magFilter = THREE.LinearFilter;
 
       const imgAspect = texture.image ? texture.image.width / texture.image.height : 1.6;
-      const planeHeight = 1.78;
+      const planeHeight = 2.05;
       const planeWidth = planeHeight * imgAspect;
 
       const geometry = new THREE.PlaneGeometry(planeWidth, planeHeight, 16, 16);
@@ -92,8 +92,8 @@ export default function Logo3D({ logoSrc, alt = "H-Town Rugs", className = "", s
         side: THREE.DoubleSide,
       });
       shadowMesh = new THREE.Mesh(geometry, shadowMaterial);
-      shadowMesh.position.set(0, -0.05, -0.15);
-      shadowMesh.scale.set(1.04, 1.04, 1.04);
+      shadowMesh.position.set(0, -0.04, -0.12);
+      shadowMesh.scale.set(1.03, 1.03, 1.03);
       scene.add(shadowMesh);
     });
 
@@ -190,7 +190,7 @@ export default function Logo3D({ logoSrc, alt = "H-Town Rugs", className = "", s
       {/* WebGL 3D Canvas Host Container */}
       <div
         ref={containerRef}
-        className="w-full h-full min-w-[170px] min-h-[50px] sm:min-w-[210px] sm:min-h-[58px] lg:min-w-[260px] lg:min-h-[70px]"
+        className="w-full h-full min-w-[200px] min-h-[58px] sm:min-w-[260px] sm:min-h-[68px] lg:min-w-[320px] lg:min-h-[82px]"
         aria-label={alt}
         role="img"
       />
@@ -200,7 +200,7 @@ export default function Logo3D({ logoSrc, alt = "H-Town Rugs", className = "", s
         <img
           src={logoSrc}
           alt={alt}
-          className="h-[3rem] lg:h-[3.75rem] w-auto object-contain shrink-0 animate-pulse"
+          className="h-[3.5rem] sm:h-[4rem] lg:h-[4.75rem] w-auto object-contain shrink-0 animate-pulse"
         />
       )}
     </div>

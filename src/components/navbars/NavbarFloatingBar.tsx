@@ -97,12 +97,12 @@ const NavbarFloatingBar = ({
         )}
 
         {/* Right Actions: Cart, CTA & Mobile Menu Toggle */}
-        <div className="flex items-center justify-end gap-2.5 sm:gap-3 shrink-0">
+        <div className="flex items-center justify-end gap-1.5 sm:gap-3 shrink-0">
           {onOpenCart && (
             <button
               type="button"
               onClick={onOpenCart}
-              className="relative flex items-center justify-center gap-2 px-3.5 py-2 lg:px-4 lg:py-2.5 rounded-[var(--radius-button)] bg-accent text-accent-foreground font-mono text-xs uppercase font-semibold hover:opacity-90 transition-all hover:scale-105 h-[2.75rem] lg:h-[3rem]"
+              className="relative flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-[var(--radius-button)] bg-accent text-accent-foreground font-mono text-xs uppercase font-semibold hover:opacity-90 transition-all hover:scale-105 h-[2.5rem] sm:h-[2.75rem] lg:h-[3rem]"
               aria-label="Open Cart"
             >
               <span>Cart</span>
@@ -113,7 +113,7 @@ const NavbarFloatingBar = ({
           )}
 
           {button && (
-            <a href={button.href} className="btn-primary h-[2.75rem] lg:h-[3rem] min-h-0 flex items-center justify-center px-4 sm:px-5 lg:px-6 py-0 text-xs sm:text-sm">
+            <a href={button.href} className="btn-primary hidden sm:inline-flex h-[2.5rem] sm:h-[2.75rem] lg:h-[3rem] min-h-0 items-center justify-center px-3 sm:px-5 lg:px-6 py-0 text-xs sm:text-sm">
               <p className="btn-label">{button.text}</p>
             </a>
           )}
@@ -123,7 +123,7 @@ const NavbarFloatingBar = ({
               aria-expanded={open}
               aria-label={open ? closeText : menuText}
               onClick={() => setOpen((value) => !value)}
-              className="relative flex aspect-square h-[2.75rem] lg:h-[3rem] items-center justify-center rounded-[var(--radius-button)] bg-foreground text-background lg:hidden"
+              className="relative flex aspect-square h-[2.5rem] sm:h-[2.75rem] lg:h-[3rem] items-center justify-center rounded-[var(--radius-button)] bg-foreground text-background lg:hidden"
             >
               <div aria-hidden="true" className={`absolute h-px w-[1rem] bg-current transition-transform duration-[var(--dur-fast)] ${open ? "rotate-45" : "-translate-y-[0.2rem]"}`} />
               <div aria-hidden="true" className={`absolute h-px w-[1rem] bg-current transition-transform duration-[var(--dur-fast)] ${open ? "-rotate-45" : "translate-y-[0.2rem]"}`} />

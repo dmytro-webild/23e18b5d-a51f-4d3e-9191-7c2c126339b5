@@ -56,7 +56,7 @@ const Chars = ({ text, play, reduce, delay, ease, duration, inView }: CharsProps
     <div className="sr-only">{text}</div>
     <div aria-hidden="true" className="contents">
     {words.map((word, w) => (
-    <div key={w} className={cn("inline-block whitespace-nowrap", w > 0 && "ml-[0.25em]")}>
+    <div key={w} className={cn("inline-block max-w-full [overflow-wrap:anywhere]", w > 0 && "ml-[0.2em] sm:ml-[0.25em]")}>
       {Array.from(word).map((char, c) => {
         const i = Array.from(words.slice(0, w).join("")).length + c;
         const to = { opacity: 1, y: "0%" };

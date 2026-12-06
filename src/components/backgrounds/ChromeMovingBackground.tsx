@@ -67,17 +67,7 @@ float fbm(vec3 p) {
   return v;
 }
 
-// Iridescent spectrum calculation based on surface normal & curvature
-vec3 iridescence(float angle, float opacity) {
-  vec3 a = vec3(0.5, 0.5, 0.5);
-  vec3 b = vec3(0.5, 0.5, 0.5);
-  vec3 c = vec3(1.0, 1.0, 1.0);
-  vec3 d = vec3(0.0, 0.33, 0.67);
-  vec3 col = a + b * cos(6.28318 * (c * angle + d));
-  return mix(vec3(0.95), col, opacity);
-}
-
-// 3D Liquid Chrome Field blending silver cloth ripples and holographic liquid waves
+// 3D Liquid Chrome Field blending silver cloth ripples and liquid metal waves
 float liquidChromeField(vec2 p, float t, float scroll) {
   // Mouse interaction influence
   vec2 m = (u_mouse - 0.5) * 0.35;
@@ -86,101 +76,95 @@ float liquidChromeField(vec2 p, float t, float scroll) {
   // Scroll parallax perspective shift
   p.y -= scroll * 0.15;
 
-  float angle = t * 0.06 + scroll * 0.05;
+  float angle = t * 0.05 + scroll * 0.04;
   mat2 rot = mat2(cos(angle), -sin(angle), sin(angle), cos(angle));
   vec2 q = rot * p * 1.35;
   
   // Primary fluid distortion
-  float n1 = fbm(vec3(q * 1.25, t * 0.16));
+  float n1 = fbm(vec3(q * 1.25, t * 0.14));
   vec2 r = vec2(
-    fbm(vec3(q + vec2(n1, n1) + vec2(1.7, 9.2), t * 0.12)),
-    fbm(vec3(q + vec2(n1, n1) + vec2(8.3, 2.8), t * 0.14))
+    fbm(vec3(q + vec2(n1, n1) + vec2(1.7, 9.2), t * 0.1)),
+    fbm(vec3(q + vec2(n1, n1) + vec2(8.3, 2.8), t * 0.12))
   );
   
-  float f = fbm(vec3(q + r * 2.2, t * 0.1));
+  float f = fbm(vec3(q + r * 2.2, t * 0.08));
   
-  // Silver cloth folds + liquid ripples (matching reference images)
-  float clothFolds = sin(f * 8.0 + q.x * 2.5 + t * 0.25);
+  // Silver cloth folds + liquid metallic ripples (matching reference images)
+  float clothFolds = sin(f * 8.0 + q.x * 2.2 + t * 0.2);
   clothFolds = pow(0.5 + 0.5 * clothFolds, 2.2);
   
-  float ripples = sin(f * 12.0 - t * 0.35);
+  float ripples = sin(f * 12.0 - t * 0.3);
   ripples = abs(ripples);
   ripples = pow(1.0 - ripples, 1.8);
 
-  return mix(clothFolds, ripples, 0.5) * 0.8 + f * 0.2;
+  return mix(clothFolds, ripples, 0.45) * 0.8 + f * 0.2;
 }
 
 void main() {
   vec2 st = (gl_FragCoord.xy - 0.5 * u_resolution.xy) / min(u_resolution.x, u_resolution.y);
-  float t = u_time * 0.45;
+  float t = u_time * 0.4;
 
-  // Background neon tunnel / cyber corridor lighting (neon blue & magenta accents)
-  vec2 corridorGrid = st * 4.0 + vec2(0.0, u_scroll * 0.25);
-  float gridLines = smoothstep(0.09, 0.01, abs(fract(corridorGrid.x + corridorGrid.y) - 0.5) - 0.02);
-  float gridLines2 = smoothstep(0.06, 0.01, abs(fract(corridorGrid.x - corridorGrid.y) - 0.5) - 0.02);
-  float cyberMatrix = max(gridLines, gridLines2 * 0.5);
+  // 3D Greyish Metallic Vignette & Soft Studio Atmosphere
+  float dist = length(st);
+  float studioGlow = exp(-dist * 1.25);
   
-  float cyanGlow = exp(-length(st - vec2(-0.45, 0.35)) * 1.6);
-  float magGlow  = exp(-length(st - vec2(0.45, -0.35)) * 1.6);
-  float purpleGlow = exp(-length(st - vec2(0.0, 0.0)) * 2.0);
-  
-  vec3 bgCyan    = vec3(0.0, 0.94, 1.0) * (cyanGlow * 0.85 + cyberMatrix * 0.45);
-  vec3 bgMagenta = vec3(1.0, 0.0, 0.52) * (magGlow * 0.85 + cyberMatrix * 0.45);
-  vec3 bgPurple  = vec3(0.5, 0.05, 0.9) * (purpleGlow * 0.4);
-
-  // Deep charcoal and matte black base atmosphere
-  vec3 bgDeep = vec3(0.015, 0.02, 0.035) + bgCyan * 0.3 + bgMagenta * 0.3 + bgPurple * 0.2;
+  // Greyish metallic studio base (dark graphite charcoal with subtle center illumination)
+  vec3 bgDeep = mix(vec3(0.04, 0.045, 0.055), vec3(0.12, 0.13, 0.15), studioGlow * 0.8);
 
   // Surface normal height field mapping
-  float eps = 0.0035;
+  float eps = 0.003;
   float h  = liquidChromeField(st, t, u_scroll);
   float hX = liquidChromeField(st + vec2(eps, 0.0), t, u_scroll);
   float hY = liquidChromeField(st + vec2(0.0, eps), t, u_scroll);
 
-  vec3 N = normalize(vec3((h - hX) / eps, (h - hY) / eps, 0.15));
+  vec3 N = normalize(vec3((h - hX) / eps, (h - hY) / eps, 0.16));
   vec3 V = vec3(0.0, 0.0, 1.0);
   vec3 R = reflect(-V, N);
 
-  // Directional lights for specular highlights
-  vec3 L_cyan     = normalize(vec3(-0.75, 0.6, 0.7));
-  vec3 L_magenta  = normalize(vec3(0.75, -0.6, 0.7));
-  vec3 L_silver   = normalize(vec3(0.0, 0.4, 0.9));
-  vec3 L_violet   = normalize(vec3(0.2, -0.8, 0.6));
+  // Greyish metallic studio light directions
+  vec3 L_key   = normalize(vec3(-0.6, 0.75, 0.8));   // Main top-left silver light
+  vec3 L_fill  = normalize(vec3(0.65, -0.4, 0.6));   // Cool steel fill light
+  vec3 L_top   = normalize(vec3(0.0, 0.5, 0.9));     // Overhead key highlight
+  vec3 L_rim   = normalize(vec3(0.2, -0.8, 0.5));    // Platinum rim light
 
   // High-intensity specular reflections
-  float specCyan   = pow(max(dot(R, L_cyan), 0.0), 16.0);
-  float specMag    = pow(max(dot(R, L_magenta), 0.0), 16.0);
-  float specSilver = pow(max(dot(R, L_silver), 0.0), 28.0);
-  float specSharp  = pow(max(dot(R, L_silver), 0.0), 140.0);
-  float specViolet = pow(max(dot(R, L_violet), 0.0), 20.0);
+  float specKey   = pow(max(dot(R, L_key), 0.0), 20.0);
+  float specFill  = pow(max(dot(R, L_fill), 0.0), 14.0);
+  float specTop   = pow(max(dot(R, L_top), 0.0), 32.0);
+  float specSharp = pow(max(dot(R, L_top), 0.0), 130.0);
+  float specRim   = pow(max(dot(R, L_rim), 0.0), 18.0);
 
-  // Fresnel rim lighting
-  float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.4);
+  // Fresnel rim lighting for 3D depth sheen
+  float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.5);
 
-  // Iridescent color shift across metallic waves (cyberpunk palette)
-  vec3 iridColor = iridescence(h * 1.6 + N.x * 0.5 + t * 0.1, 0.6);
+  // Monochromatic Greyish Metallic Color Palette
+  vec3 darkGraphite = vec3(0.06, 0.07, 0.08);
+  vec3 steelGrey    = vec3(0.38, 0.41, 0.45);
+  vec3 brightSilver = vec3(0.82, 0.85, 0.89);
+  vec3 pureWhite    = vec3(1.0, 1.0, 1.0);
 
-  // High contrast Cyberpunk specular components
-  vec3 chromeCyan   = vec3(0.0, 0.94, 1.0) * specCyan * 2.5;
-  vec3 chromeMag    = vec3(1.0, 0.0, 0.52) * specMag * 2.5;
-  vec3 chromeSilver = iridColor * (specSilver * 2.0 + specSharp * 5.0);
-  vec3 chromeViolet = vec3(0.65, 0.1, 1.0) * specViolet * 1.8;
-  vec3 chromeRim    = mix(vec3(0.0, 0.94, 1.0), vec3(1.0, 0.0, 0.52), N.y * 0.5 + 0.5) * fresnel * 1.8;
+  // Diffuse & Ambient shading across 3D liquid metal folds
+  float N_dot_L = max(dot(N, L_key), 0.0);
+  vec3 metallicBase = mix(darkGraphite, steelGrey, smoothstep(0.1, 0.8, h * 0.7 + N_dot_L * 0.3));
+  metallicBase = mix(metallicBase, brightSilver, pow(h, 2.5) * 0.6);
 
-  // Dark charcoal obsidian metal base
-  vec3 chromeBase = mix(vec3(0.02, 0.025, 0.04), vec3(0.14, 0.16, 0.22), h);
+  // Specular highlights (pure silver & grey tones)
+  vec3 specKeyCol   = brightSilver * specKey * 1.8;
+  vec3 specFillCol  = steelGrey * specFill * 1.2;
+  vec3 specTopCol   = brightSilver * specTop * 1.6 + pureWhite * specSharp * 4.5;
+  vec3 specRimCol   = vec3(0.85, 0.88, 0.92) * specRim * 1.4;
+  vec3 fresnelCol   = vec3(0.9, 0.92, 0.96) * fresnel * 1.5;
 
-  // Liquid chrome surface composition
-  vec3 chromeSurface = chromeBase + chromeCyan + chromeMag + chromeSilver + chromeViolet + chromeRim;
+  // Combine metallic surface layers
+  vec3 chromeSurface = metallicBase + specKeyCol + specFillCol + specTopCol + specRimCol + fresnelCol;
 
-  // Masking liquid vs background refraction
-  float liquidMask = smoothstep(0.05, 0.8, h);
-  vec3 refractedGlow = bgDeep + vec3(0.0, 0.94, 1.0) * specCyan * 0.6 + vec3(1.0, 0.0, 0.52) * specMag * 0.6;
+  // Masking 3D metallic liquid folds over background studio depth
+  float liquidMask = smoothstep(0.04, 0.75, h);
 
-  vec3 finalColor = mix(bgDeep, chromeSurface + refractedGlow * 0.35, liquidMask);
+  vec3 finalColor = mix(bgDeep, chromeSurface, liquidMask);
 
-  // High-contrast gamma curve for crisp deep charcoal & matte black depth
-  finalColor = pow(finalColor, vec3(0.92));
+  // Sleek contrast & gamma curve for authentic greyish metallic 3D feel
+  finalColor = pow(finalColor, vec3(0.95));
 
   gl_FragColor = vec4(finalColor, 1.0);
 }
@@ -221,7 +205,7 @@ export default function ChromeMovingBackground({ className = "", speed = 1.0 }: 
         const w = canvas.width;
         const h = canvas.height;
 
-        ctx.fillStyle = "#040509";
+        ctx.fillStyle = "#0a0c10";
         ctx.fillRect(0, 0, w, h);
 
         const grad1 = ctx.createRadialGradient(
@@ -232,9 +216,9 @@ export default function ChromeMovingBackground({ className = "", speed = 1.0 }: 
           h * 0.5,
           w * 0.85
         );
-        grad1.addColorStop(0, "rgba(0, 240, 255, 0.3)");
-        grad1.addColorStop(0.5, "rgba(236, 72, 153, 0.25)");
-        grad1.addColorStop(1, "rgba(4, 5, 9, 0)");
+        grad1.addColorStop(0, "rgba(200, 205, 215, 0.22)");
+        grad1.addColorStop(0.5, "rgba(110, 115, 125, 0.15)");
+        grad1.addColorStop(1, "rgba(10, 12, 16, 0)");
         ctx.fillStyle = grad1;
         ctx.fillRect(0, 0, w, h);
 
@@ -374,7 +358,7 @@ export default function ChromeMovingBackground({ className = "", speed = 1.0 }: 
   return (
     <div
       className={cn(
-        "fixed inset-0 -z-50 pointer-events-none select-none overflow-hidden bg-[#040509]",
+        "fixed inset-0 -z-50 pointer-events-none select-none overflow-hidden bg-[#0a0c10]",
         className
       )}
       aria-hidden="true"

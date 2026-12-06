@@ -278,19 +278,19 @@ export default function BackgroundAudio({
         className="fixed bottom-5 left-5 z-40 flex items-center gap-2 group transition-all duration-300 select-none"
         data-webild-section="BackgroundAudio"
       >
-        <div className="flex items-center gap-2 bg-[#1b1b1b] text-white p-2.5 rounded-full shadow-2xl border border-white/20 backdrop-blur-md hover:border-[#00f0ff] transition-all">
+        <div className="flex items-center gap-2 bg-[#1b1b1b] text-white p-2.5 rounded-full shadow-2xl border border-white/20 backdrop-blur-md hover:border-slate-300 transition-all">
           {/* Main Play/Pause Button */}
           <button
             onClick={togglePlay}
             type="button"
-            className="flex items-center justify-center w-9 h-9 rounded-full bg-[#00f0ff] text-white hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+            className="flex items-center justify-center w-9 h-9 rounded-full bg-[#e2e8f0] text-slate-950 hover:scale-105 active:scale-95 transition-transform cursor-pointer"
             aria-label={isPlaying ? "Pause background music" : "Play background music"}
             title={isPlaying ? "Pause music" : "Play music"}
           >
             {isPlaying ? (
-              <Disc className="w-5 h-5 animate-spin text-white" style={{ animationDuration: "3s" }} />
+              <Disc className="w-5 h-5 animate-spin text-slate-950" style={{ animationDuration: "3s" }} />
             ) : (
-              <Play className="w-4 h-4 translate-x-0.5 text-white" />
+              <Play className="w-4 h-4 translate-x-0.5 text-slate-950" />
             )}
           </button>
 
@@ -299,17 +299,17 @@ export default function BackgroundAudio({
             {/* Sound Bars Animation */}
             <div className="flex items-end gap-0.5 h-4 w-4">
               <span
-                className={`w-1 bg-[#00f0ff] rounded-full transition-all duration-300 ${
+                className={`w-1 bg-[#e2e8f0] rounded-full transition-all duration-300 ${
                   isPlaying && !isMuted ? "h-4 animate-pulse" : "h-1.5 opacity-40"
                 }`}
               />
               <span
-                className={`w-1 bg-[#00f0ff] rounded-full transition-all duration-300 ${
+                className={`w-1 bg-[#e2e8f0] rounded-full transition-all duration-300 ${
                   isPlaying && !isMuted ? "h-3 animate-pulse delay-75" : "h-2 opacity-40"
                 }`}
               />
               <span
-                className={`w-1 bg-[#00f0ff] rounded-full transition-all duration-300 ${
+                className={`w-1 bg-[#e2e8f0] rounded-full transition-all duration-300 ${
                   isPlaying && !isMuted ? "h-4 animate-pulse delay-150" : "h-1 opacity-40"
                 }`}
               />
@@ -317,7 +317,7 @@ export default function BackgroundAudio({
 
             <div className="hidden sm:flex flex-col">
               <span className="font-bold text-[11px] leading-tight flex items-center gap-1">
-                <Music className="w-3 h-3 text-[#00f0ff]" />
+                <Music className="w-3 h-3 text-[#e2e8f0]" />
                 H-Town Vibe
               </span>
               <span className="text-[9px] text-white/60 leading-tight">

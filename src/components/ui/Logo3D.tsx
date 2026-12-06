@@ -83,12 +83,12 @@ export default function Logo3D({ logoSrc, alt = "H-Town Rugs", className = "", s
       mesh = new THREE.Mesh(geometry, material);
       scene.add(mesh);
 
-      // Cyberpunk glowing drop shadow mesh behind
+      // Metallic glowing drop shadow mesh behind
       const shadowMaterial = new THREE.MeshBasicMaterial({
         map: texture,
         transparent: true,
         opacity: 0.35,
-        color: 0xff007f, // Neon magenta glow shadow
+        color: 0x94a3b8, // Slate metallic shadow glow
         side: THREE.DoubleSide,
       });
       shadowMesh = new THREE.Mesh(geometry, shadowMaterial);
@@ -97,17 +97,17 @@ export default function Logo3D({ logoSrc, alt = "H-Town Rugs", className = "", s
       scene.add(shadowMesh);
     });
 
-    // 4. Lights (Electric Cyan & Neon Magenta lighting for Cyberpunk Edgerunners look)
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1.3);
+    // 4. Lights (Platinum Silver & Steel Grey lighting for 3D metallic aesthetic)
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.4);
     scene.add(ambientLight);
 
-    const dirLight = new THREE.DirectionalLight(0x00f0ff, 2.2); // Electric cyan specular highlight
+    const dirLight = new THREE.DirectionalLight(0xe2e8f0, 2.5); // Platinum silver highlight
     dirLight.position.set(2, 3, 4);
     scene.add(dirLight);
 
-    const magentaPointLight = new THREE.PointLight(0xff007f, 3.0, 10);
-    magentaPointLight.position.set(-2, -1, 2);
-    scene.add(magentaPointLight);
+    const steelPointLight = new THREE.PointLight(0x94a3b8, 2.5, 10); // Steel grey fill
+    steelPointLight.position.set(-2, -1, 2);
+    scene.add(steelPointLight);
 
     // 5. Interaction & Animation Loop
     let mouseX = 0;

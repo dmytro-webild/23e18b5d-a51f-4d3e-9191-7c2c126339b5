@@ -24,15 +24,15 @@
 }
 
 :root {
-  --primary-cta: #00f0ff;
-  --primary-cta-text: #050608;
-  --secondary-cta: rgba(255, 0, 127, 0.16);
+  --primary-cta: #e2e8f0;
+  --primary-cta-text: #08090d;
+  --secondary-cta: rgba(226, 232, 240, 0.14);
   --secondary-cta-text: #ffffff;
-  --background-accent: #ff007f;
+  --background-accent: #94a3b8;
 
-  --background: rgba(6, 7, 11, 0.4);
+  --background: rgba(10, 12, 16, 0.45);
   --foreground: #f8fafc;
-  --card: rgba(12, 14, 21, 0.85);
+  --card: rgba(15, 17, 23, 0.85);
   --card-foreground: #f8fafc;
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -44,12 +44,12 @@
   --muted-foreground: #94a3b8;
   --accent: var(--background-accent);
   --accent-foreground: #ffffff;
-  --deep: #050608;
+  --deep: #08090d;
   --deep-foreground: #ffffff;
   --destructive: #f43f5e;
   --destructive-foreground: #ffffff;
-  --border: rgba(0, 240, 255, 0.25);
-  --input: rgba(0, 240, 255, 0.2);
+  --border: rgba(226, 232, 240, 0.22);
+  --input: rgba(226, 232, 240, 0.18);
   --ring: var(--primary-cta);
   --tint-1: rgba(255, 255, 255, 0.06);
   --tint-2: rgba(255, 255, 255, 0.14);

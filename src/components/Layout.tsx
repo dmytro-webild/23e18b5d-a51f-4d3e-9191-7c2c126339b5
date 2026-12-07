@@ -79,7 +79,7 @@ export default function Layout() {
                     href: "#customizer",
                   },
                   {
-                    label: "Custom Rug Studio",
+                    label: "Custom Rug Dimensions & Specs",
                     href: "#customizer",
                   },
                 ],

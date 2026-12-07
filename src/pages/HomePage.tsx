@@ -85,12 +85,7 @@ export default function HomePage() {
             text: "Upload Your Design",
             href: "#customizer"
           }}
-          items={[
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/fabric-texture-background_1385-1247.jpg",
-              imageAlt: "Fabric texture for the background"
-            }
-          ]}
+          items={[]}
           cardImageSrc="https://storage.googleapis.com/webild/users/user_3MyvQ6R5MY5S5yvBkwlx4FtEwEp/uploaded-1796534807345-bqjx910n.jpg"
           cardImageAlt="H-Town Rugs Logo"
         />

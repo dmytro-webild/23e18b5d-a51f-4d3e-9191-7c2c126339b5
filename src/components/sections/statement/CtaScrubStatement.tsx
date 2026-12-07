@@ -60,20 +60,34 @@ const CtaScrubStatement = ({
   const { scrollYProgress } = useScroll({ target: panelRef, offset: ["start end", "end start"] });
   const scale = useTransform(scrollYProgress, [0, 1], [1.06, 1]);
   const accent = clean(accentWord);
-
+  const validItems = (items || []).filter((item) => Boolean(item.imageSrc && item.imageSrc.trim() !== ""));
 
   return (
     <section data-scene aria-label={title} className={cn("relative py-[var(--section-space)] text-foreground lg:pt-[20vh]", className)}>
       <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line lg:grid-cols-2">
         <div className="aspect-square bg-card p-[clamp(0.625rem,1vw,1rem)] lg:aspect-auto lg:h-[calc(80svh+var(--gap))]">
-          <div ref={panelRef} className="relative size-full overflow-hidden rounded-[var(--radius-image)]">
-            <motion.div style={reduce ? undefined : { scale }} className="absolute inset-0 will-change-transform">
-              {reduce
-                ? items.slice(-1).map((item, index) => <ScrubPhoto key={index} item={item} index={0} count={1} progress={scrollYProgress} />)
-                : items.map((item, index) => ({ item, index })).reverse().map(({ item, index }) => (
-                    <ScrubPhoto key={index} item={item} index={index} count={items.length} progress={scrollYProgress} />
-                  ))}
-            </motion.div>
+          <div ref={panelRef} className="relative size-full overflow-hidden rounded-[var(--radius-image)] bg-secondary/20 flex flex-col items-center justify-center">
+            {validItems.length > 0 ? (
+              <motion.div style={reduce ? undefined : { scale }} className="absolute inset-0 will-change-transform">
+                {reduce
+                  ? validItems.slice(-1).map((item, index) => <ScrubPhoto key={index} item={item} index={0} count={1} progress={scrollYProgress} />)
+                  : validItems.map((item, index) => ({ item, index })).reverse().map(({ item, index }) => (
+                      <ScrubPhoto key={index} item={item} index={index} count={validItems.length} progress={scrollYProgress} />
+                    ))}
+              </motion.div>
+            ) : (
+              <div className="flex flex-col items-center justify-center gap-3 p-6 text-center text-muted-foreground/60 select-none">
+                <div className="size-14 rounded-full border border-dashed border-foreground/25 flex items-center justify-center bg-card/50">
+                  <svg className="size-6 text-muted-foreground/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div className="space-y-1">
+                  <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Rug Photo Slot</p>
+                  <p className="text-xs text-muted-foreground/50">Upload your custom rug image here</p>
+                </div>
+              </div>
+            )}
             <div aria-hidden="true" className="pointer-events-none absolute left-2.5 top-2.5 size-2.5 border-l border-t border-white/80" />
             <div aria-hidden="true" className="pointer-events-none absolute right-2.5 top-2.5 size-2.5 border-r border-t border-white/80" />
             <div aria-hidden="true" className="pointer-events-none absolute bottom-2.5 left-2.5 size-2.5 border-b border-l border-white/80" />

@@ -29,24 +29,7 @@ export default function HomePage() {
           subtitle="Handcrafted in Houston. Custom shapes, custom colors, built to last."
           tags={[]}
           marker="HOUSTON TX / USA"
-          strip={[
-            {
-              value: "100% Hand-Tufted",
-              caption: "High density plush yarn"
-            },
-            {
-              value: "Bespoke Designs",
-              caption: "For homes & studios"
-            },
-            {
-              value: "Hand-Carved",
-              caption: "Detail line finish"
-            },
-            {
-              value: "Anti-Slip",
-              caption: "Durable felt backing"
-            }
-          ]}
+          strip={[]}
           productLabel="Craftsmanship"
           productName="Custom Tufted Rugs"
           productSpec="Hand-carved detail line finish & anti-slip cloth backing"

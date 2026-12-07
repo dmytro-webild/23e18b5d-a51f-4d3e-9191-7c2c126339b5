@@ -1,10 +1,18 @@
 import React, { useState } from "react";
 import { useCart } from "@/utils/useCart";
-import { Upload, Check, Sparkles, ShieldCheck, ArrowRight, Ruler } from "lucide-react";
+import { Upload, Check, Sparkles, ShieldCheck, ArrowRight } from "lucide-react";
+
+const SIZES = [
+  { id: "small", label: "Small", dimensions: "2 ft × 2 ft", desc: "Perfect for accents, desks, small nooks" },
+  { id: "medium", label: "Medium", dimensions: "3 ft × 3 ft", desc: "Great for doorways, gaming setups, chairs" },
+  { id: "large", label: "Large", dimensions: "4 ft × 4 ft", desc: "Statement centerpiece for living & bedroom" },
+  { id: "custom", label: "Custom Size", dimensions: "", desc: "Type your own customizable length & width in feet" },
+];
 
 export default function RugCustomizer() {
   const { addToCart } = useCart();
 
+  const [selectedSizeCategory, setSelectedSizeCategory] = useState("medium");
   const [customWidth, setCustomWidth] = useState("");
   const [customHeight, setCustomHeight] = useState("");
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
@@ -13,12 +21,16 @@ export default function RugCustomizer() {
   const [addedNotice, setAddedNotice] = useState(false);
 
   const getFormattedSize = () => {
-    const w = customWidth.trim();
-    const h = customHeight.trim();
-    if (!w && !h) return "Custom Size: ft × ft";
-    if (!w) return `Custom Size: ft × ${h} ft`;
-    if (!h) return `Custom Size: ${w} ft × ft`;
-    return `Custom Size: ${w} ft × ${h} ft`;
+    if (selectedSizeCategory === "small") return "Small: 2 ft × 2 ft";
+    if (selectedSizeCategory === "medium") return "Medium: 3 ft × 3 ft";
+    if (selectedSizeCategory === "large") return "Large: 4 ft × 4 ft";
+    if (selectedSizeCategory === "custom") {
+      const w = customWidth.trim();
+      const h = customHeight.trim();
+      if (!w && !h) return "Custom Size: ft × ft";
+      return `Custom Size: ${w || " "} ft × ${h || " "} ft`;
+    }
+    return "Medium: 3 ft × 3 ft";
   };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -69,76 +81,87 @@ export default function RugCustomizer() {
             Design & Upload Your Custom Rug
           </h2>
           <p className="mt-4 text-muted-foreground text-[length:var(--text-body-lg)] leading-relaxed">
-            Enter your custom length and width dimensions and upload your design, logo, or artwork reference.
+            Pick from our standard or custom sizes and upload your design, logo, or artwork reference.
           </p>
         </div>
 
         <form onSubmit={handleAddToCart} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Main Controls */}
           <div className="lg:col-span-7 space-y-8">
-            {/* Custom Rug Dimensions */}
-            <div className="kit-card p-6 space-y-4 border border-border bg-card rounded-2xl">
-              <div className="flex items-center justify-between flex-wrap gap-2">
-                <h3 className="font-heading text-lg uppercase flex items-center gap-2">
-                  <Ruler className="w-5 h-5 text-accent" />
-                  <span>Custom Rug Dimensions</span>
-                </h3>
-                <span className="text-xs font-mono text-accent font-semibold px-2.5 py-1 rounded-full bg-accent/10 border border-accent/20">
-                  Any Size in Feet
-                </span>
-              </div>
+            {/* Rug Sizes */}
+            <div className="kit-card p-6 space-y-4">
+              <h3 className="font-heading text-lg uppercase">Select Rug Size</h3>
 
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Enter your desired width and length measurements below to order a custom-sized rug tailored to your exact space.
-              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {SIZES.map((sz) => {
+                  const isSelected = selectedSizeCategory === sz.id;
+                  const isCustom = sz.id === "custom";
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-mono uppercase text-foreground font-semibold">
-                    Width (Feet)
-                  </label>
-                  <div className="relative flex items-center">
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      placeholder="e.g. 5"
-                      value={customWidth}
-                      onChange={(e) => setCustomWidth(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground font-mono text-sm focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all pr-12"
-                      aria-label="Custom width in feet"
-                    />
-                    <span className="absolute right-3 font-mono text-xs text-muted-foreground font-bold pointer-events-none bg-muted px-2 py-1 rounded border border-border">
-                      ft
-                    </span>
-                  </div>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-mono uppercase text-foreground font-semibold">
-                    Length / Height (Feet)
-                  </label>
-                  <div className="relative flex items-center">
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      placeholder="e.g. 5"
-                      value={customHeight}
-                      onChange={(e) => setCustomHeight(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground font-mono text-sm focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all pr-12"
-                      aria-label="Custom length in feet"
-                    />
-                    <span className="absolute right-3 font-mono text-xs text-muted-foreground font-bold pointer-events-none bg-muted px-2 py-1 rounded border border-border">
-                      ft
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between p-3.5 rounded-xl border border-border bg-muted/30 text-xs font-mono">
-                <span className="text-muted-foreground uppercase">Formatted Dimension Spec:</span>
-                <span className="font-bold text-accent bg-accent/10 px-3 py-1 rounded border border-accent/20">
-                  {getFormattedSize()}
-                </span>
+                  return (
+                    <div
+                      key={sz.id}
+                      onClick={() => setSelectedSizeCategory(sz.id)}
+                      className={`p-3.5 rounded-xl border transition-all cursor-pointer ${
+                        isSelected
+                          ? "border-accent bg-accent/10 ring-2 ring-accent"
+                          : "border-border bg-card hover:border-accent/50"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-heading uppercase text-sm">{sz.label}</span>
+                        {isCustom ? (
+                          <div
+                            className="flex items-center gap-1 font-mono text-xs text-accent font-bold px-2 py-0.5 bg-accent/20 rounded border border-accent/30"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setSelectedSizeCategory("custom");
+                            }}
+                          >
+                            <input
+                              type="text"
+                              inputMode="numeric"
+                              placeholder=""
+                              value={customWidth}
+                              onChange={(e) => {
+                                setCustomWidth(e.target.value);
+                                setSelectedSizeCategory("custom");
+                              }}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedSizeCategory("custom");
+                              }}
+                              className="w-7 sm:w-8 py-0.5 text-center font-mono text-xs font-bold bg-background text-foreground border border-border focus:border-accent rounded focus:outline-none"
+                              aria-label="Custom width in feet"
+                            />
+                            <span>ft ×</span>
+                            <input
+                              type="text"
+                              inputMode="numeric"
+                              placeholder=""
+                              value={customHeight}
+                              onChange={(e) => {
+                                setCustomHeight(e.target.value);
+                                setSelectedSizeCategory("custom");
+                              }}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedSizeCategory("custom");
+                              }}
+                              className="w-7 sm:w-8 py-0.5 text-center font-mono text-xs font-bold bg-background text-foreground border border-border focus:border-accent rounded focus:outline-none"
+                              aria-label="Custom height in feet"
+                            />
+                            <span>ft</span>
+                          </div>
+                        ) : (
+                          <span className="font-mono text-xs text-accent font-bold px-2 py-0.5 bg-accent/20 rounded">
+                            {sz.dimensions}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-1.5">{sz.desc}</p>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 

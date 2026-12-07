@@ -3,20 +3,35 @@ import { useCart } from "@/utils/useCart";
 import { Upload, Check, Sparkles, ShieldCheck, ArrowRight } from "lucide-react";
 
 const SIZES = [
-  { id: "Small: 2 ft × 2 ft", label: "Small", dimensions: "2 ft × 2 ft", desc: "Perfect for accents, desks, small nooks" },
-  { id: "Medium: 3 ft × 3 ft", label: "Medium", dimensions: "3 ft × 3 ft", desc: "Great for doorways, gaming setups, chairs" },
-  { id: "Large: 4 ft × 4 ft", label: "Large", dimensions: "4 ft × 4 ft", desc: "Statement centerpiece for living & bedroom" },
-  { id: "Custom Size: 5 ft × 6 ft", label: "Custom Size", dimensions: "5 ft × 6 ft", desc: "Extra large feature rug or wide logo format" },
+  { id: "small", label: "Small", dimensions: "2 ft × 2 ft", desc: "Perfect for accents, desks, small nooks" },
+  { id: "medium", label: "Medium", dimensions: "3 ft × 3 ft", desc: "Great for doorways, gaming setups, chairs" },
+  { id: "large", label: "Large", dimensions: "4 ft × 4 ft", desc: "Statement centerpiece for living & bedroom" },
+  { id: "custom", label: "Custom Size", dimensions: "", desc: "Type your own customizable length & width in feet" },
 ];
 
 export default function RugCustomizer() {
   const { addToCart } = useCart();
 
-  const [selectedSize, setSelectedSize] = useState("Medium: 3 ft × 3 ft");
+  const [selectedSizeCategory, setSelectedSizeCategory] = useState("medium");
+  const [customWidth, setCustomWidth] = useState("");
+  const [customHeight, setCustomHeight] = useState("");
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [notes, setNotes] = useState("");
   const [addedNotice, setAddedNotice] = useState(false);
+
+  const getFormattedSize = () => {
+    if (selectedSizeCategory === "small") return "Small: 2 ft × 2 ft";
+    if (selectedSizeCategory === "medium") return "Medium: 3 ft × 3 ft";
+    if (selectedSizeCategory === "large") return "Large: 4 ft × 4 ft";
+    if (selectedSizeCategory === "custom") {
+      const w = customWidth.trim();
+      const h = customHeight.trim();
+      if (!w && !h) return "Custom Size: ft × ft";
+      return `Custom Size: ${w || " "} ft × ${h || " "} ft`;
+    }
+    return "Medium: 3 ft × 3 ft";
+  };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -41,7 +56,7 @@ export default function RugCustomizer() {
     e.preventDefault();
     addToCart({
       category: "Custom Tufted Rugs",
-      size: selectedSize,
+      size: getFormattedSize(),
       imageName: uploadedFile ? uploadedFile.name : "Customer Reference Upload",
       imagePreview: previewUrl ?? undefined,
       notes,
@@ -79,22 +94,69 @@ export default function RugCustomizer() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {SIZES.map((sz) => {
-                  const isSelected = selectedSize === sz.id;
+                  const isSelected = selectedSizeCategory === sz.id;
+                  const isCustom = sz.id === "custom";
+
                   return (
                     <div
                       key={sz.id}
-                      onClick={() => setSelectedSize(sz.id)}
+                      onClick={() => setSelectedSizeCategory(sz.id)}
                       className={`p-3.5 rounded-xl border transition-all cursor-pointer ${
                         isSelected
                           ? "border-accent bg-accent/10 ring-2 ring-accent"
                           : "border-border bg-card hover:border-accent/50"
                       }`}
                     >
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between gap-2">
                         <span className="font-heading uppercase text-sm">{sz.label}</span>
-                        <span className="font-mono text-xs text-accent font-bold px-2 py-0.5 bg-accent/20 rounded">
-                          {sz.dimensions}
-                        </span>
+                        {isCustom ? (
+                          <div
+                            className="flex items-center gap-1 font-mono text-xs text-accent font-bold px-2 py-0.5 bg-accent/20 rounded border border-accent/30"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setSelectedSizeCategory("custom");
+                            }}
+                          >
+                            <input
+                              type="text"
+                              inputMode="numeric"
+                              placeholder=""
+                              value={customWidth}
+                              onChange={(e) => {
+                                setCustomWidth(e.target.value);
+                                setSelectedSizeCategory("custom");
+                              }}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedSizeCategory("custom");
+                              }}
+                              className="w-7 sm:w-8 py-0.5 text-center font-mono text-xs font-bold bg-background text-foreground border border-border focus:border-accent rounded focus:outline-none"
+                              aria-label="Custom width in feet"
+                            />
+                            <span>ft ×</span>
+                            <input
+                              type="text"
+                              inputMode="numeric"
+                              placeholder=""
+                              value={customHeight}
+                              onChange={(e) => {
+                                setCustomHeight(e.target.value);
+                                setSelectedSizeCategory("custom");
+                              }}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedSizeCategory("custom");
+                              }}
+                              className="w-7 sm:w-8 py-0.5 text-center font-mono text-xs font-bold bg-background text-foreground border border-border focus:border-accent rounded focus:outline-none"
+                              aria-label="Custom height in feet"
+                            />
+                            <span>ft</span>
+                          </div>
+                        ) : (
+                          <span className="font-mono text-xs text-accent font-bold px-2 py-0.5 bg-accent/20 rounded">
+                            {sz.dimensions}
+                          </span>
+                        )}
                       </div>
                       <p className="text-xs text-muted-foreground mt-1.5">{sz.desc}</p>
                     </div>
@@ -179,7 +241,7 @@ export default function RugCustomizer() {
                 <div className="flex justify-between items-center py-2 border-b border-border/40">
                   <span className="text-muted-foreground font-mono text-xs uppercase">Selected Size</span>
                   <span className="font-mono text-xs font-bold text-accent bg-accent/10 px-2.5 py-1 rounded">
-                    {selectedSize}
+                    {getFormattedSize()}
                   </span>
                 </div>
 

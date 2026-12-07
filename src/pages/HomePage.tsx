@@ -107,8 +107,8 @@ export default function HomePage() {
               label: "Hand-Tufted Art"
             },
             {
-              value: "Custom",
-              label: "Any Rug Dimensions"
+              value: "4",
+              label: "Rug Sizes (Standard & Custom)"
             },
             {
               value: "Hand-Carved",

@@ -91,13 +91,7 @@ const HeroFloatingModel = ({
     { label: "Real fruit", caption: "Pressed, never syrup" },
   ],
   marker = "51.92 N / 4.47 E",
-  strip = [
-    { value: "330 ml", caption: "Per can" },
-    { value: "0 g", caption: "Sugar" },
-    { value: "4", caption: "Ingredients" },
-    { value: "NL", caption: "Made in Rotterdam" },
-    { value: "100%", caption: "Recyclable can" },
-  ],
+  strip = [],
   productLabel = "Sparkling mineral water",
   productName = "Yuzu Lime",
   productSpec = "330 ml with zero sugar",
@@ -183,7 +177,7 @@ const HeroFloatingModel = ({
       <div className="absolute inset-0">
         <div className="relative flex h-svh w-full flex-col items-center justify-center">
           <div className="pointer-events-none absolute inset-x-0 bottom-[12svh] top-[6rem] sm:top-[6.5rem] lg:top-[calc(2svh+7.25rem)] mx-auto flex w-[var(--container)] flex-col lg:bottom-[2.5svh]">
-            <div className={cn("pointer-events-none relative min-h-0 flex-1 rounded-t-[var(--radius-card)] border border-b-0 border-line", strip.length === 0 && "rounded-b-[var(--radius-card)] border-b")}>
+            <div className={cn("pointer-events-none relative min-h-0 flex-1 border border-line", strip.length > 0 ? "rounded-t-[var(--radius-card)] border-b-0" : "rounded-[var(--radius-card)]")}>
               <motion.div
                 aria-hidden="true"
                 initial={reduce ? false : { opacity: 0 }}
@@ -199,7 +193,7 @@ const HeroFloatingModel = ({
                 <motion.div
                   key={i}
                   {...lift(0.3 + i * 0.1)}
-                  className={cn("pointer-events-auto absolute left-0 flex h-[22%] w-[calc((100%-1px)/2)] flex-col justify-between gap-[0.5rem] overflow-hidden bg-card px-[1.5rem] py-[clamp(0.75rem,2svh,1.5rem)] lg:w-[calc((100%-3px)/4)]", i === 0 ? "top-0" : "bottom-0 hidden lg:flex")}
+                  className={cn("pointer-events-auto absolute left-0 flex h-[22%] w-[calc((100%-1px)/2)] flex-col justify-between gap-[0.5rem] overflow-hidden bg-card px-[1.25rem] sm:px-[1.5rem] py-[clamp(0.5rem,1.5svh,1.5rem)] lg:w-[calc((100%-3px)/4)]", i === 0 ? "top-0" : "bottom-0 flex")}
                 >
                   <div aria-hidden="true" className="absolute left-2.5 top-2.5 size-2.5 border-l border-t border-foreground/40" />
                   <div aria-hidden="true" className="absolute right-2.5 top-2.5 size-2.5 border-r border-t border-foreground/40" />
@@ -210,7 +204,7 @@ const HeroFloatingModel = ({
                       <div aria-hidden="true" className="mt-[0.325em] size-[0.45em] shrink-0 bg-foreground" />
                       <p className="min-w-0 text-balance uppercase leading-[1.1] [overflow-wrap:anywhere]">{tag.label}</p>
                     </div>
-                    <p aria-hidden="true" className="hidden shrink-0 text-[length:var(--text-small)] leading-[1.2] text-muted-foreground lg:block">{String(i + 1).padStart(2, "0")}</p>
+                    <p aria-hidden="true" className="hidden shrink-0 text-[length:var(--text-small)] leading-[1.2] text-muted-foreground sm:block lg:block">{String(i + 1).padStart(2, "0")}</p>
                   </div>
                   {tag.caption && <p className="text-balance font-mono text-[length:var(--text-small)] uppercase leading-[1.2] text-muted-foreground">{tag.caption}</p>}
                 </motion.div>

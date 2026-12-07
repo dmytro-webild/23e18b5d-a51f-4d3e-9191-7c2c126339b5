@@ -15,12 +15,7 @@ type AboutInkStatementProps = {
   className?: string;
 };
 
-const DEFAULT_STATS: Stat[] = [
-  { value: "2019", label: "Founded" },
-  { value: "1", label: "Source" },
-  { value: "4", label: "Ingredients max" },
-  { value: "100%", label: "Recyclable cans" },
-];
+const DEFAULT_STATS: Stat[] = [];
 
 const AboutInkStatement = ({
   label = "About our water",
@@ -30,12 +25,18 @@ const AboutInkStatement = ({
   ariaLabel,
   className,
 }: AboutInkStatementProps) => {
-  const kpis = stats.slice(0, 4);
+  const kpis = (stats || []).slice(0, 4);
 
   return (
     <section aria-label={ariaLabel ?? label ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
-      <div className="mx-auto grid w-[var(--container)] grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line lg:grid-cols-4">
-        <div className="relative col-span-2 flex items-center justify-center bg-card px-[clamp(1.25rem,3vw,2.75rem)] py-[clamp(2.5rem,5vw,4.5rem)] text-center lg:col-span-4">
+      <div className={cn(
+        "mx-auto grid w-[var(--container)] gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line",
+        kpis.length > 0 ? "grid-cols-2 lg:grid-cols-4" : "grid-cols-1"
+      )}>
+        <div className={cn(
+          "relative flex items-center justify-center bg-card px-[clamp(1.25rem,3vw,2.75rem)] py-[clamp(2.5rem,5vw,4.5rem)] text-center",
+          kpis.length > 0 ? "col-span-2 lg:col-span-4" : "col-span-1"
+        )}>
           <div aria-hidden="true" className="absolute left-2.5 top-2.5 size-2.5 border-l border-t border-foreground/40" />
           <div aria-hidden="true" className="absolute bottom-2.5 left-2.5 size-2.5 border-b border-l border-foreground/40" />
           <div aria-hidden="true" className="absolute bottom-2.5 right-2.5 size-2.5 border-b border-r border-foreground/40" />
@@ -52,7 +53,10 @@ const AboutInkStatement = ({
           />
         </div>
 
-        <div className={cn("col-span-2 flex flex-col justify-between gap-[clamp(1.5rem,3vw,3rem)] bg-card p-[clamp(1.25rem,2.5vw,2.25rem)]", kpis.length > 2 && "lg:row-span-2")}>
+        <div className={cn(
+          "flex flex-col justify-between gap-[clamp(1.5rem,3vw,3rem)] bg-card p-[clamp(1.25rem,2.5vw,2.25rem)]",
+          kpis.length > 0 ? (kpis.length > 2 ? "col-span-2 lg:row-span-2" : "col-span-2") : "col-span-1"
+        )}>
           {label && (
             <BlurReveal className="flex min-w-0 items-center gap-[0.6em] text-[length:var(--text-label)]">
               <div aria-hidden="true" className="size-[0.45em] shrink-0 bg-foreground" />
@@ -60,7 +64,7 @@ const AboutInkStatement = ({
             </BlurReveal>
           )}
           {description && (
-            <BlurReveal as="p" delay={0.1} className="max-w-[34em] text-pretty text-[length:var(--text-body)] leading-[1.45] text-foreground">
+            <BlurReveal as="p" delay={0.1} className={cn("text-pretty text-[length:var(--text-body)] leading-[1.5] text-foreground", kpis.length === 0 && "max-w-[48em]")}>
               {description}
             </BlurReveal>
           )}

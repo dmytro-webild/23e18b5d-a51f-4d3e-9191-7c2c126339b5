@@ -101,7 +101,7 @@ export default function RugCustomizer() {
                     <input
                       type="text"
                       inputMode="numeric"
-                      placeholder=""
+                      placeholder="e.g. 5"
                       value={customWidth}
                       onChange={(e) => setCustomWidth(e.target.value)}
                       className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground font-mono text-sm focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all pr-12"
@@ -121,7 +121,7 @@ export default function RugCustomizer() {
                     <input
                       type="text"
                       inputMode="numeric"
-                      placeholder=""
+                      placeholder="e.g. 5"
                       value={customHeight}
                       onChange={(e) => setCustomHeight(e.target.value)}
                       className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground font-mono text-sm focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all pr-12"

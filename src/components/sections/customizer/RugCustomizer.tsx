@@ -89,8 +89,42 @@ export default function RugCustomizer() {
               </div>
 
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Enter your desired width and length measurements below to order a custom-sized rug tailored to your exact space.
+                Select a standard preset size or enter your desired width and length measurements below to order a custom-sized rug tailored to your exact space.
               </p>
+
+              {/* Standard Preset Sizes */}
+              <div className="space-y-2 pt-1">
+                <label className="block text-xs font-mono uppercase text-foreground font-semibold">
+                  Preset Size Options
+                </label>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  {[
+                    { label: "3ft × 3ft", w: "3", h: "3" },
+                    { label: "4ft × 4ft", w: "4", h: "4" },
+                    { label: "5ft × 5ft", w: "5", h: "5" },
+                    { label: "6ft × 6ft", w: "6", h: "6" },
+                  ].map((preset) => {
+                    const isSelected = customWidth === preset.w && customHeight === preset.h;
+                    return (
+                      <button
+                        key={preset.label}
+                        type="button"
+                        onClick={() => {
+                          setCustomWidth(preset.w);
+                          setCustomHeight(preset.h);
+                        }}
+                        className={`px-3 py-2.5 rounded-[var(--radius-button)] border font-mono text-xs font-semibold transition-all flex items-center justify-center gap-1.5 ${
+                          isSelected
+                            ? "border-accent bg-accent/15 text-accent shadow-sm"
+                            : "border-border bg-background/60 text-muted-foreground hover:border-foreground/30 hover:text-foreground"
+                        }`}
+                      >
+                        {preset.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                 <div className="space-y-1.5">
@@ -104,7 +138,7 @@ export default function RugCustomizer() {
                       placeholder="e.g. 5"
                       value={customWidth}
                       onChange={(e) => setCustomWidth(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground font-mono text-sm focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all pr-12"
+                      className="w-full px-4 py-3 rounded-[var(--radius-button)] border border-border bg-background text-foreground font-mono text-sm focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all pr-12"
                       aria-label="Custom width in feet"
                     />
                     <span className="absolute right-3 font-mono text-xs text-muted-foreground font-bold pointer-events-none bg-muted px-2 py-1 rounded border border-border">
@@ -124,7 +158,7 @@ export default function RugCustomizer() {
                       placeholder="e.g. 5"
                       value={customHeight}
                       onChange={(e) => setCustomHeight(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground font-mono text-sm focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all pr-12"
+                      className="w-full px-4 py-3 rounded-[var(--radius-button)] border border-border bg-background text-foreground font-mono text-sm focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all pr-12"
                       aria-label="Custom length in feet"
                     />
                     <span className="absolute right-3 font-mono text-xs text-muted-foreground font-bold pointer-events-none bg-muted px-2 py-1 rounded border border-border">

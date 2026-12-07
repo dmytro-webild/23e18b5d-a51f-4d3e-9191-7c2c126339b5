@@ -2,21 +2,75 @@ import React, { useState } from "react";
 import { useCart } from "@/utils/useCart";
 import { Upload, Check, Sparkles, ShieldCheck, ArrowRight, Sliders } from "lucide-react";
 
+type SizePreset = {
+  id: string;
+  label: string;
+  dimensions: string;
+  width: string;
+  height: string;
+  description: string;
+};
+
+const SIZE_PRESETS: SizePreset[] = [
+  { id: "3x3", label: "Small", dimensions: "3ft × 3ft", width: "3", height: "3", description: "Accent rug" },
+  { id: "4x4", label: "Medium", dimensions: "4ft × 4ft", width: "4", height: "4", description: "Standard decor" },
+  { id: "5x5", label: "Large", dimensions: "5ft × 5ft", width: "5", height: "5", description: "Popular size" },
+  { id: "6x6", label: "X-Large", dimensions: "6ft × 6ft", width: "6", height: "6", description: "Statement piece" },
+  { id: "custom", label: "Custom", dimensions: "ft × ft", width: "", height: "", description: "Custom dimensions" },
+];
+
 export default function RugCustomizer() {
   const { addToCart } = useCart();
 
-  const [customWidth, setCustomWidth] = useState("");
-  const [customHeight, setCustomHeight] = useState("");
+  const [selectedPreset, setSelectedPreset] = useState<string>("5x5");
+  const [customWidth, setCustomWidth] = useState("5");
+  const [customHeight, setCustomHeight] = useState("5");
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [notes, setNotes] = useState("");
   const [addedNotice, setAddedNotice] = useState(false);
 
+  const handleSelectPreset = (preset: SizePreset) => {
+    setSelectedPreset(preset.id);
+    if (preset.id !== "custom") {
+      setCustomWidth(preset.width);
+      setCustomHeight(preset.height);
+    }
+  };
+
+  const handleWidthChange = (val: string) => {
+    setCustomWidth(val);
+    const match = SIZE_PRESETS.find((p) => p.id !== "custom" && p.width === val && p.height === customHeight);
+    if (match) {
+      setSelectedPreset(match.id);
+    } else {
+      setSelectedPreset("custom");
+    }
+  };
+
+  const handleHeightChange = (val: string) => {
+    setCustomHeight(val);
+    const match = SIZE_PRESETS.find((p) => p.id !== "custom" && p.width === customWidth && p.height === val);
+    if (match) {
+      setSelectedPreset(match.id);
+    } else {
+      setSelectedPreset("custom");
+    }
+  };
+
   const getFormattedSize = () => {
     const w = customWidth.trim();
     const h = customHeight.trim();
-    if (!w && !h) return "Custom Size (Specify ft × ft)";
-    return `Custom Size: ${w || " "} ft × ${h || " "} ft`;
+    if (w && h) {
+      const match = SIZE_PRESETS.find((p) => p.id !== "custom" && p.width === w && p.height === h);
+      if (match) return `${match.dimensions} (${match.label})`;
+      return `${w}ft × ${h}ft`;
+    }
+    if (w) return `${w}ft width`;
+    if (h) return `${h}ft length`;
+    const preset = SIZE_PRESETS.find((p) => p.id === selectedPreset);
+    if (preset && preset.id !== "custom") return preset.dimensions;
+    return "Custom Size (Specify ft × ft)";
   };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -67,7 +121,7 @@ export default function RugCustomizer() {
             Design & Upload Your Custom Rug
           </h2>
           <p className="mt-4 text-muted-foreground text-[length:var(--text-body-lg)] leading-relaxed">
-            Upload your design, logo, or artwork reference and specify your custom size dimensions.
+            Upload your design, logo, or artwork reference and select preset sizes or enter custom dimensions.
           </p>
         </div>
 
@@ -83,11 +137,51 @@ export default function RugCustomizer() {
                 <span className="text-xs font-mono text-muted-foreground">Tailored to your dimensions</span>
               </div>
 
+              {/* Size Preset Selection Grid */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between flex-wrap gap-2">
+                  <label className="block text-xs font-mono uppercase text-foreground font-bold">
+                    Select Rug Size Preset
+                  </label>
+                  <span className="text-xs font-mono text-muted-foreground">Standard presets or custom fit</span>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+                  {SIZE_PRESETS.map((preset) => {
+                    const isSelected = selectedPreset === preset.id;
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        onClick={() => handleSelectPreset(preset)}
+                        className={`p-3 rounded-xl border text-left transition-all relative flex flex-col justify-between ${
+                          isSelected
+                            ? "border-accent bg-accent/15 ring-1 ring-accent text-foreground shadow-sm"
+                            : "border-border bg-card/60 hover:border-accent/50 text-foreground"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between w-full mb-1">
+                          <span className="font-heading text-xs uppercase font-bold tracking-wide">{preset.label}</span>
+                          {isSelected && <Check className="w-3.5 h-3.5 text-accent shrink-0" />}
+                        </div>
+                        <p className="font-mono text-xs font-extrabold text-accent">{preset.dimensions}</p>
+                        <span className="text-[10px] text-muted-foreground mt-0.5 block truncate">
+                          {preset.description}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               {/* Custom Dimensions Input Row */}
-              <div className="space-y-2">
-                <label className="block text-xs font-mono uppercase text-foreground font-bold">
-                  Custom Size Dimensions
-                </label>
+              <div className="space-y-2 pt-2 border-t border-border/40">
+                <div className="flex items-center justify-between flex-wrap gap-2">
+                  <label className="block text-xs font-mono uppercase text-foreground font-bold">
+                    Custom Dimensions (ft × ft)
+                  </label>
+                  <span className="text-xs font-mono text-muted-foreground">Enter custom width & length</span>
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-[11px] font-mono text-muted-foreground mb-1">Width (in Feet)</label>
@@ -97,7 +191,7 @@ export default function RugCustomizer() {
                         inputMode="numeric"
                         placeholder="e.g. 5"
                         value={customWidth}
-                        onChange={(e) => setCustomWidth(e.target.value)}
+                        onChange={(e) => handleWidthChange(e.target.value)}
                         className="w-full px-3.5 py-2.5 rounded-lg border border-border bg-card text-xs font-mono focus:outline-none focus:ring-2 focus:ring-accent"
                         aria-label="Custom width in feet"
                       />
@@ -113,9 +207,9 @@ export default function RugCustomizer() {
                         inputMode="numeric"
                         placeholder="e.g. 6"
                         value={customHeight}
-                        onChange={(e) => setCustomHeight(e.target.value)}
+                        onChange={(e) => handleHeightChange(e.target.value)}
                         className="w-full px-3.5 py-2.5 rounded-lg border border-border bg-card text-xs font-mono focus:outline-none focus:ring-2 focus:ring-accent"
-                        aria-label="Custom height in feet"
+                        aria-label="Custom length in feet"
                       />
                       <span className="absolute right-3 font-mono text-xs text-muted-foreground pointer-events-none">ft</span>
                     </div>

@@ -4,6 +4,7 @@ import { useProgress } from "@react-three/drei";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import Media from "@/components/kit/Media";
 
 const FloatingModelScene = lazy(() => import("@/components/kit/FloatingModelScene"));
 
@@ -33,6 +34,7 @@ type HeroFloatingModelProps = ({ modelSrc?: string; model?: never } | { model: R
   modelScale?: number;
   ariaLabel?: string;
   className?: string;
+  imageSrc?: string;
 };
 
 class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
@@ -110,6 +112,7 @@ const HeroFloatingModel = ({
   modelScale,
   ariaLabel,
   className,
+  imageSrc,
 }: HeroFloatingModelProps) => {
   const rootRef = useRef<HTMLElement>(null);
   const reduce = !!useReducedMotion();
@@ -346,6 +349,23 @@ const HeroFloatingModel = ({
                 </motion.div>
               )}
               {details && <motion.p {...rise(0.1)} className="text-balance text-[length:var(--text-small)] leading-[1.35]">{details}</motion.p>}
+            </div>
+
+            {/* Central Image Container Placeholder (Rug Close-Up Photo Slot) */}
+            <div className="relative col-span-2 row-span-2 hidden items-center justify-center p-6 lg:col-start-2 lg:col-span-2 lg:row-start-1 lg:row-span-3 lg:flex pointer-events-auto">
+              <div className="relative size-full max-w-lg aspect-[4/3] rounded-[var(--radius-card)] border border-line bg-card/20 backdrop-blur-sm overflow-hidden flex items-center justify-center">
+                <div aria-hidden="true" className="absolute left-2.5 top-2.5 size-3 border-l border-t border-foreground/40 z-10" />
+                <div aria-hidden="true" className="absolute right-2.5 top-2.5 size-3 border-r border-t border-foreground/40 z-10" />
+                <div aria-hidden="true" className="absolute bottom-2.5 left-2.5 size-3 border-b border-l border-foreground/40 z-10" />
+                <div aria-hidden="true" className="absolute bottom-2.5 right-2.5 size-3 border-b border-r border-foreground/40 z-10" />
+                {imageSrc ? (
+                  <Media src={imageSrc} alt="Rug Preview" className="size-full object-cover" />
+                ) : (
+                  <div className="flex flex-col items-center justify-center text-center p-4">
+                    <Media src="" alt="Rug Preview" className="hidden" />
+                  </div>
+                )}
+              </div>
             </div>
 
             <div aria-hidden="true" className="hidden bg-[radial-gradient(color-mix(in_srgb,var(--foreground)_22%,transparent)_1px,transparent_1.5px)] bg-[length:10px_10px] lg:col-start-3 lg:row-start-3 lg:block" />

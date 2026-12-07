@@ -65,8 +65,8 @@ export default function HomePage() {
               caption: "Detail finishing"
             },
             {
-              value: "Custom",
-              caption: "Any size in feet"
+              value: "4 Sizes",
+              caption: "Small to Custom"
             },
             {
               value: "Heavy",
@@ -98,10 +98,22 @@ export default function HomePage() {
           title="Transforming your ideas & logos into handcrafted tufted art"
           description="At H-Town Rugs, every rug starts with a blank canvas and a tufting gun. We hand-select high-density yarns, trace your artwork or company logo with surgical precision, and carve every detail line by hand for a bold 3D pop effect. Whether you need a custom room decor rug or a crisp logo rug for your brand studio, we deliver museum-quality tufting built for everyday life."
           stats={[
-            { value: "100%", label: "Handcrafted Tufting" },
-            { value: "3D Pop", label: "Hand Sheared Details" },
-            { value: "Premium", label: "High Density Yarns" },
-            { value: "Custom", label: "Die-Cut Any Shape" },
+            {
+              value: "Houston",
+              label: "Crafted Studio"
+            },
+            {
+              value: "100%",
+              label: "Hand-Tufted Art"
+            },
+            {
+              value: "4",
+              label: "Rug Sizes (Standard & Custom)"
+            },
+            {
+              value: "Hand-Carved",
+              label: "Detail Lines Finish"
+            }
           ]}
         />
       </div>

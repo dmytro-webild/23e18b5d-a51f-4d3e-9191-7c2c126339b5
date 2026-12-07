@@ -22,9 +22,9 @@ const SIZE_PRESETS: SizePreset[] = [
 export default function RugCustomizer() {
   const { addToCart } = useCart();
 
-  const [selectedPreset, setSelectedPreset] = useState<string>("5x5");
-  const [customWidth, setCustomWidth] = useState("5");
-  const [customHeight, setCustomHeight] = useState("5");
+  const [selectedPreset, setSelectedPreset] = useState<string>("custom");
+  const [customWidth, setCustomWidth] = useState("");
+  const [customHeight, setCustomHeight] = useState("");
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [notes, setNotes] = useState("");
@@ -35,6 +35,9 @@ export default function RugCustomizer() {
     if (preset.id !== "custom") {
       setCustomWidth(preset.width);
       setCustomHeight(preset.height);
+    } else {
+      setCustomWidth("");
+      setCustomHeight("");
     }
   };
 

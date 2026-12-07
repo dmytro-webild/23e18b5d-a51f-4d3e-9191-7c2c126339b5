@@ -37,7 +37,7 @@ const AVAILABLE_SIZES = [
   { label: "Small", dimension: "2 ft × 2 ft", desc: "Doorways, desk mats & small accent spots" },
   { label: "Medium", dimension: "3 ft × 3 ft", desc: "Chair mats, gaming corners & bedrooms" },
   { label: "Large", dimension: "4 ft × 4 ft", desc: "Living room centerpieces & lounge rugs" },
-  { label: "Custom Size", dimension: "5 ft × 6 ft", desc: "Full feature rug or oversized branding" },
+  { label: "Custom Size", dimension: "ft × ft (Custom)", desc: "Full feature rug or oversized branding" },
 ];
 
 export default function ProductsGrid() {

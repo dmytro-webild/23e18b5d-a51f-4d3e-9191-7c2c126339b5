@@ -79,7 +79,7 @@ export default function Layout() {
                     href: "#customizer",
                   },
                   {
-                    label: "Rug Sizes (2x2 to 5x6)",
+                    label: "Rug Sizes (Standard & Custom)",
                     href: "#customizer",
                   },
                 ],

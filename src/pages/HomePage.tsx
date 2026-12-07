@@ -40,8 +40,8 @@ export default function HomePage() {
           marker="HOUSTON TX / USA"
           strip={[
             {
-              value: "2x2 to 5x6",
-              caption: "Rug sizes"
+              value: "Custom",
+              caption: "Rug dimensions"
             },
             {
               value: "100%",
@@ -108,7 +108,7 @@ export default function HomePage() {
             },
             {
               value: "4",
-              label: "Rug Sizes (2x2 to 5x6)"
+              label: "Rug Sizes (Standard & Custom)"
             },
             {
               value: "Hand-Carved",

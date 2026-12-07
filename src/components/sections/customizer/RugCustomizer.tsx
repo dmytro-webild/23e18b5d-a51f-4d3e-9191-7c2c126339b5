@@ -1,18 +1,10 @@
 import React, { useState } from "react";
 import { useCart } from "@/utils/useCart";
-import { Upload, Check, Sparkles, ShieldCheck, ArrowRight } from "lucide-react";
-
-const SIZES = [
-  { id: "small", label: "Small", dimensions: "2 ft × 2 ft", desc: "Perfect for accents, desks, small nooks" },
-  { id: "medium", label: "Medium", dimensions: "3 ft × 3 ft", desc: "Great for doorways, gaming setups, chairs" },
-  { id: "large", label: "Large", dimensions: "4 ft × 4 ft", desc: "Statement centerpiece for living & bedroom" },
-  { id: "custom", label: "Custom Size", dimensions: "", desc: "Type your own customizable length & width in feet" },
-];
+import { Upload, Check, Sparkles, ShieldCheck, ArrowRight, Sliders } from "lucide-react";
 
 export default function RugCustomizer() {
   const { addToCart } = useCart();
 
-  const [selectedSizeCategory, setSelectedSizeCategory] = useState("medium");
   const [customWidth, setCustomWidth] = useState("");
   const [customHeight, setCustomHeight] = useState("");
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
@@ -21,16 +13,10 @@ export default function RugCustomizer() {
   const [addedNotice, setAddedNotice] = useState(false);
 
   const getFormattedSize = () => {
-    if (selectedSizeCategory === "small") return "Small: 2 ft × 2 ft";
-    if (selectedSizeCategory === "medium") return "Medium: 3 ft × 3 ft";
-    if (selectedSizeCategory === "large") return "Large: 4 ft × 4 ft";
-    if (selectedSizeCategory === "custom") {
-      const w = customWidth.trim();
-      const h = customHeight.trim();
-      if (!w && !h) return "Custom Size: ft × ft";
-      return `Custom Size: ${w || " "} ft × ${h || " "} ft`;
-    }
-    return "Medium: 3 ft × 3 ft";
+    const w = customWidth.trim();
+    const h = customHeight.trim();
+    if (!w && !h) return "Custom Size (Specify ft × ft)";
+    return `Custom Size: ${w || " "} ft × ${h || " "} ft`;
   };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -81,141 +67,116 @@ export default function RugCustomizer() {
             Design & Upload Your Custom Rug
           </h2>
           <p className="mt-4 text-muted-foreground text-[length:var(--text-body-lg)] leading-relaxed">
-            Pick from our standard or custom sizes and upload your design, logo, or artwork reference.
+            Upload your design, logo, or artwork reference and specify your custom size dimensions.
           </p>
         </div>
 
         <form onSubmit={handleAddToCart} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Main Controls */}
-          <div className="lg:col-span-7 space-y-8">
-            {/* Rug Sizes */}
-            <div className="kit-card p-6 space-y-4">
-              <h3 className="font-heading text-lg uppercase">Select Rug Size</h3>
+          {/* Main Studio Controls */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="kit-card p-6 space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-2 border-b border-border pb-4">
+                <div className="flex items-center gap-2">
+                  <Sliders className="w-5 h-5 text-accent" />
+                  <h3 className="font-heading text-lg uppercase">Custom Rug Specifications</h3>
+                </div>
+                <span className="text-xs font-mono text-muted-foreground">Tailored to your dimensions</span>
+              </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {SIZES.map((sz) => {
-                  const isSelected = selectedSizeCategory === sz.id;
-                  const isCustom = sz.id === "custom";
+              {/* Custom Dimensions Input Row */}
+              <div className="space-y-2">
+                <label className="block text-xs font-mono uppercase text-foreground font-bold">
+                  Custom Size Dimensions
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-[11px] font-mono text-muted-foreground mb-1">Width (in Feet)</label>
+                    <div className="relative flex items-center">
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        placeholder="e.g. 5"
+                        value={customWidth}
+                        onChange={(e) => setCustomWidth(e.target.value)}
+                        className="w-full px-3.5 py-2.5 rounded-lg border border-border bg-card text-xs font-mono focus:outline-none focus:ring-2 focus:ring-accent"
+                        aria-label="Custom width in feet"
+                      />
+                      <span className="absolute right-3 font-mono text-xs text-muted-foreground pointer-events-none">ft</span>
+                    </div>
+                  </div>
 
-                  return (
-                    <div
-                      key={sz.id}
-                      onClick={() => setSelectedSizeCategory(sz.id)}
-                      className={`p-3.5 rounded-xl border transition-all cursor-pointer ${
-                        isSelected
-                          ? "border-accent bg-accent/10 ring-2 ring-accent"
-                          : "border-border bg-card hover:border-accent/50"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-heading uppercase text-sm">{sz.label}</span>
-                        {isCustom ? (
-                          <div
-                            className="flex items-center gap-1 font-mono text-xs text-accent font-bold px-2 py-0.5 bg-accent/20 rounded border border-accent/30"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setSelectedSizeCategory("custom");
-                            }}
-                          >
-                            <input
-                              type="text"
-                              inputMode="numeric"
-                              placeholder=""
-                              value={customWidth}
-                              onChange={(e) => {
-                                setCustomWidth(e.target.value);
-                                setSelectedSizeCategory("custom");
-                              }}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setSelectedSizeCategory("custom");
-                              }}
-                              className="w-7 sm:w-8 py-0.5 text-center font-mono text-xs font-bold bg-background text-foreground border border-border focus:border-accent rounded focus:outline-none"
-                              aria-label="Custom width in feet"
-                            />
-                            <span>ft ×</span>
-                            <input
-                              type="text"
-                              inputMode="numeric"
-                              placeholder=""
-                              value={customHeight}
-                              onChange={(e) => {
-                                setCustomHeight(e.target.value);
-                                setSelectedSizeCategory("custom");
-                              }}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setSelectedSizeCategory("custom");
-                              }}
-                              className="w-7 sm:w-8 py-0.5 text-center font-mono text-xs font-bold bg-background text-foreground border border-border focus:border-accent rounded focus:outline-none"
-                              aria-label="Custom height in feet"
-                            />
-                            <span>ft</span>
-                          </div>
-                        ) : (
-                          <span className="font-mono text-xs text-accent font-bold px-2 py-0.5 bg-accent/20 rounded">
-                            {sz.dimensions}
-                          </span>
-                        )}
+                  <div>
+                    <label className="block text-[11px] font-mono text-muted-foreground mb-1">Length (in Feet)</label>
+                    <div className="relative flex items-center">
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        placeholder="e.g. 6"
+                        value={customHeight}
+                        onChange={(e) => setCustomHeight(e.target.value)}
+                        className="w-full px-3.5 py-2.5 rounded-lg border border-border bg-card text-xs font-mono focus:outline-none focus:ring-2 focus:ring-accent"
+                        aria-label="Custom height in feet"
+                      />
+                      <span className="absolute right-3 font-mono text-xs text-muted-foreground pointer-events-none">ft</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Custom Design Upload */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between flex-wrap gap-2">
+                  <label className="block text-xs font-mono uppercase text-foreground font-bold">
+                    Upload Design or Logo Reference
+                  </label>
+                  <span className="text-xs font-mono text-muted-foreground">PNG, JPG, SVG, WEBP</span>
+                </div>
+
+                <div
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={handleDrop}
+                  className="border-2 border-dashed border-border hover:border-accent/70 rounded-2xl p-6 text-center bg-card/40 transition-colors cursor-pointer relative"
+                >
+                  <input
+                    type="file"
+                    accept="image/*,.pdf,.svg"
+                    onChange={handleFileUpload}
+                    className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
+                  />
+
+                  {previewUrl ? (
+                    <div className="space-y-3">
+                      <img
+                        src={previewUrl}
+                        alt="Uploaded artwork preview"
+                        className="w-32 h-32 object-cover rounded-xl mx-auto border border-border shadow-md"
+                      />
+                      <div>
+                        <p className="font-mono text-xs font-bold text-foreground truncate max-w-xs mx-auto">
+                          {uploadedFile?.name}
+                        </p>
+                        <p className="text-xs text-accent mt-0.5 font-medium">Click or drag to replace image file</p>
                       </div>
-                      <p className="text-xs text-muted-foreground mt-1.5">{sz.desc}</p>
                     </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Custom Design Upload */}
-            <div className="kit-card p-6 space-y-4">
-              <div className="flex items-center justify-between flex-wrap gap-2">
-                <h3 className="font-heading text-lg uppercase">Upload Design or Logo Reference</h3>
-                <span className="text-xs font-mono text-muted-foreground">PNG, JPG, SVG, WEBP</span>
-              </div>
-
-              <div
-                onDragOver={(e) => e.preventDefault()}
-                onDrop={handleDrop}
-                className="border-2 border-dashed border-border hover:border-accent/70 rounded-2xl p-6 text-center bg-card/40 transition-colors cursor-pointer relative"
-              >
-                <input
-                  type="file"
-                  accept="image/*,.pdf,.svg"
-                  onChange={handleFileUpload}
-                  className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
-                />
-
-                {previewUrl ? (
-                  <div className="space-y-3">
-                    <img
-                      src={previewUrl}
-                      alt="Uploaded artwork preview"
-                      className="w-32 h-32 object-cover rounded-xl mx-auto border border-border shadow-md"
-                    />
-                    <div>
-                      <p className="font-mono text-xs font-bold text-foreground truncate max-w-xs mx-auto">
-                        {uploadedFile?.name}
-                      </p>
-                      <p className="text-xs text-accent mt-0.5 font-medium">Click or drag to replace image file</p>
+                  ) : (
+                    <div className="space-y-3">
+                      <div className="w-14 h-14 rounded-full bg-accent/10 border border-accent/30 text-accent flex items-center justify-center mx-auto">
+                        <Upload className="w-6 h-6" />
+                      </div>
+                      <div>
+                        <p className="font-heading text-base uppercase">Drop your image here, or click to browse</p>
+                        <p className="text-xs text-muted-foreground mt-1">
+                          Upload your logo, character graphic, fan art, or room design sketch.
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                ) : (
-                  <div className="space-y-3">
-                    <div className="w-14 h-14 rounded-full bg-accent/10 border border-accent/30 text-accent flex items-center justify-center mx-auto">
-                      <Upload className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <p className="font-heading text-base uppercase">Drop your image here, or click to browse</p>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        Upload your logo, character graphic, fan art, or room design sketch.
-                      </p>
-                    </div>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
 
               {/* Notes */}
               <div>
-                <label className="block text-xs font-mono uppercase mb-1 text-muted-foreground">
+                <label className="block text-xs font-mono uppercase mb-1.5 text-foreground font-bold">
                   Custom Instructions / Color & Shape Notes (Optional)
                 </label>
                 <textarea
@@ -239,7 +200,7 @@ export default function RugCustomizer() {
 
               <div className="space-y-3 text-sm">
                 <div className="flex justify-between items-center py-2 border-b border-border/40">
-                  <span className="text-muted-foreground font-mono text-xs uppercase">Selected Size</span>
+                  <span className="text-muted-foreground font-mono text-xs uppercase">Dimensions</span>
                   <span className="font-mono text-xs font-bold text-accent bg-accent/10 px-2.5 py-1 rounded">
                     {getFormattedSize()}
                   </span>

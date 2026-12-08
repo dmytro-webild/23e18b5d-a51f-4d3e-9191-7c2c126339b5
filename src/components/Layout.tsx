@@ -113,7 +113,7 @@ export default function Layout() {
                     href: "mailto:htownrugs@gmail.com",
                   },
                   {
-                    label: "Instagram: @htownrugs",
+                    label: "Instagram: @_Htownrugs_",
                     href: "https://www.instagram.com/htownrugs/",
                   },
                 ],
@@ -121,7 +121,7 @@ export default function Layout() {
             ]}
             socials={[
               {
-                label: "Instagram (@htownrugs)",
+                label: "Instagram (@_Htownrugs_)",
                 href: "https://www.instagram.com/htownrugs/",
               },
               {

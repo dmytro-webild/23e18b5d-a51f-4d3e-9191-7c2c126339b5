@@ -26,7 +26,6 @@ type CtaScrubStatementProps = {
 
 const pexels = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200`;
 const DEFAULT_ITEMS: ScrubImage[] = [6767787, 12336392, 32897776, 1352278, 1108814].map((id) => ({ imageSrc: pexels(id) }));
-const clean = (word: string) => word.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
 const ScrubPhoto = ({ item, index, count, progress }: { item: ScrubImage; index: number; count: number; progress: MotionValue<number> }) => {
   const end = (index + 1) / count;
@@ -45,11 +44,9 @@ const ScrubPhoto = ({ item, index, count, progress }: { item: ScrubImage; index:
 
 const CtaScrubStatement = ({
   title = "Crack it open, taste the fizz",
-  accentWord = "taste",
   tag = "Order now",
   subline = "Ships in 24 hours",
   primaryButton = { text: "Order a case", href: "#contact" },
-  secondaryButton,
   items = DEFAULT_ITEMS,
   cardImageSrc = pexels(1268855),
   cardImageAlt = "",
@@ -59,7 +56,6 @@ const CtaScrubStatement = ({
   const panelRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: panelRef, offset: ["start end", "end start"] });
   const scale = useTransform(scrollYProgress, [0, 1], [1.06, 1]);
-  const accent = clean(accentWord);
   const validItems = (items || []).filter((item) => Boolean(item.imageSrc && item.imageSrc.trim() !== ""));
 
   return (
@@ -98,9 +94,9 @@ const CtaScrubStatement = ({
         <div className="bg-transparent">
         <BlurReveal
           delay={0.1}
-          className="grid grid-cols-2 gap-px bg-line lg:h-[calc(80svh+var(--gap))] lg:grid-rows-[35svh_1fr]"
+          className="flex flex-col gap-px bg-line lg:h-[calc(80svh+var(--gap))]"
         >
-          <div className="order-2 h-[56vw] bg-card p-[clamp(0.625rem,1vw,1rem)] lg:order-1 lg:h-auto [perspective:2000px]">
+          <div className="flex-1 bg-card p-[clamp(0.625rem,1vw,1rem)] min-h-[240px] [perspective:2000px]">
             <DepthTiltCard className="size-full">
               <div className="relative size-full overflow-hidden rounded-[var(--radius-image)] bg-secondary/30 flex items-center justify-center p-4">
                 <Media src={cardImageSrc} alt={cardImageAlt} loading="lazy" decoding="async" className="size-full object-contain" />
@@ -108,7 +104,7 @@ const CtaScrubStatement = ({
             </DepthTiltCard>
           </div>
 
-          <div className="order-3 flex min-w-0 flex-col gap-px lg:order-2">
+          <div className="flex-1 flex min-w-0 flex-col gap-px">
             <a
               href={primaryButton.href}
               aria-label={primaryButton.text}
@@ -138,24 +134,6 @@ const CtaScrubStatement = ({
                   <div className="size-1.5 rounded-full bg-foreground/60" />
                 </div>
               </div>
-            </div>
-          </div>
-
-          <div className="relative order-1 col-span-2 flex min-h-[56vw] min-w-0 flex-col items-center justify-center gap-[clamp(1.25rem,2.5vw,2.25rem)] bg-card px-[clamp(1.25rem,2.5vw,2.25rem)] py-[clamp(2rem,4vw,3rem)] text-center lg:order-3 lg:min-h-0">
-            <div aria-hidden="true" className="pointer-events-none absolute left-2.5 top-2.5 size-2.5 border-l border-t border-foreground/40" />
-            <div aria-hidden="true" className="pointer-events-none absolute right-2.5 top-2.5 size-2.5 border-r border-t border-foreground/40" />
-            <div aria-hidden="true" className="pointer-events-none absolute bottom-2.5 left-2.5 size-2.5 border-b border-l border-foreground/40" />
-            <div aria-hidden="true" className="pointer-events-none absolute bottom-2.5 right-2.5 size-2.5 border-b border-r border-foreground/40" />
-            <BlurReveal as="h2" words={title} wordClassName={(word) => (accent && clean(word) === accent ? "text-accent" : "")} className="text-balance text-center text-[length:var(--text-h2)] lg:text-[length:var(--text-h1)] leading-[var(--heading-leading)] [overflow-wrap:anywhere]" />
-            <div className="flex w-full flex-col items-stretch justify-center gap-[var(--gap)] lg:w-auto lg:flex-row lg:items-center">
-              <a href={primaryButton.href} className="btn-primary">
-                <p className="btn-label">{primaryButton.text}</p>
-              </a>
-              {secondaryButton && (
-                <a href={secondaryButton.href} className="btn-secondary">
-                  <p className="btn-label">{secondaryButton.text}</p>
-                </a>
-              )}
             </div>
           </div>
         </BlurReveal>

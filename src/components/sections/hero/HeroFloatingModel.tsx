@@ -5,7 +5,6 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import Media from "@/components/kit/Media";
-import TypewriterText from "@/components/showcase/TypewriterText";
 
 const FloatingModelScene = lazy(() => import("@/components/kit/FloatingModelScene"));
 
@@ -18,7 +17,6 @@ type Tag = { label: string; caption?: string };
 
 type HeroFloatingModelProps = ({ modelSrc?: string; model?: never } | { model: ReactNode; modelSrc?: never }) & {
   title?: string[];
-  typewriterWords?: string[];
   subtitle?: string;
   tags?: Tag[];
   marker?: string;
@@ -89,7 +87,6 @@ const HeroFloatingModel = ({
   modelSrc = "https://storage.googleapis.com/webild/default/models/can/model.f6f3982ffc0d.glb",
   model,
   title = ["Handcrafted", "Custom Rugs"],
-  typewriterWords = ["Custom Rugs", "Tufted Rugs", "Logo Rugs", "Bespoke Rugs"],
   subtitle = "Spring water. Real fruit. Nothing else.",
   tags = [
     { label: "Spring sourced", caption: "Veluwe, 120 m deep" },
@@ -130,7 +127,6 @@ const HeroFloatingModel = ({
 
   const loaded = (!active && loadProgress === 100) || (model !== undefined && !active);
   const play = reduce || ((intro || delayDone) && (loaded || timedOut));
-  const [lineOne = ""] = title;
   const sideTags = tags.slice(0, 2);
 
   useEffect(() => {
@@ -255,12 +251,13 @@ const HeroFloatingModel = ({
           </div>
 
           <div className="mt-[-6svh] flex w-[var(--container)] flex-col items-center gap-[2svh] text-center lg:mt-0">
-            <TypewriterText
-              as="h1"
-              before={lineOne}
-              words={typewriterWords}
-              className="text-balance text-[length:var(--text-display)] leading-[0.9] [overflow-wrap:anywhere] relative z-[3] text-center"
-            />
+            <h1 className="relative z-[3] text-center text-balance text-[length:var(--text-display)] leading-[0.9] [overflow-wrap:anywhere]">
+              {title.map((line, i) => (
+                <div key={i} className={cn("inline-block max-w-full", i > 0 && "ml-[0.2em] sm:ml-[0.25em]")}>
+                  <Chars text={line} play={play} reduce={reduce} delay={0.2 + i * 0.15} ease={kit.ease} duration={kit.slow} />
+                </div>
+              ))}
+            </h1>
             <svg aria-hidden="true" viewBox="0 0 800 1" className="relative z-[3] h-auto w-full overflow-visible lg:w-1/2">
               <line x1="0" y1="0.5" x2="800" y2="0.5" stroke="currentColor" strokeWidth="1" strokeDasharray="20 5" className="[animation:kit-dash-run_5s_linear_infinite] motion-reduce:[animation:none]" />
             </svg>

@@ -3,8 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } f
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import BlurReveal from "@/components/kit/BlurReveal";
-import DepthTiltCard from "@/components/library/effects/DepthTiltCard";
-import Media, { MotionMedia } from "@/components/kit/Media";
+import { MotionMedia } from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -48,8 +47,6 @@ const CtaScrubStatement = ({
   subline = "Ships in 24 hours",
   primaryButton = { text: "Order a case", href: "#contact" },
   items = DEFAULT_ITEMS,
-  cardImageSrc = pexels(1268855),
-  cardImageAlt = "",
   className,
 }: CtaScrubStatementProps) => {
   const reduce = useReducedMotion();
@@ -96,14 +93,6 @@ const CtaScrubStatement = ({
           delay={0.1}
           className="flex flex-col gap-px bg-line lg:h-[calc(80svh+var(--gap))]"
         >
-          <div className="flex-1 bg-card p-[clamp(0.625rem,1vw,1rem)] min-h-[240px] [perspective:2000px]">
-            <DepthTiltCard className="size-full">
-              <div className="relative size-full overflow-hidden rounded-[var(--radius-image)] bg-secondary/30 flex items-center justify-center p-4">
-                <Media src={cardImageSrc} alt={cardImageAlt} loading="lazy" decoding="async" className="size-full object-contain" />
-              </div>
-            </DepthTiltCard>
-          </div>
-
           <div className="flex-1 flex min-w-0 flex-col gap-px">
             <a
               href={primaryButton.href}

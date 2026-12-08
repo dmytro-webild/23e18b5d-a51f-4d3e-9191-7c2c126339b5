@@ -58,7 +58,7 @@ export default function Layout() {
         <BackgroundAudio videoId="MwWrh2O-ktc" startTime={82} endTime={136} />
         <footer data-webild-section="Footer" data-section="footer">
           <FooterGiantWordmark
-            brand="H-Town Rugs"
+            brand="Remember, life truly begings when we stop worrying about tomorrow and start making the most of each day          Sincerely,        Htown rugs"
             description="Handcrafted custom tufted rugs. Premium yarn, hand-carved detail line finish, and worldwide shipping."
             subscribe={{
               title: "Get new rug drops & custom designs*",

@@ -40,8 +40,8 @@ const ServicesTiltBento = ({
   title = "Cold cans for every counter",
   counterLabel = "All services",
   items = DEFAULT_ITEMS,
-  imageSrc = "https://images.pexels.com/photos/26348192/pexels-photo-26348192.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  imageAlt = "Bottles lined up on a warm set",
+  imageSrc = "https://img.b2bpic.net/free-photo/set-decorative-pillows-scandinavian-minimalist-style_169016-11174.jpg",
+  imageAlt = "A set of decorative pillows in a Scandinavian minimalist style.",
   ariaLabel,
   className,
 }: ServicesTiltBentoProps) => {

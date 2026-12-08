@@ -1,7 +1,6 @@
 import HeroFloatingModel from "@/components/sections/hero/HeroFloatingModel";
 import AboutInkStatement from "@/components/sections/about/AboutInkStatement";
 import TestimonialDragCards from "@/components/sections/testimonial/TestimonialDragCards";
-import CtaScrubStatement from "@/components/sections/statement/CtaScrubStatement";
 import LoaderGridWordmark from "@/components/loaders/LoaderGridWordmark";
 import RugModel from "@/components/models/RugModel";
 import RugCustomizer from "@/components/sections/customizer/RugCustomizer";
@@ -113,11 +112,6 @@ export default function HomePage() {
             }
           ]}
         />
-      </div>
-
-      {/* Call to Action Banner */}
-      <div id="cta" data-webild-section="CtaScrubStatement" data-webild-section-id="CtaScrubStatement-1" data-section="cta">
-        <CtaScrubStatement />
       </div>
 
       {/* Worldwide Shipping Info */}

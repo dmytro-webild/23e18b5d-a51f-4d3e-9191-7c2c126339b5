@@ -45,7 +45,7 @@ const CtaScrubStatement = ({
   title = "Crack it open, taste the fizz",
   tag = "Order now",
   subline = "Ships in 24 hours",
-  primaryButton = { text: "Order a case", href: "#contact" },
+  primaryButton,
   items = DEFAULT_ITEMS,
   className,
 }: CtaScrubStatementProps) => {
@@ -94,30 +94,32 @@ const CtaScrubStatement = ({
           className="flex flex-col gap-px bg-line lg:h-[calc(80svh+var(--gap))]"
         >
           <div className="flex-1 flex min-w-0 flex-col gap-px">
-            <a
-              href={primaryButton.href}
-              aria-label={primaryButton.text}
-              className="group relative flex min-h-0 flex-1 flex-col justify-between gap-[0.75rem] bg-background p-[clamp(0.75rem,1.5vw,1.25rem)]"
-            >
-              <div className="flex min-w-0 flex-col gap-[0.4em]">
-                <div className="flex min-w-0 items-center gap-[0.5em]">
-                  <div aria-hidden="true" className="size-[0.45em] shrink-0 bg-foreground text-[length:var(--text-label)]" />
-                  <p className="min-w-0 text-[length:var(--text-label)] uppercase leading-[1.15] text-foreground font-[family-name:var(--font-label)] [overflow-wrap:anywhere]">{tag}</p>
+            {primaryButton && (
+              <a
+                href={primaryButton.href}
+                aria-label={primaryButton.text}
+                className="group relative flex min-h-0 flex-1 flex-col justify-between gap-[0.75rem] bg-background p-[clamp(0.75rem,1.5vw,1.25rem)]"
+              >
+                <div className="flex min-w-0 flex-col gap-[0.4em]">
+                  <div className="flex min-w-0 items-center gap-[0.5em]">
+                    <div aria-hidden="true" className="size-[0.45em] shrink-0 bg-foreground text-[length:var(--text-label)]" />
+                    <p className="min-w-0 text-[length:var(--text-label)] uppercase leading-[1.15] text-foreground font-[family-name:var(--font-label)] [overflow-wrap:anywhere]">{tag}</p>
+                  </div>
+                  {subline && (
+                    <p className="text-[length:var(--text-small)] uppercase leading-[1.3] text-muted-foreground font-[family-name:var(--font-label)]">{subline}</p>
+                  )}
                 </div>
-                {subline && (
-                  <p className="text-[length:var(--text-small)] uppercase leading-[1.3] text-muted-foreground font-[family-name:var(--font-label)]">{subline}</p>
-                )}
-              </div>
-              <div className="flex size-[clamp(2.5rem,10vw,3.5rem)] items-center justify-center self-end rounded-full border-2 border-accent bg-accent text-foreground transition-colors duration-500 lg:size-[clamp(3rem,5vw,4.5rem)] lg:group-hover:bg-transparent">
-                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="size-[45%]">
-                  <path
-                    d="M5.68 2.91c0-.5.41-.91.91-.91h1.83c.5 0 .91.41.91.91v1.37c0 .51.41.92.92.92h1.37c.5 0 .91.41.91.91v1.37c0 .51.41.92.92.92h1.37c.5 0 .91.41.91.91v1.83c0 .5-.41.91-.91.91h-1.83a.91.91 0 0 0-.92.92v.91c0 .51-.41.92-.91.92H9.79a.91.91 0 0 0-.91.91v1.37c0 .51-.41.92-.92.92H6.14a.91.91 0 0 1-.92-.92v-1.82c0-.51.41-.92.92-.92h1.37c.5 0 .91-.41.91-.91v-1.37c0-.51.41-.92.92-.92h1.83c.5 0 .91-.41.91-.91v-.46c0-.5-.41-.91-.91-.91H9.79a.91.91 0 0 1-.91-.92V6.57a.91.91 0 0 0-.92-.91H6.59a.91.91 0 0 1-.91-.92V2.91Z"
-                    fill="currentColor"
-                  />
-                </svg>
-              </div>
-            </a>
-            <div aria-hidden="true" className="relative h-[clamp(3rem,7svh,4.5rem)] shrink-0 bg-background bg-[radial-gradient(color-mix(in_srgb,var(--foreground)_22%,transparent)_1px,transparent_1.5px)] bg-[length:10px_10px]">
+                <div className="flex size-[clamp(2.5rem,10vw,3.5rem)] items-center justify-center self-end rounded-full border-2 border-accent bg-accent text-foreground transition-colors duration-500 lg:size-[clamp(3rem,5vw,4.5rem)] lg:group-hover:bg-transparent">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="size-[45%]">
+                    <path
+                      d="M5.68 2.91c0-.5.41-.91.91-.91h1.83c.5 0 .91.41.91.91v1.37c0 .51.41.92.92.92h1.37c.5 0 .91.41.91.91v1.37c0 .51.41.92.92.92h1.37c.5 0 .91.41.91.91v1.83c0 .5-.41.91-.91.91h-1.83a.91.91 0 0 0-.92.92v.91c0 .51-.41.92-.91.92H9.79a.91.91 0 0 0-.91.91v1.37c0 .51-.41.92-.92.92H6.14a.91.91 0 0 1-.92-.92v-1.82c0-.51.41-.92.92-.92h1.37c.5 0 .91-.41.91-.91v-1.37c0-.51.41-.92.92-.92h1.83c.5 0 .91-.41.91-.91v-.46c0-.5-.41-.91-.91-.91H9.79a.91.91 0 0 1-.91-.92V6.57a.91.91 0 0 0-.92-.91H6.59a.91.91 0 0 1-.91-.92V2.91Z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </div>
+              </a>
+            )}
+            <div aria-hidden="true" className={cn("relative bg-background bg-[radial-gradient(color-mix(in_srgb,var(--foreground)_22%,transparent)_1px,transparent_1.5px)] bg-[length:10px_10px]", primaryButton ? "h-[clamp(3rem,7svh,4.5rem)] shrink-0" : "flex-1 size-full min-h-[120px]")}>
               <div className="absolute left-0 top-0 flex size-11 items-center justify-center border-b border-r border-line bg-background">
                 <div className="flex size-5 items-center justify-center rounded-full border border-foreground/40">
                   <div className="size-1.5 rounded-full bg-foreground/60" />

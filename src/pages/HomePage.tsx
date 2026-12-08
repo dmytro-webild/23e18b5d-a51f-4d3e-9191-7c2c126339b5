@@ -26,12 +26,6 @@ export default function HomePage() {
             "Handcrafted",
             "Custom Rugs"
           ]}
-          typewriterWords={[
-            "Custom Rugs",
-            "Tufted Rugs",
-            "Logo Rugs",
-            "Bespoke Rugs"
-          ]}
           subtitle="Handcrafted in Houston. Custom shapes, custom colors, built to last."
           tags={[]}
           marker="HOUSTON TX / USA"

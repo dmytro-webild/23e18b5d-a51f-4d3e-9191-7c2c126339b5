@@ -69,7 +69,7 @@ export default function HomePage() {
       <div id="about" data-webild-section="AboutInkStatement" data-webild-section-id="AboutInkStatement-1" data-section="about">
         <AboutInkStatement
           label="About H-Town Rugs"
-          title="Transforming your ideas & logos into handcrafted tufted art"
+          title="They're more than just rugs; they're a symbol of luxury, elegance, and a lifestyle defined by refined taste."
           description="At H-Town Rugs, every rug starts with a blank canvas and a tufting gun. We hand-select high-density yarns, trace your artwork or company logo with surgical precision, and carve every detail line by hand for a bold 3D pop effect. Whether you need a custom room decor rug or a crisp logo rug for your brand studio, we deliver museum-quality tufting built for everyday life."
         />
       </div>

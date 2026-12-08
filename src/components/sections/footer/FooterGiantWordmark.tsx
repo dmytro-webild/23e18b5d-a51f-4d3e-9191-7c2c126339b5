@@ -196,12 +196,7 @@ const FooterGiantWordmark = ({
           viewport={{ once: true, margin: "0px 0px -5% 0px" }}
           className="relative flex items-center justify-center overflow-hidden rounded-[var(--radius-card)] border border-line px-[clamp(1.25rem,3vw,3rem)] py-[clamp(2rem,4vw,4rem)] text-[length:var(--text-display)] uppercase leading-[0.9] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
         >
-          <div aria-hidden="true" className="absolute inset-0 grid grid-cols-2 gap-px bg-line lg:grid-cols-4">
-            <div className="bg-card" />
-            <div className="bg-card" />
-            <div className="hidden bg-card lg:block" />
-            <div className="hidden bg-card lg:block" />
-          </div>
+          <div aria-hidden="true" className="absolute inset-0 bg-card" />
           <div ref={wordRef} aria-hidden="true" className="relative flex whitespace-nowrap pb-[0.15em] -mb-[0.15em]">
             {Array.from(brand).map((char) => {
               const key = charIndex++;

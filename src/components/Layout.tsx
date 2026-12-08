@@ -58,77 +58,7 @@ export default function Layout() {
         <BackgroundAudio videoId="MwWrh2O-ktc" startTime={82} endTime={136} />
         <footer data-webild-section="Footer" data-section="footer">
           <FooterGiantWordmark
-            brand="Remember, life truly begings when we stop worrying about tomorrow and start making the most of each day          Sincerely,        Htown rugs"
-            description="Handcrafted custom tufted rugs. Premium yarn, hand-carved detail line finish, and worldwide shipping."
-            subscribe={{
-              title: "Get new rug drops & custom designs*",
-              placeholder: "Your email address",
-              note: "*Only design updates & custom releases, no spam",
-              button: "Subscribe",
-            }}
-            columns={[
-              {
-                title: "Products & Studio",
-                links: [
-                  {
-                    label: "Custom Tufted Rugs",
-                    href: "#customizer",
-                  },
-                  {
-                    label: "Design Upload Studio",
-                    href: "#customizer",
-                  },
-                  {
-                    label: "Rug Sizes (Standard & Custom)",
-                    href: "#customizer",
-                  },
-                ],
-              },
-              {
-                title: "Studio & Craft",
-                links: [
-                  {
-                    label: "About H-Town Rugs",
-                    href: "#about",
-                  },
-                  {
-                    label: "Tufting Process",
-                    href: "#about",
-                  },
-                  {
-                    label: "Worldwide Shipping",
-                    href: "#shipping",
-                  },
-                ],
-              },
-              {
-                title: "Customer Support",
-                links: [
-                  {
-                    label: "Contact Us",
-                    href: "#contact",
-                  },
-                  {
-                    label: "Email: htownrugs@gmail.com",
-                    href: "mailto:htownrugs@gmail.com",
-                  },
-                  {
-                    label: "Instagram: @_Htownrugs_",
-                    href: "https://www.instagram.com/htownrugs/",
-                  },
-                ],
-              },
-            ]}
-            socials={[
-              {
-                label: "Instagram (@_Htownrugs_)",
-                href: "https://www.instagram.com/htownrugs/",
-              },
-              {
-                label: "Email Support",
-                href: "mailto:htownrugs@gmail.com",
-              },
-            ]}
+            brand="H-Town Rugs"
             legal={{
               text: "© 2026 H-Town Rugs. All rights reserved.",
               links: [

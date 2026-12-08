@@ -74,14 +74,10 @@ export default function HomePage() {
         />
       </div>
 
-      {/* Call to Action Banner */}
+      {/* Custom Rug Showcase Section */}
       <div id="cta" data-webild-section="CtaScrubStatement" data-webild-section-id="CtaScrubStatement-1" data-section="cta" data-scene>
         <CtaScrubStatement
-          title="Bring your design to life"
-          accentWord="life"
-          tag="Custom Tufting"
-          subline="Prepared for worldwide shipping with full tracking"
-          primaryButton={{ text: "Start Custom Order", href: "#customizer" }}
+          title="Custom Rug Showcase"
           items={[]}
         />
       </div>

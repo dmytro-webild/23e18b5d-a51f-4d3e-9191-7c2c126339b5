@@ -86,8 +86,6 @@ export default function HomePage() {
             href: "#customizer"
           }}
           items={[]}
-          cardImageSrc="https://storage.googleapis.com/webild/users/user_3MyvQ6R5MY5S5yvBkwlx4FtEwEp/uploaded-1796534807345-bqjx910n.jpg"
-          cardImageAlt="H-Town Rugs Logo"
         />
       </div>
 

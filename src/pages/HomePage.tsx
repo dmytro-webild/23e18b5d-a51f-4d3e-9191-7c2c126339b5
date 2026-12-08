@@ -1,6 +1,5 @@
 import HeroFloatingModel from "@/components/sections/hero/HeroFloatingModel";
 import AboutInkStatement from "@/components/sections/about/AboutInkStatement";
-import CtaScrubStatement from "@/components/sections/statement/CtaScrubStatement";
 import TestimonialDragCards from "@/components/sections/testimonial/TestimonialDragCards";
 import LoaderGridWordmark from "@/components/loaders/LoaderGridWordmark";
 import RugModel from "@/components/models/RugModel";
@@ -71,18 +70,6 @@ export default function HomePage() {
           label="About H-Town Rugs"
           title="Transforming your ideas & logos into handcrafted tufted art"
           description="At H-Town Rugs, every rug starts with a blank canvas and a tufting gun. We hand-select high-density yarns, trace your artwork or company logo with surgical precision, and carve every detail line by hand for a bold 3D pop effect. Whether you need a custom room decor rug or a crisp logo rug for your brand studio, we deliver museum-quality tufting built for everyday life."
-        />
-      </div>
-
-      {/* Call to Action Banner */}
-      <div id="cta" data-webild-section="CtaScrubStatement" data-webild-section-id="CtaScrubStatement-1" data-section="cta" data-scene>
-        <CtaScrubStatement
-          title="Bring your design to life"
-          accentWord="life"
-          tag="Custom Tufting"
-          subline="Prepared for worldwide shipping with full tracking"
-          primaryButton={{ text: "Start Custom Order", href: "#customizer" }}
-          items={[]}
         />
       </div>
 

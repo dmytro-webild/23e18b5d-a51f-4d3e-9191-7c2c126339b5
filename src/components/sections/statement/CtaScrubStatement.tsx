@@ -10,7 +10,7 @@ const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 type Button = { text: string; href: string };
 type ScrubImage = { imageSrc: string; imageAlt?: string };
 
-type CtaScrubStatementProps = {
+export type CtaScrubStatementProps = {
   title?: string;
   accentWord?: string;
   tag?: string;
@@ -26,7 +26,18 @@ type CtaScrubStatementProps = {
 const pexels = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200`;
 const DEFAULT_ITEMS: ScrubImage[] = [6767787, 12336392, 32897776, 1352278, 1108814].map((id) => ({ imageSrc: pexels(id) }));
 
-const ScrubPhoto = ({ item, index, count, progress }: { item: ScrubImage; index: number; count: number; progress: MotionValue<number> }) => {
+function PixelChevron({ flip }: { flip?: boolean }) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden className={cn("size-4 shrink-0", flip && "-scale-x-100")}>
+      <path
+        d="M14.32 2.91a.91.91 0 0 0-.91-.91h-1.83a.91.91 0 0 0-.91.91v1.37a.91.91 0 0 1-.92.92H8.38a.91.91 0 0 0-.92.91v1.37a.91.91 0 0 1-.91.92H5.18a.91.91 0 0 0-.92.91v1.83c0 .5.41.91.92.91h1.83c.5 0 .91.41.91.92v.91c0 .51.41.92.92.92h1.37c.5 0 .91.41.91.91v1.37c0 .51.41.92.92.92h1.83c.5 0 .91-.41.91-.92v-1.82a.91.91 0 0 0-.91-.92h-1.37a.91.91 0 0 1-.92-.91v-1.37a.91.91 0 0 0-.91-.92H8.84a.91.91 0 0 1-.92-.91v-.46c0-.5.41-.91.92-.91h1.37c.5 0 .91-.41.91-.92V6.57c0-.5.41-.91.92-.91h1.37c.5 0 .91-.41.91-.92V2.91Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+function ScrubPhoto({ item, index, count, progress }: { item: ScrubImage; index: number; count: number; progress: MotionValue<number> }) {
   const end = (index + 1) / count;
   const opacity = useTransform(progress, (value) => (index === count - 1 ? 1 : 1 - Math.min(1, Math.max(0, (value - end) / 0.04 + 1))));
   return (
@@ -39,16 +50,18 @@ const ScrubPhoto = ({ item, index, count, progress }: { item: ScrubImage; index:
       className="absolute inset-0 size-full object-cover"
     />
   );
-};
+}
 
-const CtaScrubStatement = ({
-  title = "Crack it open, taste the fizz",
-  tag = "Order now",
-  subline = "Ships in 24 hours",
-  primaryButton,
+export default function CtaScrubStatement({
+  title = "Bring your design to life",
+  accentWord = "life",
+  tag = "Custom Tufting",
+  subline = "Prepared for worldwide shipping with full tracking",
+  primaryButton = { text: "Start Custom Order", href: "#customizer" },
+  secondaryButton,
   items = DEFAULT_ITEMS,
   className,
-}: CtaScrubStatementProps) => {
+}: CtaScrubStatementProps) {
   const reduce = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: panelRef, offset: ["start end", "end start"] });
@@ -56,75 +69,115 @@ const CtaScrubStatement = ({
   const validItems = (items || []).filter((item) => Boolean(item.imageSrc && item.imageSrc.trim() !== ""));
 
   return (
-    <section data-scene aria-label={title} className={cn("relative py-[var(--section-space)] text-foreground lg:pt-[20vh]", className)}>
-      <div className={cn("mx-auto grid w-[var(--container)] grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line", primaryButton && "lg:grid-cols-2")}>
-        <div className={cn("aspect-square bg-card p-[clamp(0.625rem,1vw,1rem)]", primaryButton ? "lg:aspect-auto lg:h-[calc(80svh+var(--gap))]" : "max-h-[70svh]")}>
-          <div ref={panelRef} className="relative size-full overflow-hidden rounded-[var(--radius-image)] bg-secondary/20 flex flex-col items-center justify-center">
-            {validItems.length > 0 ? (
-              <motion.div style={reduce ? undefined : { scale }} className="absolute inset-0 will-change-transform">
-                {reduce
-                  ? validItems.slice(-1).map((item, index) => <ScrubPhoto key={index} item={item} index={0} count={1} progress={scrollYProgress} />)
-                  : validItems.map((item, index) => ({ item, index })).reverse().map(({ item, index }) => (
-                      <ScrubPhoto key={index} item={item} index={index} count={validItems.length} progress={scrollYProgress} />
-                    ))}
-              </motion.div>
-            ) : (
-              <div className="flex flex-col items-center justify-center gap-3 p-6 text-center text-muted-foreground/60 select-none">
-                <div className="size-14 rounded-full border border-dashed border-foreground/25 flex items-center justify-center bg-card/50">
-                  <svg className="size-6 text-muted-foreground/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                  </svg>
+    <section data-scene aria-label={title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+      <div className="mx-auto w-[var(--container)]">
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line lg:grid-cols-2">
+          {/* Left image scrub panel */}
+          <div className="relative flex aspect-square flex-col justify-between bg-card p-[clamp(1.25rem,2.5vw,2.25rem)] lg:aspect-auto lg:h-[clamp(24rem,50vh,34rem)]">
+            <div ref={panelRef} className="relative size-full overflow-hidden rounded-[var(--radius-image)] border border-line bg-card/50 flex flex-col items-center justify-center">
+              {validItems.length > 0 ? (
+                <motion.div style={reduce ? undefined : { scale }} className="absolute inset-0 will-change-transform">
+                  {reduce
+                    ? validItems.slice(-1).map((item, index) => <ScrubPhoto key={index} item={item} index={0} count={1} progress={scrollYProgress} />)
+                    : validItems.map((item, index) => ({ item, index })).reverse().map(({ item, index }) => (
+                        <ScrubPhoto key={index} item={item} index={index} count={validItems.length} progress={scrollYProgress} />
+                      ))}
+                </motion.div>
+              ) : (
+                <div className="flex flex-col items-center justify-center gap-3 p-6 text-center select-none">
+                  <div className="flex size-12 items-center justify-center rounded-full border border-line bg-card">
+                    <div className="flex size-4 items-center justify-center rounded-full border border-foreground/40">
+                      <div className="size-1.5 rounded-full bg-foreground/60" />
+                    </div>
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-[length:var(--text-label)] uppercase leading-[1.2] text-muted-foreground [font-family:var(--font-label)]">Custom Rug Showcase</p>
+                    <p className="text-[length:var(--text-small)] text-muted-foreground/60 [font-family:var(--font-label)]">Interactive image scrub on scroll</p>
+                  </div>
                 </div>
-                <div className="space-y-1">
-                  <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Rug Photo Slot</p>
-                  <p className="text-xs text-muted-foreground/50">Upload your custom rug image here</p>
+              )}
+              <div aria-hidden="true" className="pointer-events-none absolute left-2.5 top-2.5 size-2.5 border-l border-t border-foreground/40 z-10" />
+              <div aria-hidden="true" className="pointer-events-none absolute right-2.5 top-2.5 size-2.5 border-r border-t border-foreground/40 z-10" />
+              <div aria-hidden="true" className="pointer-events-none absolute bottom-2.5 left-2.5 size-2.5 border-b border-l border-foreground/40 z-10" />
+              <div aria-hidden="true" className="pointer-events-none absolute bottom-2.5 right-2.5 size-2.5 border-b border-r border-foreground/40 z-10" />
+            </div>
+          </div>
+
+          {/* Right CTA Content & Link Panel */}
+          <div className="flex flex-col justify-between bg-card p-[clamp(1.5rem,3vw,2.75rem)]">
+            <div className="relative flex flex-col justify-between gap-[clamp(1.5rem,3vw,3rem)] flex-1">
+              {/* Corner badge matching site style */}
+              <div aria-hidden="true" className="absolute -top-[clamp(1.5rem,3vw,2.75rem)] -right-[clamp(1.5rem,3vw,2.75rem)] flex size-11 items-center justify-center border-b border-l border-line bg-card">
+                <div className="flex size-4 items-center justify-center rounded-full border border-foreground/50">
+                  <div className="size-1.5 rounded-full bg-foreground/60" />
                 </div>
               </div>
-            )}
-            <div aria-hidden="true" className="pointer-events-none absolute left-2.5 top-2.5 size-2.5 border-l border-t border-white/80" />
-            <div aria-hidden="true" className="pointer-events-none absolute right-2.5 top-2.5 size-2.5 border-r border-t border-white/80" />
-            <div aria-hidden="true" className="pointer-events-none absolute bottom-2.5 left-2.5 size-2.5 border-b border-l border-white/80" />
-            <div aria-hidden="true" className="pointer-events-none absolute bottom-2.5 right-2.5 size-2.5 border-b border-r border-white/80" />
+
+              {/* Tag header */}
+              {tag && (
+                <BlurReveal className="flex items-center gap-[0.5em] text-[length:var(--text-label)]">
+                  <div aria-hidden="true" className="size-[0.45em] shrink-0 bg-foreground" />
+                  <p className="min-w-0 text-balance uppercase leading-[1.15] [font-family:var(--font-label)] [overflow-wrap:anywhere]">{tag}</p>
+                </BlurReveal>
+              )}
+
+              {/* Title statement */}
+              <div className="flex flex-col gap-4 my-auto">
+                <BlurReveal
+                  as="h2"
+                  className="text-balance text-[length:var(--text-h2)] lg:text-[length:var(--text-h1)] uppercase leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
+                >
+                  {accentWord && title.includes(accentWord) ? (
+                    <>
+                      {title.split(accentWord)[0]}
+                      <span className="text-accent">{accentWord}</span>
+                      {title.split(accentWord)[1]}
+                    </>
+                  ) : (
+                    title
+                  )}
+                </BlurReveal>
+
+                {subline && (
+                  <BlurReveal
+                    as="p"
+                    delay={0.1}
+                    className="text-pretty leading-[1.5] text-muted-foreground [font-family:var(--font-label)] uppercase text-[length:var(--text-small)]"
+                  >
+                    {subline}
+                  </BlurReveal>
+                )}
+              </div>
+
+              {/* Action buttons */}
+              {(primaryButton || secondaryButton) && (
+                <BlurReveal delay={0.2} className="mt-[clamp(1.5rem,3vw,2.5rem)] flex flex-col sm:flex-row gap-3">
+                  {primaryButton && (
+                    <a
+                      href={primaryButton.href}
+                      aria-label={primaryButton.text}
+                      className="btn-primary min-h-[3.25rem] flex-1 justify-between gap-3 uppercase font-[family-name:var(--font-label)] text-[length:var(--text-body)]"
+                    >
+                      <span className="btn-label">{primaryButton.text}</span>
+                      <PixelChevron />
+                    </a>
+                  )}
+                  {secondaryButton && (
+                    <a
+                      href={secondaryButton.href}
+                      aria-label={secondaryButton.text}
+                      className="btn-secondary min-h-[3.25rem] flex-1 justify-between gap-3 uppercase font-[family-name:var(--font-label)] text-[length:var(--text-body)]"
+                    >
+                      <span className="btn-label">{secondaryButton.text}</span>
+                      <PixelChevron />
+                    </a>
+                  )}
+                </BlurReveal>
+              )}
+            </div>
           </div>
         </div>
-
-        {primaryButton && (
-          <div className="bg-transparent">
-            <BlurReveal
-              delay={0.1}
-              className="flex flex-col gap-px bg-line lg:h-[calc(80svh+var(--gap))]"
-            >
-              <div className="flex-1 flex min-w-0 flex-col gap-px">
-                <a
-                  href={primaryButton.href}
-                  aria-label={primaryButton.text}
-                  className="group relative flex min-h-0 flex-1 flex-col justify-between gap-[0.75rem] bg-background p-[clamp(0.75rem,1.5vw,1.25rem)]"
-                >
-                  <div className="flex min-w-0 flex-col gap-[0.4em]">
-                    <div className="flex min-w-0 items-center gap-[0.5em]">
-                      <div aria-hidden="true" className="size-[0.45em] shrink-0 bg-foreground text-[length:var(--text-label)]" />
-                      <p className="min-w-0 text-[length:var(--text-label)] uppercase leading-[1.15] text-foreground font-[family-name:var(--font-label)] [overflow-wrap:anywhere]">{tag}</p>
-                    </div>
-                    {subline && (
-                      <p className="text-[length:var(--text-small)] uppercase leading-[1.3] text-muted-foreground font-[family-name:var(--font-label)]">{subline}</p>
-                    )}
-                  </div>
-                  <div className="flex size-[clamp(2.5rem,10vw,3.5rem)] items-center justify-center self-end rounded-full border-2 border-accent bg-accent text-foreground transition-colors duration-500 lg:size-[clamp(3rem,5vw,4.5rem)] lg:group-hover:bg-transparent">
-                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="size-[45%]">
-                      <path
-                        d="M5.68 2.91c0-.5.41-.91.91-.91h1.83c.5 0 .91.41.91.91v1.37c0 .51.41.92.92.92h1.37c.5 0 .91.41.91.91v1.37c0 .51.41.92.92.92h1.37c.5 0 .91.41.91.91v1.83c0 .5-.41.91-.91.91h-1.83a.91.91 0 0 0-.92.92v.91c0 .51-.41.92-.91.92H9.79a.91.91 0 0 0-.91.91v1.37c0 .51-.41.92-.92.92H6.14a.91.91 0 0 1-.92-.92v-1.82c0-.51.41-.92.92-.92h1.37c.5 0 .91-.41.91-.91v-1.37c0-.51.41-.92.92-.92h1.83c.5 0 .91-.41.91-.91v-.46c0-.5-.41-.91-.91-.91H9.79a.91.91 0 0 1-.91-.92V6.57a.91.91 0 0 0-.92-.91H6.59a.91.91 0 0 1-.91-.92V2.91Z"
-                        fill="currentColor"
-                      />
-                    </svg>
-                  </div>
-                </a>
-              </div>
-            </BlurReveal>
-          </div>
-        )}
       </div>
     </section>
   );
-};
-
-export default CtaScrubStatement;
+}

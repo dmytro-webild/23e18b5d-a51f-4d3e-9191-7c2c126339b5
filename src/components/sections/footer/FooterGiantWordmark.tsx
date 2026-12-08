@@ -188,35 +188,76 @@ const FooterGiantWordmark = ({
           )
         )}
 
-        <motion.h2
-          ref={markRef}
-          aria-label={brand}
-          initial={reduce ? false : "hidden"}
-          whileInView="show"
-          viewport={{ once: true, margin: "0px 0px -5% 0px" }}
-          className="relative flex items-center justify-center overflow-hidden rounded-[var(--radius-card)] border border-line px-[clamp(1.25rem,3vw,3rem)] py-[clamp(2rem,4vw,4rem)] text-[length:var(--text-display)] uppercase leading-[0.9] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
-        >
-          <div aria-hidden="true" className="absolute inset-0 bg-card" />
-          <div ref={wordRef} aria-hidden="true" className="relative flex whitespace-nowrap pb-[0.15em] -mb-[0.15em]">
-            {Array.from(brand).map((char) => {
-              const key = charIndex++;
-              return (
-                <motion.div
-                  key={key}
-                  variants={{ hidden: { opacity: 0, y: "50%" }, show: { opacity: 1, y: 0 } }}
-                  transition={{ duration: kit.slow, ease: kit.ease, delay: key * 0.035 }}
-                  className="inline-block whitespace-pre"
-                >
-                  {char}
-                </motion.div>
-              );
-            })}
-          </div>
-          <div aria-hidden="true" className="absolute left-2.5 top-2.5 size-2 bg-accent" />
-          <div aria-hidden="true" className="absolute right-2.5 top-2.5 size-2 bg-accent" />
-          <div aria-hidden="true" className="absolute bottom-2.5 left-2.5 size-2 bg-accent" />
-          <div aria-hidden="true" className="absolute bottom-2.5 right-2.5 size-2 bg-accent" />
-        </motion.h2>
+        {brand.includes("\n") ? (
+          <motion.h2
+            aria-label={brand.replace(/\n/g, " ")}
+            initial={reduce ? false : "hidden"}
+            whileInView="show"
+            viewport={{ once: true, margin: "0px 0px -5% 0px" }}
+            className="relative flex flex-col items-center justify-center overflow-hidden rounded-[var(--radius-card)] border border-line bg-card px-[clamp(1.25rem,3vw,3rem)] py-[clamp(2.5rem,5vw,4.5rem)] text-center [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
+          >
+            <div aria-hidden="true" className="absolute inset-0 bg-card" />
+            <div className="relative z-10 flex flex-col items-center justify-center text-center gap-3.5 max-w-[54rem]">
+              {brand.split("\n").map((line, lineIdx, arr) => {
+                if (!line.trim()) return null;
+                const isSincerely = line.trim().toLowerCase() === "sincerely,";
+                const isSignature = lineIdx === arr.length - 1 && arr.length > 1;
+
+                return (
+                  <motion.p
+                    key={lineIdx}
+                    variants={{ hidden: { opacity: 0, y: 15 }, show: { opacity: 1, y: 0 } }}
+                    transition={{ duration: kit.slow, ease: kit.ease, delay: lineIdx * 0.1 }}
+                    className={cn(
+                      "uppercase text-balance [font-family:var(--font-heading)]",
+                      isSincerely
+                        ? "text-[clamp(0.95rem,1.8vw,1.35rem)] text-muted-foreground tracking-wider pt-2"
+                        : isSignature
+                        ? "text-[clamp(1.5rem,3.8vw,2.75rem)] text-foreground tracking-wider pt-1"
+                        : "text-[clamp(1.15rem,2.8vw,2.15rem)] leading-[1.3] text-foreground"
+                    )}
+                  >
+                    {line}
+                  </motion.p>
+                );
+              })}
+            </div>
+            <div aria-hidden="true" className="absolute left-2.5 top-2.5 size-2 bg-accent" />
+            <div aria-hidden="true" className="absolute right-2.5 top-2.5 size-2 bg-accent" />
+            <div aria-hidden="true" className="absolute bottom-2.5 left-2.5 size-2 bg-accent" />
+            <div aria-hidden="true" className="absolute bottom-2.5 right-2.5 size-2 bg-accent" />
+          </motion.h2>
+        ) : (
+          <motion.h2
+            ref={markRef}
+            aria-label={brand}
+            initial={reduce ? false : "hidden"}
+            whileInView="show"
+            viewport={{ once: true, margin: "0px 0px -5% 0px" }}
+            className="relative flex items-center justify-center overflow-hidden rounded-[var(--radius-card)] border border-line px-[clamp(1.25rem,3vw,3rem)] py-[clamp(2rem,4vw,4rem)] text-[length:var(--text-display)] uppercase leading-[0.9] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
+          >
+            <div aria-hidden="true" className="absolute inset-0 bg-card" />
+            <div ref={wordRef} aria-hidden="true" className="relative flex whitespace-nowrap pb-[0.15em] -mb-[0.15em]">
+              {Array.from(brand).map((char) => {
+                const key = charIndex++;
+                return (
+                  <motion.div
+                    key={key}
+                    variants={{ hidden: { opacity: 0, y: "50%" }, show: { opacity: 1, y: 0 } }}
+                    transition={{ duration: kit.slow, ease: kit.ease, delay: key * 0.035 }}
+                    className="inline-block whitespace-pre"
+                  >
+                    {char}
+                  </motion.div>
+                );
+              })}
+            </div>
+            <div aria-hidden="true" className="absolute left-2.5 top-2.5 size-2 bg-accent" />
+            <div aria-hidden="true" className="absolute right-2.5 top-2.5 size-2 bg-accent" />
+            <div aria-hidden="true" className="absolute bottom-2.5 left-2.5 size-2 bg-accent" />
+            <div aria-hidden="true" className="absolute bottom-2.5 right-2.5 size-2 bg-accent" />
+          </motion.h2>
+        )}
       </div>
 
     </section>

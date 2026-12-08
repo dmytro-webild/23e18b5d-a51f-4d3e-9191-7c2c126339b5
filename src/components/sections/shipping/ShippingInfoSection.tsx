@@ -14,7 +14,7 @@ const SHIPPING_CARDS = [
   {
     icon: PackageCheck,
     title: "Protective Packaging",
-    desc: "Rugs are rolled, waterproof-sealed, and packaged in heavy-duty protective tubing so they arrive immaculate.",
+    desc: "Every rug is carefully rolled, bubble-wrapped, and securely packaged to ensure it arrives in immaculate condition, ready to elevate your space.",
   },
   {
     icon: ShieldCheck,

@@ -13,7 +13,7 @@ const SHIPPING_CARDS = [
   },
   {
     icon: PackageCheck,
-    title: "Protective Heavy Packaging",
+    title: "Protective Packaging",
     desc: "Rugs are rolled, waterproof-sealed, and packaged in heavy-duty protective tubing so they arrive immaculate.",
   },
   {

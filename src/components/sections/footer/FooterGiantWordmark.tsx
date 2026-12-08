@@ -188,10 +188,6 @@ const FooterGiantWordmark = ({
           )
         )}
 
-        <svg aria-hidden="true" className="my-[clamp(1.5rem,3vw,3rem)] block h-[2px] w-full text-foreground">
-          <line x1="0" y1="1" x2="100%" y2="1" stroke="currentColor" strokeWidth="1" strokeDasharray="20 5" className="[animation:kit-dash-run_5s_linear_infinite] motion-reduce:[animation:none]" />
-        </svg>
-
         <motion.h2
           ref={markRef}
           aria-label={brand}
@@ -228,7 +224,6 @@ const FooterGiantWordmark = ({
         </motion.h2>
       </div>
 
-      <style>{"@keyframes kit-dash-run{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}"}</style>
     </section>
   );
 };

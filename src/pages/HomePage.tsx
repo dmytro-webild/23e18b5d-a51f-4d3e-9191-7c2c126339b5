@@ -81,6 +81,7 @@ export default function HomePage() {
           accentWord="life"
           tag="Custom Tufting"
           subline="Prepared for worldwide shipping with full tracking"
+          primaryButton={{ text: "Start Custom Order", href: "#customizer" }}
           items={[]}
         />
       </div>

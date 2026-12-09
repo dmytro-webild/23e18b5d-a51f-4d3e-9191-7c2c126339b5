@@ -37,7 +37,7 @@ export default function ContactUsSection() {
 
               <div className="mt-4 space-y-1">
                 <span className="text-[11px] font-mono uppercase text-muted-foreground font-semibold">Follow & DM Us</span>
-                <h3 className="font-heading text-xl uppercase tracking-wide">@htownrugs</h3>
+                <h3 className="font-heading text-xl uppercase tracking-wide">@_htownrugs_</h3>
                 <p className="text-xs text-muted-foreground">
                   Check out our latest tufting work, behind-the-scenes clips & custom rug drops on Instagram.
                 </p>

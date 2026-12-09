@@ -26,7 +26,7 @@ export default function HomePage() {
             "Handcrafted",
             "Custom Rugs"
           ]}
-          subtitle="Handcrafted in Houston. Custom shapes, custom colors, built to last."
+          subtitle="Handcrafted in Houston,tx. Custom shapes, custom colors, built to last."
           tags={[]}
           marker="HOUSTON TX / USA"
           strip={[]}

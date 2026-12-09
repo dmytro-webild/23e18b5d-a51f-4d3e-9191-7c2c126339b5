@@ -188,7 +188,6 @@ const HeroFloatingModel = ({
                 className="pointer-events-none absolute inset-0"
               >
                 <div className="absolute inset-x-0 top-[22%] h-px bg-line" />
-                <div className="absolute inset-x-0 bottom-[22%] h-px bg-line" />
               </motion.div>
 
               {sideTags.map((tag, i) => (
@@ -220,12 +219,6 @@ const HeroFloatingModel = ({
                 </div>
                 {marker && <p className="whitespace-nowrap font-mono text-[length:var(--text-small)] uppercase leading-[1.2] text-muted-foreground">{marker}</p>}
               </motion.div>
-
-              <motion.div
-                aria-hidden="true"
-                {...lift(0.5)}
-                className="absolute bottom-0 right-0 h-[22%] w-[calc((100%-1px)/2)] bg-[radial-gradient(color-mix(in_srgb,var(--foreground)_22%,transparent)_1px,transparent_1.5px)] bg-[length:10px_10px] lg:w-[calc((100%-3px)/4)]"
-              />
             </div>
 
             {strip.length > 0 && (

@@ -19,7 +19,7 @@ const SHIPPING_CARDS = [
   {
     icon: ShieldCheck,
     title: "Quality Craft Guarantee",
-    desc: "Built with premium high-density acrylic/wool yarn and reinforced anti-slip backing for long-lasting durability.",
+    desc: "Crafted with premium-quality yarn and reinforced with anti-slip backing, each rug is designed to deliver lasting durability, comfort, and timeliness quality.",
   },
 ];
 
